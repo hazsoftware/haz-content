@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 29/11/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 29/11/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Code — fim do fast mode no Opus 4.8</strong> (a partir de 30/11/2026): a Anthropic está desativando o fast mode para o Opus 4.8; requisições que tentarem usá-lo passam a retornar erro, então quem depende dele precisa migrar o fluxo antes do corte.</li>
+<li><strong>OpenAI Codex CLI 0.165.0</strong>: adicionou suporte a provider Google Cloud Vertex AI e passou a expor o modelo GPT-6.1 Terra, ampliando as opções de backend para quem já usa o Codex CLI em produção.</li>
+<li><strong>Mistral — pesos abertos de MoE de 1T parâmetros</strong> (semana de 26/10 a 03/11/2026): lançamento voltado a coding e workflows de agentes, reforçando a aposta em modelos mixture-of-experts open-weight como alternativa a APIs fechadas para cargas de trabalho de código.</li>
+<li><strong>DeepSeek "Harness Creator"</strong> (02/11/2026): nova ferramenta de coding da DeepSeek voltada à geração/montagem de harnesses de teste e integração, ainda em avaliação pela comunidade.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>spec-kit</strong> (516 stars/dia): toolkit para spec-driven development pensado para workflows de codegen com IA — formaliza a especificação antes de acionar o agente, reduzindo retrabalho em tarefas ambíguas.</li>
+<li><strong>AgentScope</strong> (agentscope-ai): framework para construir agentes com foco em transparência e confiabilidade (rastreabilidade de decisões), relevante para quem precisa auditar automações de IA em produção.</li>
+<li><strong>HKUDS/CLI-Anything</strong> (561 stars/dia): expõe qualquer software via CLI para ser consumido por agentes de IA, servindo de ponte entre ferramentas legadas e orquestradores de agentes.</li>
+<li><strong>pytorch/torchtitan</strong>: plataforma nativa do PyTorch para treinamento de modelos generativos em escala, ganhando tração como alternativa mais leve a stacks de treinamento proprietárias.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>awslabs/cli-agent-orchestrator</strong>: coordena múltiplas CLIs de coding com IA (Claude Code, Codex, etc.) em sessões tmux isoladas, permitindo rodar vários agentes em paralelo sem conflito de contexto.</li>
+<li><strong>SWE-agent/mini-swe-agent</strong>: versão compacta de agente que tenta resolver issues do GitHub de ponta a ponta, voltada a quem quer um baseline leve para automação de bugfixes.</li>
+<li><strong>google-research/paper-orchestra</strong>: framework multi-agente do Google Research para automatizar a escrita de papers de pesquisa em IA, dividindo as etapas entre agentes especializados.</li>
+<li><strong>MCP em expansão</strong>: surgiram novos servidores MCP de nicho na semana, como integração para DaVinci Resolve Studio, confirmando a adoção do Model Context Protocol como padrão de integração ferramenta-agente além do código.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>vllm-project/vllm-ascend</strong>: plugin de hardware para rodar vLLM em aceleradores Huawei Ascend, ampliando opções de serving fora do ecossistema NVIDIA/CUDA.</li>
+<li><strong>heretic</strong> (p-e-w): técnica de edição de modelos sem fine-tuning para reduzir censura e sycophancy (comportamento bajulador), útil para quem precisa ajustar comportamento de LLMs sem re-treinar.</li>
+<li><strong>CodeGrep</strong> (arXiv 2608.05886): agente de recuperação de 14B parâmetros treinado com RL para apoiar agentes de coding — o paper mostra que agentes de código hoje gastam a maior parte do orçamento de tokens apenas localizando arquivos a editar, não editando-os.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>elementalsouls/Claude-BugHunter</strong> (⭐ 1.367 hoje) — bundle de skills para Claude Code voltado a bug hunting e trabalho de red-team externo; maior crescimento do dia entre repos de IA.</li>
+<li><strong>HKUDS/CLI-Anything</strong> (⭐ 561 hoje) — torna qualquer software operável por agentes de IA via interface de linha de comando.</li>
+<li><strong>github/spec-kit</strong> (⭐ 516 hoje) — toolkit de spec-driven development para workflows de codegen assistido por IA.</li>
+<li><strong>mvanhorn/last30days-skill</strong> (⭐ 513 hoje) — skill de agente que pesquisa um tema em redes sociais e na web e gera um resumo.</li>
+<li><strong>jingyaogong/minimind</strong> (⭐ 395 hoje) — treina um LLM de 64M parâmetros do zero em cerca de 2 horas, útil como material didático sobre pré-treinamento.</li>
+<li><strong>agentscope-ai/agentscope</strong> (⭐ 42 hoje) — framework para agentes transparentes e auditáveis.</li>
+<li><strong>awslabs/cli-agent-orchestrator</strong> (⭐ 16 hoje) — orquestra múltiplas CLIs de coding com IA em sessões tmux isoladas.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ul>
+<li><strong>1. Orquestração de múltiplos agentes</strong>: em vez de um agente único, times estão combinando vários agentes especializados (ex. cli-agent-orchestrator, paper-orchestra) coordenados por um orquestrador central. A VP de EMEA da GitLab descreve a mudança como sair de "escrever cada linha" para "orquestrar sistemas e guiar múltiplos agentes de IA".</li>
+<li><strong>2. Spec-driven development</strong>: formalizar a especificação da tarefa antes de disparar o agente de codegen, popularizado por ferramentas como spec-kit; reduz iterações de correção em tarefas ambíguas.</li>
+<li><strong>3. Context/token budget engineering</strong>: o paper do CodeGrep mostra que agentes de coding gastam a maior parte do orçamento de tokens em localizar arquivos, não em editá-los — motivando agentes de recuperação dedicados e treinados com RL para essa etapa.</li>
+<li><strong>4. Avaliação de agentes em CI/CD</strong>: guias de engenharia de 2026 recomendam integrar frameworks de avaliação (Promptfoo, LangSmith, Braintrust) direto no pipeline de CI/CD para pegar regressões de qualidade antes do deploy, não só erros de execução.</li>
+<li><strong>5. Edição de modelo sem fine-tuning</strong>: técnicas como a do projeto heretic ajustam comportamento de um LLM (reduzindo censura/sycophancy) sem re-treinamento, mais rápidas e baratas que fine-tuning tradicional para ajustes de comportamento.</li>
+<li><strong>6. Adoção do MCP (Model Context Protocol)</strong>: continua crescendo como padrão para conectar modelos a ferramentas e dados, reduzindo o overhead de engenharia de integrações ponto-a-ponto — refletido na quantidade de novos servidores MCP de nicho publicados nas últimas semanas.</li>
+</ul>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582, 19/11/2026) — benchmark com 9 tarefas para medir se agentes de LLM conseguem construir sistemas de RAG do zero; os autores reportam que agentes já conseguem automatizar esse desenvolvimento com eficácia.</li>
+<li><strong>RMIT-ADM+S at TREC RAG 2026</strong> (arXiv 2611.16425, 12/11/2026) — submissão com 7 runs usando pipelines de agentes de pesquisa (modelos proprietários da OpenAI e open-weight) e um retriever denso fine-tunado a partir de decisões de seleção de evidência geradas pelos próprios agentes.</li>
+<li><strong>SoK: Agentic Retrieval-Augmented Generation (RAG)</strong> (arXiv 2603.07379) — levantamento sistemático de taxonomia, arquiteturas e direções de pesquisa para RAG agêntico, referência para quem está desenhando pipelines de RAG com agentes.</li>
+<li><strong>Agent Data Protocol</strong> (arXiv 2510.24702) — propõe um formato unificado de datasets para fine-tuning de agentes de LLM, visando padronizar dados heterogêneos de diferentes benchmarks de agentes.</li>
+<li><strong>CodeGrep</strong> (arXiv 2608.05886) — treina um agente de recuperação de 14B parâmetros com RL para encontrar arquivos candidatos a patch, destacando que esse é hoje o principal consumidor de tokens em agentes de coding.</li>
+<li><strong>Q-RAG</strong> (arXiv 2511.07328, ICLR 2026) — fine-tuna um embedder com reinforcement learning para recuperação multi-etapa, melhorando RAG em cenários que exigem múltiplas consultas encadeadas.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">Pluralsight — The top AI developer tools to use in 2026</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/06/ai-engineering-tools-everyone-is-using-in-2026/">Analytics Vidhya — Top 10 AI Engineering Tools Everyone is Using in 2026</a></li>
+<li><a href="https://addyosmani.com/blog/ai-coding-workflow/">Addy Osmani — My LLM coding workflow going into 2026</a></li>
+<li><a href="https://releases.sh/collections/coding-agents/digest/2026-10-26.md">releases.sh — Coding agents digest, 26/10/2026</a></li>
+<li><a href="https://techjacksolutions.com/ai-news/technology/?tag=coding-agent">TechJack Solutions — Coding agent news tracker</a></li>
+<li><a href="https://thesequence.substack.com/p/the-sequence-radar-849-last-week">The Sequence Radar #849</a></li>
+<li><a href="https://leaddev.com/ai/engineering-skills-are-being-rewritten-by-ai">LeadDev — Engineering skills are being rewritten by AI</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Stack Overflow Blog — Is AI really reshaping the developer market?</a></li>
+<li><a href="https://arxiv.org/abs/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/html/2611.16425v1">arXiv 2611.16425 — RMIT-ADM+S at TREC RAG 2026</a></li>
+<li><a href="https://arxiv.org/pdf/2603.07379">arXiv 2603.07379 — SoK: Agentic RAG</a></li>
+<li><a href="https://arxiv.org/pdf/2510.24702">arXiv 2510.24702 — Agent Data Protocol</a></li>
+<li><a href="https://arxiv.org/pdf/2608.05886">arXiv 2608.05886 — CodeGrep</a></li>
+<li><a href="https://arxiv.org/pdf/2511.07328">arXiv 2511.07328 — Q-RAG</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — diário</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python, diário</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 29/11/2026</div>
+</body></html>
