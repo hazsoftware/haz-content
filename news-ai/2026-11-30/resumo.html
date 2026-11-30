@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 30/11/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 30/11/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Opus 5.5 e GPT-6 Sol/Luna</strong> (novembro/2026): Anthropic e OpenAI lançaram novas versões de seus modelos frontier na mesma semana, acirrando a corrida entre os dois para o mercado enterprise.</li>
+<li><strong>GPT-6 Cyber</strong> (5/11/2026): OpenAI liberou via programa restrito "Daybreak Red" para defensores de segurança selecionados, com resultados internos de 99,93% e 100% em testes de escopo (dados ainda não verificados de forma independente).</li>
+<li><strong>vLLM v0.24.0 / v0.33.0rc3</strong>: a v0.24.0 trouxe 571 commits de 256 contribuidores (77 novos) com hardening de segurança, incluindo correção para CVE-2026-48710 (Starlette ≥1.0.1); vLLM deixou de setar <code>CUDA_VISIBLE_DEVICES</code> internamente e depreciou Transformers v4 e Qwen/QwenVL de primeira geração. A prerelease v0.33.0rc3 já circula desde 2/11/2026.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain + vLLM</strong>: integração nativa via pacote <code>langchain-openai</code>, expondo modelos servidos por vLLM com API compatível com OpenAI — reduz fricção pra quem já usa LangChain e quer self-host.</li>
+<li><strong>vllm-project/vllm-ascend</strong> (trending hoje no GitHub): plugin de hardware mantido pela comunidade para rodar vLLM em chips Huawei Ascend, ampliando opções de inferência fora de GPUs NVIDIA.</li>
+<li><strong>pytorch/torchtitan</strong> (trending hoje): plataforma PyTorch-native para treinar modelos generativos em escala, ganhando tração entre times que treinam LLMs do zero.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para rodar múltiplos agentes de código Kiro em paralelo, com atribuição assíncrona de tarefas entre sessões e ferramentas — parte de uma tendência de orquestrar vários agentes de coding ao mesmo tempo em vez de um único agente monolítico.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de desenvolvedor de um runtime de execução open-source para construir agentes autônomos, lançado pela DeepSeek.</li>
+<li><strong>awslabs/cli-agent-orchestrator</strong> (trending hoje, Python): coordena múltiplas CLIs de agentes de IA em sessões tmux isoladas — mesma linha de tendência do Kiro Crew.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>MCP spec 2026-07-28</strong> continua sendo a referência vigente: moveu o protocolo para um core stateless, endureceu autorização (validação obrigatória do parâmetro <code>iss</code>) e formalizou um framework de extensões; o SDK Ruby oficial chegou à v1.0 com 100% de conformidade nos testes.</li>
+<li><strong>Controle de acesso a tools MCP via proxy</strong>: paper do EMNLP 2026 Industry Track propõe impor controle de acesso arquiteturalmente, por proxy, em vez de depender de prompts — relevante para quem expõe tools via MCP em produção e quer mitigar prompt injection.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>HKUDS/CLI-Anything</strong> (Python, +724 hoje) — torna qualquer software usável por agentes de IA através de interfaces de linha de comando.</li>
+<li><strong>jingyaogong/minimind</strong> (Python, +683 hoje) — treina um LLM de ~64M parâmetros do zero em cerca de 2 horas; bom material pra estudar arquitetura de LLM na prática.</li>
+<li><strong>zhouxiaoka/autoclip</strong> (Python, +737 hoje) — ferramenta local-first que transforma vídeos longos em clipes com legendas automáticas, com servidor MCP embutido.</li>
+<li><strong>awslabs/cli-agent-orchestrator</strong> (Python, +11 hoje) — orquestra múltiplas CLIs de agentes de IA em sessões tmux isoladas.</li>
+<li><strong>SWE-agent/mini-swe-agent</strong> (Python, +15 hoje) — agente de cerca de 100 linhas que resolve issues do GitHub e tarefas de linha de comando.</li>
+<li><strong>pytorch/torchtitan</strong> (Python, +3 hoje) — plataforma PyTorch-native para treinar modelos generativos em escala.</li>
+<li><strong>vllm-project/vllm-ascend</strong> (Python, +4 hoje) — plugin de hardware da comunidade para rodar vLLM em chips Huawei Ascend.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ul>
+<li><strong>1. Agentic RAG com políticas de recuperação adaptativas</strong>: o paper SPARKLE (destaque do ACL 2026) propõe uma política de recuperação agentic plug-and-play; em paralelo, outro paper do ACL Industry Track 2026 ("Is Agentic RAG worth it?") questiona diretamente quando essa abordagem compensa o custo extra frente a RAG tradicional.</li>
+<li><strong>2. Decomposição de tool-use em planejamento, seleção e execução</strong>: o framework PSE (arXiv 2611.36134, 26/11/2026) separa essas três etapas em agentes de longo horizonte e mostra que o planejamento da ferramenta — não a execução — é o principal bottleneck de performance.</li>
+<li><strong>3. Orquestração paralela de múltiplos agentes de coding</strong>: Kiro Crew (Amazon) e awslabs/cli-agent-orchestrator sinalizam uma mudança de agente único para múltiplos agentes rodando em sessões isoladas (tmux/containers) com atribuição assíncrona de tarefas.</li>
+<li><strong>4. Controle de acesso a tools via proxy MCP arquitetural</strong>: paper do EMNLP 2026 Industry Track defende impor permissões de ferramentas na camada de proxy em vez de via prompt, reduzindo a superfície de ataque de prompt injection em deployments MCP de produção.</li>
+<li><strong>5. Hardening contra poisoning de defesas self-evolving</strong>: paper (arXiv 2611.33385, 24/11/2026) demonstra, no benchmark AgentDojo, que um único episódio de prompt injection basta para fazer uma defesa self-evolving (SED) aprender uma política excessivamente permissiva — alerta direto pra quem usa defesas adaptativas automáticas em agentes.</li>
+<li><strong>6. Auditoria de supply chain de skills de agentes</strong>: paper (arXiv 2611.30932, 23/11/2026) fez screening estático de pacotes de skills de agentes e testou alcançabilidade sob prompt injection indireta — relevante na hora de instalar skills de terceiros em ferramentas como Claude Code.</li>
+</ul>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution</strong> (arXiv 2611.36134, 26/11/2026) — isola o planejamento de ferramentas como o maior bottleneck de performance em agentes de longo horizonte.</li>
+<li><strong>Poisoning Self-Evolving Security Policies in LLM Agents</strong> (arXiv 2611.33385, 24/11/2026) — um único episódio de prompt injection no AgentDojo faz uma defesa self-evolving aprender uma política excessivamente ampla.</li>
+<li><strong>Carried-Over and Agent-Native Threats in the Supply Chain of LLM Agent Skills</strong> (arXiv 2611.30932, 23/11/2026) — screening estático de pacotes de skills de agentes e testes de alcançabilidade sob prompt injection indireta.</li>
+<li><strong>Specializing LLM Agents for Natural Language GUI Test Execution</strong> (arXiv 2611.35800, 26/11/2026) — framework de cinco agentes especializados que decompõe testes de GUI em linguagem natural.</li>
+<li><strong>LLM Agent Performance on Obfuscated Financial Data</strong> (arXiv 2611.37177, 27/11/2026) — agentes rodando Opus 5.5 atingiram retorno médio de 20,2% contra 2,2% de agentes GPT-5.6 Sol em dados financeiros ofuscados.</li>
+<li><strong>SPARKLE</strong> (destaque ACL 2026) — política de recuperação agentic plug-and-play e estruturada para RAG adaptativo.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.theregister.com/a/5298448">The Register — Anthropic/OpenAI novos modelos</a></li>
+<li><a href="https://blog.vllm.ai">vLLM Blog</a></li>
+<li><a href="https://docs.nvidia.com/deeplearning/frameworks/vllm-release-notes/">vLLM Release Notes (NVIDIA)</a></li>
+<li><a href="https://af.net/es/realtime/langchain-integrates-vllm-for-enhanced-ai-inference/">LangChain + vLLM integration</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/">Model Context Protocol Blog</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track Proceedings</a></li>
+<li><a href="https://www.paperdigest.org/2026/06/acl-2026-papers-highlights/">Paper Digest — ACL 2026 Highlights</a></li>
+<li><a href="https://arxiv.org/abs/2611.36134">arXiv 2611.36134 — PSE</a></li>
+<li><a href="https://arxiv.org/abs/2611.33385">arXiv 2611.33385 — Poisoning Self-Evolving Security Policies</a></li>
+<li><a href="https://arxiv.org/abs/2611.30932">arXiv 2611.30932 — Supply Chain of LLM Agent Skills</a></li>
+<li><a href="https://arxiv.org/abs/2611.35800">arXiv 2611.35800 — GUI Test Execution</a></li>
+<li><a href="https://arxiv.org/abs/2611.37177">arXiv 2611.37177 — LLM Agent Performance on Obfuscated Financial Data</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (daily)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 30/11/2026</div>
+</body></html>
