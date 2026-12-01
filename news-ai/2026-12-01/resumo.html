@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 01/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 01/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>LangChain 1.4.9</strong> (04/11/2026): padroniza blocos de conteúdo de recusa de modelo (refusal content blocks) no core; na mesma semana saíram <strong>langchain-core 1.8.4</strong>, <strong>langchain-openai 1.8.3</strong> e <strong>langchain-anthropic 1.7.12</strong> (~19/11/2026). Aviso importante: suporte a Python 3.10 será removido em langchain-core 1.8.0 e langchain 1.5.0.</li>
+<li><strong>Zhipu API</strong> (02/11/2026): novo lançamento com janela de contexto de <strong>1.048.576 tokens</strong>, entrando na disputa de contexto longo ao lado de OpenAI, Anthropic e Google.</li>
+<li><strong>vLLM v0.24.0</strong>: release recente com <strong>571 commits de 256 contribuidores (77 novos)</strong>. Mudança que afeta upgrades: o vLLM deixou de setar `CUDA_VISIBLE_DEVICES` automaticamente — agora é preciso usar o novo argumento `device_ids`.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Stack de avaliação contínua</strong>: <strong>Promptfoo</strong>, <strong>LangSmith</strong> e <strong>Braintrust</strong> consolidados como ferramentas padrão de 2026 para testar prompts e modelos automaticamente dentro do pipeline de CI/CD, em vez de validação manual.</li>
+<li><strong>pgvector</strong> (C) em alta no GitHub trending de hoje (+17★): busca por similaridade vetorial nativa no Postgres, peça recorrente em stacks de RAG que evitam subir um vector DB dedicado.</li>
+<li><strong>Inferência local</strong>: Ollama e MLX continuam como a dupla padrão citada em guias de toolkit 2026 para rodar modelos localmente sem depender de API paga.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>n8n</strong> (TypeScript) foi o repositório de IA mais em alta no GitHub hoje (+155★ no dia), puxado por seus recursos nativos de IA e mais de 400 integrações prontas para automação de workflows.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de desenvolvedor de um runtime de execução open source para agentes autônomos; no ranking mensal GitTrend de agosto/2026 já aparecia no topo da categoria "agent harness" com +152,1 mil estrelas no mês.</li>
+<li><strong>Model Context Protocol (MCP)</strong> segue como o padrão citado para reduzir o overhead de integração entre agentes e ferramentas externas, e aparece como base de pelo menos um paper acadêmico recente sobre controle de acesso de ferramentas (ver seção de papers).</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Git worktrees para experimentação</strong>: prática recomendada em guias de toolkit 2026 para testar mudanças de prompt ou de modelo isoladamente, sem tocar a branch principal — tratando prompt como código versionado.</li>
+<li><strong>PostHog</strong> (Python) em alta no GitHub hoje (+26★): reposicionado como plataforma de observability/analytics com tooling pensado para capturar todo o contexto que agentes de IA precisam, controlável via Slack, web, desktop ou MCP.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>n8n-io/n8n</strong> (TypeScript, +155★ hoje) — plataforma de automação de workflows com IA nativa e 400+ integrações; líder do trending de IA do dia.</li>
+<li><strong>PostHog/posthog</strong> (Python, +26★ hoje) — analytics e observability com foco em dar contexto a agentes de IA, operável via MCP.</li>
+<li><strong>pgvector/pgvector</strong> (C, +17★ hoje) — busca por similaridade vetorial para Postgres, usado como vector store em pipelines de RAG.</li>
+<li><strong>DeepSeek Harness (dsh)</strong> — runtime open source para agentes autônomos; topo da categoria "agent harness" no ranking GitTrend de agosto/2026 (+152,1 mil★ no mês).</li>
+<li><strong>OpenClaw</strong> — apontado como o "breakout" de 2026 entre repositórios de IA: gateway local que conecta modelos a mais de 50 integrações.</li>
+<li><strong>microsoft/ai-agents-for-beginners</strong> — curso introdutório da Microsoft sobre agentes de IA, citado como repositório em alta em newsletter de 13/11/2026.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ul>
+<li>1. <strong>Orquestração de múltiplos agentes (agent orchestration)</strong>: coordenar vários sistemas de IA especializados para resolver metas complexas é apontada como a skill central de 2026, ao lado de avaliação de agentes e revisão de segurança de código gerado.</li>
+<li>2. <strong>Context engineering</strong>: ganhou prioridade porque devs agora gastam mais tempo revisando código gerado por IA (11,4h/semana) do que escrevendo código (9,8h/semana) — estruturar bem o contexto reduz esse retrabalho de revisão.</li>
+<li>3. <strong>Avaliação automatizada em CI/CD</strong>: usar Promptfoo, LangSmith ou Braintrust como gate de pipeline, rodando testes de regressão em prompts/modelos a cada deploy, em vez de QA manual pontual.</li>
+<li>4. <strong>Agentic RAG</strong>: paradigma em que o próprio LLM orquestra a recuperação e a geração (não um pipeline fixo); comparado formalmente contra RAG tradicional no paper "Is Agentic RAG worth it?" do ACL 2026 Industry Track.</li>
+<li>5. <strong>MCP como padrão de integração</strong>: adotar Model Context Protocol para conectar agentes a ferramentas e dados reduz overhead de integração ponto-a-ponto, e já é tema de pesquisa sobre segurança de acesso (ver paper "Prompts Don't Protect").</li>
+<li>6. <strong>Fine-tuning de modelos pequenos com RAG em vez de usar modelos maiores</strong>: paper do ACL 2026 Industry Track mostra LLMs menores, ajustados com RAG, superando modelos maiores em testes de hardware automotivo (hardware-in-the-loop), reduzindo custo de inferência.</li>
+</ul>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para medir agentes LLM que automatizam a construção de sistemas RAG de ponta a ponta.</li>
+<li><strong>Is Agentic RAG worth it? An experimental comparison of RAG approaches</strong> (ACL 2026 Industry Track) — compara empiricamente RAG tradicional contra o paradigma "agentic RAG", em que o LLM orquestra todo o pipeline.</li>
+<li><strong>Smarter, not Bigger: Fine-Tuned RAG-Enhanced LLMs for Automotive Hardware-in-the-Loop Testing</strong> (ACL 2026 Industry Track) — mostra LLMs menores com fine-tuning + RAG batendo modelos maiores em testes automotivos, com custo de inferência menor.</li>
+<li><strong>Prompts Don't Protect: Architectural Enforcement via MCP Proxy for LLM Tool Access Control</strong> (EMNLP 2026 Industry Track) — argumenta que restringir ferramentas de um agente só por instrução de prompt não é seguro e propõe aplicar o controle de acesso na arquitetura, via proxy MCP.</li>
+<li><strong>Lazy Agents Answer Against Their Own Beliefs: RL with Verifiable Beliefs Teaches Them to Act on What They Believe</strong> (Hugging Face, paper mais upvotado da semana, 51 upvotes) — usa RL para impedir que agentes "chutem" respostas antes de reunir evidência suficiente, forçando coerência entre crença e ação.</li>
+<li><strong>REE: A Scientific Research Entrance Exam for AI Agents</strong> (Hugging Face Daily Papers) — benchmark no estilo "vestibular" para avaliar a capacidade de agentes de IA em tarefas de pesquisa científica.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">KDnuggets — The Minimal AI Engineer Toolkit for 2026</a></li>
+<li><a href="https://anaconda.com/guides/ai-development-tools">Anaconda — AI Development Tools</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Stack Overflow Blog — Is AI really reshaping the developer market?</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers learning right now</a></li>
+<li><a href="https://docs.langchain.com/oss/python/releases/changelog/index.html">LangChain — Changelog</a></li>
+<li><a href="https://releasebot.io/updates/langchain-ai/langchain">Releasebot — LangChain Updates</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track — Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track — Proceedings</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://buttondown.com/agent-k/archive/llm-daily-november-13-2026/">LLM Daily Newsletter — 13/11/2026</a></li>
+<li><a href="https://huggingface.co/papers/trending">Hugging Face — Trending Papers</a></li>
+<li><a href="https://ossinsight.io/trending/ai">OSS Insight — AI Trending</a></li>
+<li><a href="https://shop.zimaspace.com/blogs/tech-ai-hub/top-10-open-source-ai-projects-trending-on-github-in-2026">ZimaSpace — Top 10 Open-Source AI Projects Trending on GitHub in 2026</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 01/12/2026</div>
+</body></html>
