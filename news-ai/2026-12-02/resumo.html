@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 02/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 02/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Gemini 4 Neon</strong> (18/11/2026): o Google lançou o Gemini 4 Neon, modelo intermediário entre o Gemini 4 Carbon (tarefas longas e complexas) e o Gemini 4 Hydrogen (mais rápido/barato). Já disponível no Google Antigravity (desktop, CLI e extensão de IDE) e via API para assinantes Google AI Pro/Ultra; o Antigravity Orchestrator agora permite emparelhar o Neon como planejador com o Hydrogen como executor na mesma sessão.</li>
+<li><strong>Reflection Beam</strong> (AWS/Reflection AI): modelo open-weight esparso (mixture-of-experts) voltado para codificação agêntica e tarefas de engenharia de software multi-etapas, disponível no AWS Bedrock/SageMaker.</li>
+<li><strong>GPT-6.1 Sol vs. GPT-6 Astra (DeepSWE v1.1)</strong>: segundo a OpenAI/AWS, o GPT-6.1 Sol empata com o GPT-6 Astra no benchmark DeepSWE v1.1 a aproximadamente 1/5 do custo por tarefa — relevante para quem está otimizando custo de agentes de codificação em produção.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Hugging Face harness-hub (LoRA "pi-adapted")</strong> (~01/12/2026): adaptador LoRA para Qwen3.8-27B especializado no harness "pi" elevou o score no SWE-bench Pro Hard (51 tarefas mais difíceis) de 39,2% para 64,7% (+25,5 pontos), cortando ~4,5x os tokens gerados. Mostra que o "harness" (como o modelo interage com o ambiente) pesa tanto quanto o modelo em si.</li>
+<li><strong>mini-swe-agent v2</strong> (SWE-agent/Princeton+Stanford): agente de ~100 linhas de Python, só com acesso a bash (sem tool-calling nativo), reporta >74% no SWE-bench Verified segundo o próprio projeto — reforça a tese de que o modelo importa mais que a complexidade do scaffold.</li>
+<li><strong>Amazon CLI Agent Orchestrator</strong> (awslabs): orquestração multiagente de CLIs de codificação com IA rodando em sessões tmux isoladas, útil para pipelines com múltiplos agentes CLI em paralelo.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Estudo da Microsoft sobre over-editing de agentes</strong> ("How Much Do Coding Agents Over-Edit, and Why?", arXiv 2611.34875): no SWE-bench Verified, 61% das edições extras dos agentes são testes e 13% documentação; no DeepSWE, 58% das edições extras são código. Os testes escritos pelo próprio agente detectam 68% dos bugs injetados (vs. 77% dos testes originais da tarefa) — poda automática de código não-necessário tem recall de 67% e precisão de 46%, e 89% dos patches "podados" ainda resolvem a tarefa.</li>
+<li><strong>Retries como variável de benchmark</strong>: a Databricks argumenta que uma única passagem de retry pode elevar substancialmente a taxa de sucesso de agentes de codificação, defendendo que a política de retry seja sempre reportada junto com o score (comparação feita com o agente interno Genie Code: 76,6% de acurácia em 401 tarefas, custo médio de US$ 0,55/tarefa, budget de 20 min por tarefa).</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>vLLM — observabilidade</strong>: discussão ativa na comunidade vLLM sobre adicionar um componente dedicado de observabilidade/avaliação, já que o projeto expõe métricas via Prometheus (uso de KV cache, latência de request, throughput de tokens, tempo de fila) usadas por integrações como Datadog e Grafana Cloud.</li>
+<li><strong>PyTorch torchtitan</strong>: plataforma nativa do PyTorch para treinamento de modelos generativos em larga escala, ganhando tração como alternativa simplificada a stacks de treino mais pesados.</li>
+<li><strong>MCP — Enterprise-Managed Authorization</strong>: a extensão de autorização gerenciada para empresas no Model Context Protocol atingiu status estável, relevante para quem está expondo servidores MCP internamente com controle de acesso corporativo.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>elementalsouls/Claude-BugHunter</strong> (⭐ 1.587 hoje) — conjunto de skills para o Claude Code voltado a caça de bugs e red team externo.</li>
+<li><strong>mvanhorn/last30days-skill</strong> (⭐ 757 hoje) — skill de agente que pesquisa um tema em várias plataformas e gera um resumo automático dos últimos 30 dias.</li>
+<li><strong>jingyaogong/minimind</strong> (⭐ 699 hoje) — treina um modelo de linguagem de 64M parâmetros do zero em cerca de duas horas, útil para quem quer entender o pipeline completo de pré-treino sem custo de infraestrutura pesada.</li>
+<li><strong>HKUDS/CLI-Anything</strong> (⭐ 618 hoje) — torna qualquer software operável nativamente por agentes de IA via interface de linha de comando.</li>
+<li><strong>p-e-w/heretic</strong> (⭐ 520 hoje) — modifica modelos de linguagem sem re-treino para reduzir censura excessiva e "bajulação" (sycophancy) das respostas.</li>
+<li><strong>Tracer-Cloud/opensre</strong> (Python, ⭐ 314 hoje) — agente open-source para confiabilidade (SRE) em pipelines de CI/CD.</li>
+<li><strong>SWE-agent/mini-swe-agent</strong> (Python, ⭐ 23 hoje) — agente enxuto de ~100 linhas que resolve issues reais do GitHub, citado no destaque de benchmarks acima.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Harness-aware fine-tuning</strong>: adaptar o modelo ao "harness" (ambiente/scaffold de execução) específico, em vez de só trocar o modelo, pode valer mais pontos de benchmark do que trocar de modelo base — caso do adaptador LoRA da Hugging Face que levou o SWE-bench Pro Hard de 39,2% para 64,7% cortando 4,5x os tokens.</li>
+<li><strong>Política de retry explícita em avaliação de agentes</strong>: tratar "número de tentativas" como parâmetro de primeira classe ao reportar scores de agentes de codificação, já que um único retry pode mudar substancialmente o ranking (defendido pela Databricks após testar o Genie Code com budget fixo de 20 min/tarefa).</li>
+<li><strong>Scaffolds minimalistas (bash-only agents)</strong>: agentes como o mini-swe-agent (100 linhas, sem tool-calling nativo) atingindo >74% no SWE-bench Verified mostram que simplificar o harness pode igualar ou superar scaffolds complexos — o modelo subjacente pesa mais que a engenharia do agente.</li>
+<li><strong>Poda automática de edições desnecessárias em patches de agentes</strong>: técnica estudada pela Microsoft para remover código extra que agentes adicionam sem necessidade (recall 67%, precisão 46%), mantendo 89% dos patches "podados" ainda funcionais — relevante para quem revisa PRs gerados por IA.</li>
+<li><strong>Orquestração multiagente em sessões isoladas (tmux)</strong>: rodar múltiplos agentes CLI de codificação em paralelo, cada um em sua própria sessão tmux isolada, como no awslabs/cli-agent-orchestrator, para evitar interferência de estado entre agentes.</li>
+<li><strong>Emparelhamento planejador/executor entre modelos</strong>: usar um modelo mais caro/lento como planejador e um mais rápido/barato como executor na mesma sessão de agente (padrão adotado pelo Google Antigravity com Gemini 4 Neon + Hydrogen), reduzindo custo sem perder qualidade de planejamento.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>How Much Do Coding Agents Over-Edit, and Why?</strong> (arXiv 2611.34875) — estudo da Microsoft sobre edições desnecessárias em patches de agentes de codificação no SWE-bench Verified e DeepSWE; quantifica quanto dessas edições são testes/documentação vs. código, e avalia a eficácia de podar o excesso.</li>
+<li><strong>Finding the Right Fit: Model-Harness Interactions across Agent Tasks</strong> (arXiv 2610.00917) — mostra como a escolha do harness pode mudar o desempenho do mesmo modelo em dezenas de pontos percentuais em tarefas de agente.</li>
+<li><strong>Beyond the Model: Demystifying Harness Effects in Software Engineering Agents</strong> (arXiv 2609.32459) — investiga de forma sistemática o impacto do harness isoladamente do modelo em agentes de engenharia de software.</li>
+<li><strong>AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development</strong> (arXiv 2611.25582) — benchmark para avaliar agentes de LLM que automatizam a própria construção de sistemas RAG, do zero ao deploy.</li>
+<li><strong>DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</strong> (arXiv 2607.07946) — benchmark usado por Amazon, Google e OpenAI para comparar agentes de codificação em tarefas de engenharia originais e de longo horizonte, citado nos lançamentos de modelo desta semana.</li>
+<li><strong>From Question Answering to Task Completion: A Survey on Agent System and Harness Design</strong> (arXiv 2606.20683) — survey que mapeia a evolução de sistemas de agentes de "responder perguntas" para "completar tarefas", cobrindo design de harness.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://blog.google/intl/en-in/products/introducing-gemini-4-neon/">Introducing Gemini 4 Neon — Google Blog</a></li>
+<li><a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/">Gemini 4 Neon in Google Antigravity</a></li>
+<li><a href="https://aws.amazon.com/blogs/machine-learning/introducing-reflection-beam-an-open-weight-model-for-agentic-coding-on-aws/">Introducing Reflection Beam — AWS ML Blog</a></li>
+<li><a href="https://aws.amazon.com/blogs/machine-learning/bring-near-astra-intelligence-to-everyday-work-with-gpt-6-1-sol-on-amazon-bedrock/">GPT-6.1 Sol on Amazon Bedrock — AWS ML Blog</a></li>
+<li><a href="https://aiweekly.co/alerts/harness-hub-ships-qwen38-27b-pi-adapted-lora-hits-647-on-swe-bench-pro-hard-and">harness-hub ships Qwen3.8-27B pi-adapted LoRA — AI Weekly</a></li>
+<li><a href="https://github.com/SWE-agent/mini-swe-agent">SWE-agent/mini-swe-agent — GitHub</a></li>
+<li><a href="https://github.com/awslabs/cli-agent-orchestrator">awslabs/cli-agent-orchestrator — GitHub</a></li>
+<li><a href="https://arxiv.org/pdf/2611.34875">How Much Do Coding Agents Over-Edit, and Why? — arXiv 2611.34875</a></li>
+<li><a href="https://www.techrepublic.com/article/news-ai-coding-agents-microsoft-pull-requests/">Microsoft Study Finds AI Coding Agents Lift Pull Requests by 24% — TechRepublic</a></li>
+<li><a href="https://databricks.com/blog/why-frontier-data-agent-outperforms-general-coding-agents-quality-and-cost">Why Frontier Data Agent Outperforms General Coding Agents — Databricks Blog</a></li>
+<li><a href="https://discuss.vllm.ai/t/add-llm-observability-data-management/2978.md">Add LLM observability data management — vLLM Forum</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/announcement/">MCP announcements — Model Context Protocol Blog</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python, diário</a></li>
+<li><a href="https://arxiv.org/pdf/2610.00917">Finding the Right Fit: Model-Harness Interactions across Agent Tasks — arXiv 2610.00917</a></li>
+<li><a href="https://arxiv.org/pdf/2609.32459">Beyond the Model: Demystifying Harness Effects in Software Engineering Agents — arXiv 2609.32459</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://arxiv.org/pdf/2607.07946">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks — arXiv 2607.07946</a></li>
+<li><a href="https://arxiv.org/pdf/2606.20683">From Question Answering to Task Completion — arXiv 2606.20683</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 02/12/2026</div>
+</body></html>
