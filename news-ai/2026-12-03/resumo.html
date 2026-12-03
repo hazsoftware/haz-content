@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 03/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 03/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.2 Sol</strong> (OpenAI, 17/11/2026): precificado em US$ 2 / US$ 10 por milhão de tokens (entrada/saída), mesmo preço do GPT-6.1 Sol; pontua 57 no índice Artificial Analysis — ganho marginal sobre a versão anterior, sem reprecificação.</li>
+<li><strong>Gemini 4 Hydrogen</strong> (Google, disponível no Vertex AI desde 12/11/2026): US$ 1,50 / US$ 7,50 por milhão de tokens, pontuação entre 51 e 54 no índice Artificial Analysis (fontes divergem) — relevante pra quem já usa Vertex e quer trocar de modelo sem mudar de plataforma.</li>
+<li><strong>Mistral Large 4</strong>: preview público em 06/10/2026, GA com <strong>open weights</strong> em 05/11/2026, a US$ 0,70 / US$ 2,10 por milhão de tokens — opção mais barata com pesos abertos pra quem quer rodar/fine-tunar localmente.</li>
+<li><strong>MCP (Model Context Protocol)</strong> — no aniversário de 2 anos do protocolo (24/11/2026), a Anthropic adicionou ao Claude suporte a <strong>skills, long-running tasks e upload de arquivos via MCP</strong>; uploads agora usam URL pré-assinada e não passam pela context window, reduzindo custo de tokens em integrações com arquivos grandes.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Claude Code</strong> — a atualização da semana 47 (16-22/11) trouxe geração automática de gráficos (auto-charts); as versões 2.1.205/2.1.206 desta semana foram majoritariamente correções. O recurso <strong>Claude Code Channels</strong> permite operar o agente via Discord e Telegram.</li>
+<li><strong>Codex CLI 0.163.0</strong> (OpenAI, GA em 15/10/2026): adicionou <strong>mid-stream steering</strong> — permite interromper e redirecionar o agente enquanto ele ainda está gerando a resposta, evitando retrabalho em tarefas longas.</li>
+<li><strong>GitHub Copilot CLI</strong> chegou à v1.0 (GA); o Copilot também passou a oferecer Gemini 3.7 Flash, Kimi K3 e MAI-Code-1.1-Flash no seletor de modelos.</li>
+<li><strong>Amp</strong> chegou ao Windows — fim da exclusividade Mac/Linux pra essa ferramenta de coding agent.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Devin Bots</strong> passaram a operar em modo <strong>"always-on"</strong> (semana 47), monitorando repositórios continuamente em vez de rodar só sob demanda.</li>
+<li><strong>Kiro Crew</strong> (Amazon, open-source) — sistema pra rodar múltiplos agentes Kiro em paralelo, compartilhando sessões, ferramentas e tarefas entre si.</li>
+<li>Segundo levantamento da Havoptic, a semana de 16-22/11/2026 registrou <strong>96 releases</strong> de ferramentas de coding AI (queda de 5% frente aos 101 da semana anterior) — sinal de que o ritmo de lançamentos, embora altíssimo, começa a estabilizar.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li>A especificação <strong>MCP de julho/2026</strong> (base da atualização de novembro) trouxe multi round-trip requests, roteamento por headers, resultados de listagem cacheáveis, hardening de autorização e um framework formal de extensões — vale revisar se seu servidor MCP já suporta essas mudanças.</li>
+<li>Paper do <strong>ACL 2026 Industry Track</strong> compara RAG tradicional vs. <strong>agentic RAG</strong> (quando o LLM decide sozinho se/quando buscar e iterar), analisando o trade-off entre qualidade e custo extra de latência/tokens — referência pra decidir qual arquitetura de RAG vale o investimento em produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>n8n-io/n8n</strong> (TypeScript, +142 estrelas hoje) — plataforma de automação de workflows com recursos nativos de IA e mais de 400 integrações; segue como escolha popular pra orquestrar agentes e pipelines de dados.</li>
+<li><strong>PostHog/posthog</strong> (Python, +33 estrelas hoje) — plataforma de product analytics que expandiu pra <strong>observability de IA</strong>, rastreando chamadas de LLM, custo e latência junto com o resto do produto.</li>
+<li><strong>Kiro Crew</strong> (Amazon, open-source) — orquestração de múltiplos agentes Kiro rodando em paralelo entre sessões e tarefas; cobertura do InfoQ aponta como aposta da Amazon em agentes "crew-based".</li>
+<li><strong>OpenClaw</strong> — gateway local de IA que conecta modelos a mais de 50 integrações, destacado pelo ByteByteGo como um dos projetos de IA que ganhou tração em 2026.</li>
+<li><strong>BaaRai/ARTEX</strong> — sistema de pentest automatizado com IA, listado entre os destaques semanais do Trendshift (semana de 16-22/11) — exemplo do crescimento de agentes aplicados a segurança ofensiva.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context Engineering</strong>: foco deslocando de "prompt engineering" pra gerenciar o que entra no contexto do agente (memória, RAG, poda de histórico, seleção de ferramentas). Levantamento da daily.dev aponta que devs já gastam em média <strong>11,4h/semana revisando código gerado por IA</strong> contra 9,8h/semana escrevendo código do zero — revisão e curadoria de contexto virou parte central do trabalho.</li>
+<li><strong>Agentic RAG</strong>: arquitetura em que o próprio LLM decide quando buscar, o que buscar e se deve iterar a busca, em vez de um pipeline fixo de retrieval. O paper do ACL 2026 ("Is Agentic RAG worth it?", arXiv 2601.07711) mede justamente esse trade-off de custo vs. ganho de qualidade.</li>
+<li><strong>Mid-stream steering</strong>: capacidade de interromper e redirecionar um agente enquanto ele ainda está gerando a resposta, já presente no Codex CLI 0.163.0 e sendo adotada por outras ferramentas (Cursor incluso) — reduz desperdício de tokens em tarefas que começam a desviar do objetivo.</li>
+<li><strong>LLM evals em CI/CD</strong>: Promptfoo, LangSmith e Braintrust consolidados como padrão pra testar e versionar prompts dentro do pipeline de integração contínua, tratando prompt engineering como disciplina medível e não mais tentativa-e-erro manual.</li>
+<li><strong>Orquestração multi-agente always-on</strong>: Devin Bots (always-on) e Kiro Crew (Amazon) sinalizam a virada de agentes "sob demanda" pra agentes que monitoram e disparam tarefas continuamente, sem acionamento manual a cada execução.</li>
+<li><strong>Fine-tuning com RL pra retrieval</strong>: frameworks como o MMRAG-RFT aplicam fine-tuning por reforço em dois estágios pra melhorar RAG multimodal (texto+imagem); na prática, times também usam o NeMo da NVIDIA pra fine-tunar modelos pequenos (ex. Nemotron) que substituem o modelo base em agentes de busca, cortando custo de inferência.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (<a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582</a>) — benchmark pra avaliar se agentes LLM conseguem automatizar, do zero, a construção de sistemas RAG completos.</li>
+<li><strong>Is Agentic RAG worth it? An experimental comparison of RAG approaches</strong> (<a href="https://arxiv.org/pdf/2601.07711">arXiv 2601.07711</a>, ACL 2026 Industry Track) — compara custo-benefício entre RAG tradicional e agentic RAG pra ajudar na escolha de design em produção.</li>
+<li><strong>Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG</strong> (<a href="https://arxiv.org/pdf/2501.09136">arXiv 2501.09136</a>) — survey de referência sobre arquiteturas em que o LLM decide ativamente quando e como buscar informação.</li>
+<li><strong>MMRAG-RFT</strong> — framework de fine-tuning por reforço em dois estágios pra RAG multimodal, citado como referência recente em pipelines de retrieval fine-tuning.</li>
+<li><strong>PostTrainBench</strong> (citado nas referências do AutoRAGBench) — avalia se agentes LLM conseguem automatizar o pós-treinamento (post-training) de outros LLMs.</li>
+<li><strong>EMNLP 2026 Industry Track</strong> — paper sobre deploy em produção do método de RL IGPO num assistente de busca com IA, reportando lift de <strong>3,17% em CTR</strong> num teste A/B online de 14 dias.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-47-2026">AI Coding Tools Digest — Week 47, 2026 (Havoptic)</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">AI Coding Tools Digest — Week 46, 2026 (Havoptic)</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">InfoQ — AI Coding News</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/">Model Context Protocol Blog</a></li>
+<li><a href="https://thenewstack.io/tns-daily/november-24-2026/">The New Stack — TNS Daily, 24/11/2026</a></li>
+<li><a href="https://buttondown.com/llmdrops/archive/gemini-4-carbon-claude-fable-52-gemini-4-hydrogen/">LLM Drops — Gemini 4 Hydrogen</a></li>
+<li><a href="https://capitalandcompute.net/blog/new-ai-models-november-2026/">Capital & Compute — New AI Models, November 2026</a></li>
+<li><a href="https://nhimg.org/llm-release-tracker">LLM Release Tracker</a></li>
+<li><a href="https://blog.bytebytego.com/p/top-ai-github-repositories-in-2026">ByteByteGo — Top AI GitHub Repositories in 2026</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/pdf/2601.07711">arXiv 2601.07711 — Is Agentic RAG worth it?</a></li>
+<li><a href="https://arxiv.org/pdf/2501.09136">arXiv 2501.09136 — Agentic RAG Survey</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">ACL Anthology — EMNLP 2026 Industry Track</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">Hugging Face — Awesome AI Agent Papers</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers Learning Right Now</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 03/12/2026</div>
+</body></html>
