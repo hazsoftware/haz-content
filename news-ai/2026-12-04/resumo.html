@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 04/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 04/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>DeepSeek V4.1-Flash 1017</strong> (03/12/2026): DeepSeek lançou a versão "ultra-fast" do V4.1-Flash e aposentou o V4-Pro. É um MoE multimodal com 552B de parâmetros de backbone e janela de contexto de até 1M tokens; a empresa afirma que supera o Kimi K3 em benchmarks de coding e cibersegurança, com score de 39,5 no índice da Artificial Analysis em modo de raciocínio máximo.</li>
+<li><strong>GLM-5.4</strong> (Z.AI, 02/12/2026): nova versão adicionada aos trackers de modelos; dados de benchmark ainda não consolidados publicamente, mas a linha GLM-5.3 já pontuava 45 no índice Artificial Analysis em modo max.</li>
+<li><strong>Amazon Ergo 1.0 "Open Reasoning"</strong> (01/12/2026): modelo de raciocínio com 1,1T de parâmetros (55B ativos) e contexto de 1M tokens; índice de inteligência 38 na Artificial Analysis, ~14,1 min e US$ 1,64 por tarefa nos benchmarks comparativos.</li>
+<li><strong>Google CellGemma E4B</strong> (DeepMind, 01/12/2026): entrou na mesma leva de lançamentos de dezembro ao lado de modelos da ByteDance e InclusionAI.</li>
+<li><strong>Gemini 4 Neon</strong>: rollout iniciado em 18/11/2026 via Gemini API, Google AI Studio, Android Studio e Gemini for Business, voltado a engenharia de software complexa e workflows multi-etapa.</li>
+<li><strong>Preço do Gemini 4 Carbon sobe</strong>: a partir de 01/12/2026 o preço padrão da API passa de US$ 2/US$ 10 para US$ 4/US$ 20 por milhão de tokens (entrada/saída) — dobrou.</li>
+<li><strong>Anthropic</strong> mantém endpoint compatível com a API da OpenAI, permitindo testar modelos Claude em integrações existentes trocando apenas base URL, API key e nome do modelo.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol)</strong>: a atualização de 28/07/2026 — descrita como a maior desde o lançamento — finalizou a transição para arquitetura stateless, tornou obrigatória a validação do parâmetro <code>iss</code> (fecha uma classe de ataques de mix-up) e definiu política formal de depreciação de 12 meses. Trouxe também o framework de extensões MCP Apps (workflows de UI para agentes) e EMA (tarefas de cibersegurança).</li>
+<li><strong>Weaviate</strong> embutiu servidor MCP nativo, aproximando o vector DB de agentes e IDEs; <strong>MariaDB</strong> lançou MariaDB AI RAG (beta) e um MCP Server Enterprise; <strong>Oracle</strong> abriu disponibilidade limitada do Autonomous AI Vector Database.</li>
+<li><strong>LlamaIndex</strong>: Workflows 1.0 estável e release do core 0.14.24 (19/08/2026) com correções em evaluator e code splitter. <strong>CrewAI</strong> segue em patches 1.14.x/1.15.x, com memória plugável e integração nativa com Snowflake. <strong>LangChain 1.0</strong> (desde out/2025) mantém compromisso de não quebrar compatibilidade até a 2.0.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de runtime open-source para construir agentes autônomos, lançado pela DeepSeek.</li>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para rodar múltiplos agentes de coding Kiro em paralelo sobre várias tarefas.</li>
+<li><strong>Agentic Resource Discovery (ARD)</strong>: padrão aberto liderado pelo Google e parceiros da indústria para descoberta de ferramentas e agentes de IA.</li>
+<li>Semana 46/2026 registrou 97 releases de ferramentas de coding com IA; destaques incluem o <strong>Claude Code</strong> com "Code Mode" experimental e o <strong>Amp</strong> adicionando cloud agent boxes.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Observabilidade de RAG</strong> passou a cobrir também a camada de vector DB, não só tracing de prompts — Grafana tem dashboard dedicado (latência de query, throughput, taxa de sucesso de operações) e Splunk recomenda cruzar métricas de banco com sinais de retrieval para detectar degradação silenciosa.</li>
+<li><strong>DeepInfra</strong> levantou US$ 107M em Series B para escalar sua nuvem de inferência.</li>
+<li><strong>Context Engineering</strong> está em "Adopt" no Technology Radar da Thoughtworks desde abril/2026, como prática central para sistemas multi-agente.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>rustdesk/rustdesk</strong> (Rust, ⭐263 hoje) — app de acesso remoto open-source self-hostable, alternativa ao TeamViewer; segue no topo do trending geral.</li>
+<li><strong>n8n-io/n8n</strong> (TypeScript, ⭐169 hoje) — ferramenta de automação de workflows com recursos de IA e mais de 400 integrações, self-hostable ou cloud; forte adoção em pipelines de agentes.</li>
+<li><strong>makeplane/plane</strong> (TypeScript, ⭐65 hoje) — gestão de projetos open-source concorrente de Jira/Linear.</li>
+<li><strong>pola-rs/polars</strong> (Rust, ⭐37 hoje) — engine de DataFrames de alta performance, cada vez mais usado em pipelines de preparação de dados para treino/RAG.</li>
+<li><strong>PostHog/posthog</strong> (Python, ⭐37 hoje) — plataforma de analytics, session replay, feature flags e error tracking; usada para instrumentar produtos com IA.</li>
+<li><strong>perspective-dev/perspective</strong> (Rust, ⭐37 hoje) — componente de visualização de dados para datasets grandes ou em streaming.</li>
+<li><strong>apache/airflow</strong> (Python, ⭐25 hoje) — orquestração de workflows como código; base comum para pipelines de ML/dados que alimentam sistemas de IA.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context Engineering</strong>: em vez de um contexto compartilhado entre todos os agentes (que confunde o modelo e gera penalidade pesada de KV-cache), cada agente recebe um "slice" escopado de contexto vindo de uma fonte única confiável. Um survey de mar/2026 (arXiv 2507.13334) define cinco critérios de qualidade: relevância, suficiência, isolamento, economia e proveniência. Está em "Adopt" no Radar da Thoughtworks desde abr/2026.</li>
+<li><strong>Orquestração multi-agente</strong>: LangGraph é citado como o framework de produção dominante em 2026 para coordenar múltiplos agentes; falhas em sistemas multi-agente são atribuídas mais à fragmentação de contexto do que a orquestração fraca.</li>
+<li><strong>RAG Agêntico</strong>: sistemas em que agentes decidem dinamicamente estratégias de retrieval, cobertos pelo survey SoK: Agentic RAG (arXiv 2603.07379), que propõe taxonomia e arquiteturas de referência; o AutoRAGBench (arXiv 2611.25582) surge como benchmark específico para medir agentes que automatizam a construção de sistemas RAG.</li>
+<li><strong>Evals integradas a CI/CD</strong>: ferramentas como Promptfoo, LangSmith e Braintrust tratam prompt engineering como disciplina versionada e testável dentro do pipeline de CI/CD, não mais ajuste manual ad hoc.</li>
+<li><strong>Revisão de código gerado por IA como skill central</strong>: levantamento do daily.dev aponta que devs já passam mais tempo revisando código gerado por agentes do que escrevendo, com foco crescente em avaliação de agentes, orquestração multi-agente e revisão de segurança.</li>
+<li><strong>Modelos locais quantizados</strong>: Ollama e MLX continuam como padrão para rodar LLMs quantizados localmente, parte do "toolkit mínimo" recomendado para AI engineers em 2026.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para medir agentes LLM que automatizam todo o ciclo de desenvolvimento de sistemas RAG, do design à avaliação.</li>
+<li><strong>SoK: Agentic Retrieval-Augmented Generation (RAG)</strong> (arXiv 2603.07379) — survey que propõe taxonomia, arquiteturas e direções de pesquisa para RAG agêntico.</li>
+<li><strong>A Survey of Context Engineering for Large Language Models</strong> (arXiv 2507.13334) — formaliza "context engineering" com cinco critérios de qualidade (relevância, suficiência, isolamento, economia, proveniência), citado como referência central para quem projeta sistemas multi-agente.</li>
+<li><strong>Agentic AI in the Software Development Lifecycle</strong> (arXiv 2604.26275) — evidência empírica sobre como agentes de IA já estão remodelando arquitetura e processo de engenharia de software.</li>
+<li><strong>MiroThinker</strong> (Hugging Face trending) — agente de pesquisa open-source capaz de até 600 chamadas de ferramentas por tarefa, com janela de contexto de 256K tokens.</li>
+<li><strong>SimpleMem</strong> (Hugging Face trending) — proposta de memória eficiente de longo prazo para agentes LLM, atacando o problema de persistência de estado em sessões longas.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">AI Coding Tools Digest — Week 46, 2026 — Havoptic</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding News — InfoQ</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">Developers learning right now: hiring matters — daily.dev</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://arxiv.org/pdf/2603.07379">SoK: Agentic RAG — arXiv 2603.07379</a></li>
+<li><a href="https://arxiv.org/pdf/2507.13334">A Survey of Context Engineering for LLMs — arXiv 2507.13334</a></li>
+<li><a href="https://arxiv.org/pdf/2604.26275">Agentic AI in the SDLC — arXiv 2604.26275</a></li>
+<li><a href="https://huggingface.co/papers/trending">Hugging Face — Trending Papers</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://llmgateway.io/timeline/2026">LLM Gateway — Timeline de releases 2026</a></li>
+<li><a href="https://thenextweb.com/news/deepseek-v4-1-flash-launch-v4-pro-retired-price-cut">DeepSeek launches V4.1-Flash and retires V4-Pro — TheNextWeb</a></li>
+<li><a href="https://scmp.com/tech/big-tech/article/3367051/deepseek-says-new-flash-ai-model-beats-kimi-k3-cyber-coding-benchmarks">DeepSeek says new Flash AI model beats Kimi K3 — SCMP</a></li>
+<li><a href="https://artificialanalysis.ai/pt/models/comparisons/amazon-ergo-vs-deepseek-v4-1-flash-1017">Amazon Ergo vs DeepSeek V4.1-Flash 1017 — Artificial Analysis</a></li>
+<li><a href="https://www.deeplearning.ai/the-batch/deepseeks-flash-leapfrogs-pro-again">DeepSeek's Flash Leapfrogs Pro Again — The Batch</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Introducing Gemini 4 Neon — Google Blog</a></li>
+<li><a href="https://www.philschmid.de/google-deepmind-roundup-nov-2026">Google DeepMind Roundup (Nov 2026) — philschmid.de</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">Biggest-ever MCP update — SiliconANGLE</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">MCP graduates to enterprise infrastructure — Agentic AI Foundation</a></li>
+<li><a href="https://www.techtarget.com/searchdatamanagement/news/366642580/Qdrant-boosts-performance-reliability-to-meet-AI-needs">Qdrant boosts performance and reliability — TechTarget</a></li>
+<li><a href="https://www.thoughtworks.com/en-cl/radar/techniques/context-engineering">Context Engineering — Thoughtworks Technology Radar</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 04/12/2026</div>
+</body></html>
