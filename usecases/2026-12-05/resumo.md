@@ -1,0 +1,5 @@
+# Usecases de IA — 05/12/2026
+
+- **Claude Code — instalação de plugins via Git e execução de skills em background**: a versão 2.1.337 (4/12) passou a permitir `/plugin install <endereço git>` direto no terminal (aceitando `git@`, `https://` ou `owner/repo`), além de permitir rodar skills "em background" em sessões Desktop, cloud e Remote Control, liberando o usuário para continuar trabalhando enquanto a skill executa. Fonte: [Changelog do Claude Code](https://code.claude.com/docs/en/changelog)
+
+- **Hermes Agent (Nous Research) — plugins de mensageria e novo discovery de MCP**: a release estável v0.23.6 (1-2/12) moveu a integração com Feishu/Lark, QQ Bot, DingTalk e WeChat (Weixin) para plugins opcionais, permitindo conectar o agente a esses apps de mensagens populares na Ásia sob demanda, e o canary de 4/12 reformulou o MCP para um caminho de descoberta via SDK v2, simplificando o uso do comando `hermes mcp`. Fonte: [Releases do Hermes Agent no GitHub](https://github.com/NousResearch/hermes-agent/releases)
