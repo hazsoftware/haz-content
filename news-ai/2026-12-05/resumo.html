@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 05/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 05/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude via AWS AI Factories</strong>: a Anthropic anunciou disponibilidade do Claude através de infraestrutura dedicada operada pela AWS dentro do próprio data center do cliente, servida via Amazon Bedrock — prompts e saídas não saem do ambiente do cliente, mirando bancos e governo com exigência de dados on-premise.</li>
+<li><strong>Gemini 4 Live e Live Translate</strong> (02/12/2026): o Google reduziu a latência inicial de áudio para 0,39s (antes >1s no Gemini 3.8 Live) e lançou tradução de voz em tempo real para mais de 70 idiomas.</li>
+<li><strong>Claude Opus 4.8</strong>: a Anthropic removeu o "fast mode" do modelo em 30/11/2026, sem explicação oficial detalhada — devs que dependiam da latência reduzida devem revisar pipelines.</li>
+<li><strong>OpenAI dots</strong>: os assistentes proativos "dots" (que assumem tarefas contínuas em apps e sites conectados) foram expandidos para todo o plano Plus globalmente e passaram a vir habilitados por padrão no Enterprise, com checagens de aprovação obrigatórias para ações sensíveis (ex. enviar e-mail) e um novo Privacy Center.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain</strong>: langchain-core está na v1.6.4 (21/09/2026) e o pacote langchain principal na v1.3.15 (20/09/2026).</li>
+<li><strong>CrewAI</strong>: chegou à v1.15.25 em outubro/2026, consolidando o foco enterprise iniciado na atualização v1.14.6 de junho/2026.</li>
+<li><strong>LlamaIndex Workflows 1.0</strong>: estabilizado desde junho/2026; o projeto está deslocando o foco para parsing de documentos via LlamaParse.</li>
+<li><strong>MCP (Model Context Protocol) 2026-07-28</strong>: a revisão mais recente do protocolo trocou o rastreamento por sessão por metadados no parâmetro <code>_meta</code> de cada request, moveu "tasks" para uma extensão separada e reforçou autorização; o SDK oficial em Ruby chegou à v1.0 com 100% de conformidade. O MCP agora é governado pela Agentic AI Foundation, dentro da Linux Foundation.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>karpathy/autoresearch</strong> (trending hoje, 246★): agentes de IA que executam pesquisa automática sobre treinamento do nanochat em GPU única, de Andrej Karpathy.</li>
+<li><strong>GEPA</strong> (gepa-ai/gepa): framework que otimiza prompts, código e outros artefatos usando IA reflexiva (reflective optimization) em vez de busca por gradiente.</li>
+<li><strong>andrewyng/openworker</strong> (297★ hoje): novo projeto de Andrew Ng na linha de workers/agentes autônomos, ainda sem descrição pública detalhada.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>unslothai/unsloth</strong> (175★ hoje): interface local para treinar e rodar LLMs e modelos de difusão, com suporte a GGUF, MLX e FLUX — alternativa leve a stacks de fine-tuning em nuvem.</li>
+<li><strong>jundot/omlx</strong> (75★ hoje): servidor de inferência LLM com continuous batching e cache em SSD otimizado para Apple Silicon, gerenciável via menu bar do macOS.</li>
+<li><strong>lightseekorg/tokenspeed</strong> (9★ hoje): motor de inferência LLM focado puramente em velocidade de serving.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>debpalash/VoiceStudio</strong> (Python, 738★ hoje) — alternativa 100% local e open-source ao ElevenLabs: clonagem de voz, dublagem, transcrição e audiobooks sem depender de API paga.</li>
+<li><strong>nextlevelbuilder/ui-ux-pro-max-skill</strong> (611★ hoje) — skill de IA que injeta "inteligência de design" em agentes de código para produzir UI/UX consistente entre plataformas.</li>
+<li><strong>Alishahryar1/free-claude-code</strong> (Python, 388★ hoje) — camada que permite usar Claude Code, Codex e outros harnesses de coding agent gratuitamente via terminal, app, IDE, celular ou browser.</li>
+<li><strong>ayghri/i-have-adhd</strong> (338★ hoje) — skill para coding agents que impede o modelo de "enterrar" a resposta final em meio a texto irrelevante, com saída otimizada para leitura rápida.</li>
+<li><strong>unslothai/unsloth</strong> (Python, 175★ hoje) — ver seção de infraestrutura acima.</li>
+<li><strong>karpathy/autoresearch</strong> (Python, 246★ hoje) — ver seção de agentes acima.</li>
+<li><strong>jundot/omlx</strong> (Python, 75★ hoje) — ver seção de infraestrutura acima.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: classificado no anel "Adopt" do Technology Radar da Thoughtworks desde abril/2026 — já é tratado como prática madura, não mais experimental, com prompt caching para instruções estáticas reduzindo custo e tempo até o primeiro token.</li>
+<li><strong>Orquestração multi-agente com sub-agentes</strong>: usada para isolar e resumir subtarefas em workflows longos, evitando que o contexto principal "exploda"; frameworks como LangGraph e CrewAI tratam a orquestração como a camada que decide o que cada agente enxerga (retrieval, tool calls, estado entre etapas).</li>
+<li><strong>GraphRAG híbrido</strong>: combina travessia de knowledge graph (para capturar fatos conectados) com retrieval vetorial tradicional — ganhando espaço onde RAG puramente vetorial perde relações entre entidades.</li>
+<li><strong>Progressive disclosure / retrieval just-in-time</strong>: substitui prompts estáticos enormes por índices leves que o agente expande sob demanda, reduzindo tokens desperdiçados em contexto não utilizado.</li>
+<li><strong>"Agent engineering" pós-context engineering</strong>: segundo o repositório Awesome-Context-Engineering, desde março/2026 o campo está migrando de "montar o contexto certo" para compaction, caching e observability voltados a agentes de execução longa.</li>
+<li><strong>Critérios formais de qualidade de contexto</strong>: paper de Vishnyakova (arXiv 2603.09619, mar/2026) propõe que prompt engineering isolado não basta para sistemas multi-agente, defendendo critérios mensuráveis — relevância, suficiência, isolamento, economia e proveniência — para avaliar o que cada agente recebe.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>MiroThinker v1.0</strong> (Hugging Face) — agente de pesquisa open-source voltado a tool-augmented reasoning e information-seeking, destaque atual na página de trending papers do Hugging Face.</li>
+<li><strong>SimpleMem: Efficient Lifelong Memory for LLM Agents</strong> — propõe memória de longo prazo eficiente para agentes LLM, reduzindo custo de manter histórico extenso sem perder recall.</li>
+<li><strong>Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG</strong> (arXiv 2501.09136) — survey consolidando a virada de RAG passivo para RAG controlado por agentes que decidem quando e o que recuperar.</li>
+<li><strong>FedRAG: A Framework for Fine-Tuning Retrieval-Augmented Generation Systems</strong> (arXiv 2506.09200) — framework para fine-tuning de sistemas RAG tanto em setup centralizado quanto federado, preenchendo uma lacuna de tooling citada pelos próprios autores.</li>
+<li><strong>Interact-RAG: Reason and Interact with the Corpus, Beyond Black-Box Retrieval</strong> (arXiv 2510.27566) — redesenha agentes RAG para interagir ativamente com o corpus em vez de tratá-lo como uma caixa-preta de busca por similaridade.</li>
+<li><strong>Context quality criteria para sistemas multi-agente</strong> (Vishnyakova, arXiv 2603.09619, mar/2026) — ver detalhes na seção de técnicas acima.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">github.com/trending (geral)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">github.com/trending/python</a></li>
+<li><a href="https://github.com/trending/jupyter-notebook?since=daily">github.com/trending/jupyter-notebook</a></li>
+<li><a href="https://www.theregister.com/devops/2026/07/23/model-context-protocol-prepares-to-break-with-its-stateful-past/5276722">The Register — MCP 2026-07-28</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">blog.modelcontextprotocol.io</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">SiliconANGLE — maior atualização do MCP</a></li>
+<li><a href="https://tech-insider.org/langchain-vs-llamaindex-vs-crewai-2026/">Tech Insider — LangChain vs LlamaIndex vs CrewAI 2026</a></li>
+<li><a href="https://www.thoughtworks.com/radar/techniques/context-engineering">Thoughtworks Radar — Context Engineering</a></li>
+<li><a href="https://neo4j.com/blog/agentic-ai/context-engineering-tools/">Neo4j — Context Engineering Tools</a></li>
+<li><a href="https://github.com/Meirtz/Awesome-Context-Engineering">Awesome Context Engineering (GitHub)</a></li>
+<li><a href="https://arxiv.org/pdf/2603.09619">arXiv 2603.09619 — Context Quality Criteria</a></li>
+<li><a href="https://arxiv.org/pdf/2501.09136">arXiv 2501.09136 — Agentic RAG Survey</a></li>
+<li><a href="https://arxiv.org/pdf/2506.09200">arXiv 2506.09200 — FedRAG</a></li>
+<li><a href="https://arxiv.org/pdf/2510.27566">arXiv 2510.27566 — Interact-RAG</a></li>
+<li><a href="https://huggingface.co/papers/trending">Hugging Face — Papers Trending</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">Hugging Face — Awesome AI Agent Papers</a></li>
+<li><a href="https://aiweekly.co/ai-news-today/edition/2026-12-01">AI Weekly — edição 01/12/2026</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 05/12/2026</div>
+</body></html>
