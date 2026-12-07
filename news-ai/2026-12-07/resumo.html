@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 07/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 07/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Codex CLI 0.168.0 / 0.169.0</strong>: passou a desabilitar configuração de projeto e servidores MCP em pastas não confiáveis por padrão, fechando um vetor de prompt injection via repositório clonado.</li>
+<li><strong>Especificação MCP 2026-07-28</strong> (já doada à Agentic AI Foundation, Linux Foundation, em dez/2025) segue como base: moveu o protocolo de stateful para request/response (permitindo deploy em serverless/edge), tirou "tasks" do core para uma extensão própria e passou a exigir validação do parâmetro <code>iss</code> contra ataques de mix-up. O registry oficial já passava de 9.600 listagens em abril/2026, com OpenAI, Google, Microsoft e AWS integrando MCP aos próprios stacks de agentes.</li>
+<li><strong>Gemini 4 Argon</strong>: mudança de precificação na API anunciada para 1/dez/2026, segundo cobertura agregada (não confirmada em changelog oficial do Google até o momento desta edição).</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Claude Code 2.1.335</strong> (2/dez/2026): adicionou suporte para configurar servidores MCP remotos direto do terminal, tab-complete para <code>/model</code> e <code>/effort</code>, abertura de arquivos ao lado do chat clicando no caminho, e um novo hook para capturar interrupções de execução.</li>
+<li><strong>GitHub Copilot CLI v1.0.118</strong> (1/dez/2026) e <strong>Copilot no VS Code v1.149</strong> (2/dez/2026) — ciclo de release semanal contínuo do Copilot.</li>
+<li><strong>Antigravity CLI 1.83.0</strong> (semana de 9-15/nov/2026): streams de agente resumíveis (resumable agent streams) e servidor MCP embutido.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li>O rastreador semanal da Havoptic contou <strong>97 releases</strong> de ferramentas de coding com IA na semana de 9-15/nov e <strong>96 releases</strong> na semana de 16-22/nov/2026 — ritmo de lançamento que mostra a velocidade do ecossistema de agentes de código permanecendo alta mesmo com leve queda semana a semana.</li>
+<li>Estudo apresentado no workshop <strong>REALM 2026</strong> (ACL Anthology) fez análise controlada de arquivos de contexto (AGENTS.md, CLAUDE.md) no Claude Code e no Codex: concluiu que agentes falham mais por falta de "habilidade de implementação" do que por falta de conhecimento do repositório em si.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582): benchmark com 9 tarefas e orçamento de 6h em uma única GPU para medir se agentes LLM conseguem automatizar a construção de sistemas RAG do zero; agentes superaram baselines desenhadas por humanos em 16,6 pontos em média.</li>
+<li>Estudo liderado por pesquisadores da <strong>ETH Zurich</strong> (arXiv 2602.11988): arquivos de contexto gerados automaticamente podem reduzir a taxa de sucesso de tarefas em comparação a não fornecer contexto algum, além de aumentar o custo de inferência em mais de 20%; arquivos escritos manualmente por humanos ajudam, ainda que pouco.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>Infisical/infisical</strong> (TypeScript, +702★ hoje) — plataforma open-source para gerenciar secrets, certificados, acesso e agentes de IA.</li>
+<li><strong>morluto/rea</strong> (+~24.300★ em novembro/2026) — ferramenta de reverse-engineering assistida por IA.</li>
+<li><strong>BaaRai/ARTEX</strong> (Go, +~23.800★ em novembro/2026) — framework multiagente de pentest ofensivo; controverso, já que o criador original retirou o repositório em outubro após denúncias de uso em ataques não autorizados a sistemas de produção, mas forks continuam ativos e em alta.</li>
+<li><strong>openai/openai-cookbook</strong> (Jupyter Notebook, +36★ hoje) — exemplos e guias oficiais para a API da OpenAI.</li>
+<li><strong>neuml/txtai</strong> (Python, +10★ hoje) — framework all-in-one para busca semântica e orquestração de LLMs.</li>
+<li><strong>apache/doris</strong> (Java, +2★ hoje) — banco de analytics em tempo real com busca híbrida voltado a agentes de IA.</li>
+<li><strong>Cloudflare Security Audit Skill</strong> — skill de auditoria de segurança para código gerado por agentes, citada com cerca de 71,5k★ acumuladas em rankings de novembro/2026.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering mínimo/seletivo</strong>: série de papers de 2026 (SWE-ContextBench, arXiv 2602.08316; ContextBench, arXiv 2602.05892; estudo de junho/2026, arXiv 2607.09691) mostra que contexto extra ou scaffolds de retrieval complexos não superam baselines simples em tarefas de coding — e um estudo da ETH Zurich (arXiv 2602.11988) achou que arquivos de contexto automáticos podem até reduzir a taxa de sucesso e aumentam custo de inferência em +20%, enquanto arquivos escritos por humanos (CLAUDE.md, AGENTS.md) ajudam de forma modesta.</li>
+<li><strong>Meta Context Engineering</strong>: técnica citada no benchmark SWE-EVO (arXiv 2512.18470) que otimiza automaticamente a montagem de contexto para o agente, reportando 89,1% no SWE-bench Verified contra 70,7% de baselines construídas manualmente (número ainda sem confirmação na fonte primária).</li>
+<li><strong>Agentic RAG</strong>: abordagem em que o próprio agente decide dinamicamente a estratégia de retrieval. O survey SoK (arXiv 2603.07379) consolida taxonomia e arquiteturas da área, e o AutoRAGBench (arXiv 2611.25582) mostra agentes LLM construindo sistemas RAG do zero com ganho médio de 16,6 pontos sobre baselines humanas.</li>
+<li><strong>MCP como camada padrão de integração de ferramentas</strong>: a spec 2026-07-28 trocou o protocolo stateful por request/response (permitindo deploy serverless/edge), moveu "tasks" para extensão e passou a exigir validação do parâmetro <code>iss</code> contra ataques de mix-up — adotada por OpenAI, Google, Microsoft e AWS nos respectivos stacks de agentes.</li>
+<li><strong>Avaliação contínua em CI/CD (LLM evals)</strong>: frameworks como Promptfoo, LangSmith e Braintrust sendo integrados direto no pipeline de CI/CD como prática padrão, citados como essenciais para capturar regressões de prompt antes do deploy em produção.</li>
+<li><strong>Revisão de segurança de código gerado por agentes</strong>: pesquisa recente (daily.dev) reporta devs gastando 11,4h/semana revisando código gerado por IA contra 9,8h/semana escrevendo código — com avaliação de IA, orquestração multiagente e revisão de segurança despontando como as skills mais demandadas no mercado.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark com 9 tarefas e orçamento de 6h em uma GPU para testar se agentes LLM automatizam a construção de sistemas RAG do zero; agentes superaram baselines humanas em 16,6 pontos em média.</li>
+<li><strong>SWE-EVO</strong> (arXiv 2512.18470) — benchmark para avaliar agentes de coding em cenários de evolução de software de longo horizonte; cita a técnica Meta Context Engineering alcançando 89,1% no SWE-bench Verified.</li>
+<li><strong>SWE-ContextBench</strong> (arXiv 2602.08316) — mede a capacidade de agentes de reutilizar contexto entre tarefas relacionadas; 1.476 tarefas cobrindo 51 repositórios em 9 linguagens.</li>
+<li><strong>Estudo ETH Zurich sobre arquivos de contexto</strong> (arXiv 2602.11988) — acha que CLAUDE.md/AGENTS.md gerados automaticamente podem reduzir a taxa de sucesso de tarefas em comparação a nenhum contexto, além de aumentar o custo de inferência em mais de 20%.</li>
+<li><strong>"Do We Still Need GraphRAG?"</strong> (arXiv 2604.09666) — introduz o benchmark RAGSearch, comparando RAG tradicional e GraphRAG em sistemas de busca agêntica.</li>
+<li><strong>SoK: Agentic Retrieval-Augmented Generation</strong> (arXiv 2603.07379) — survey que consolida taxonomia, arquiteturas e direções de pesquisa em RAG agêntica, citando trabalhos como JADE sobre o gap estratégico-operacional em RAG dinâmica.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">Havoptic — AI Coding Tools Digest Week 46, 2026</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-47-2026">Havoptic — AI Coding Tools Digest Week 47, 2026</a></li>
+<li><a href="https://www.havoptic.com/r/claude-code-2.1.335/index.md">Havoptic — Claude Code 2.1.335 release notes</a></li>
+<li><a href="https://www.havoptic.com/r/github-copilot-v1.0.118/index.md">Havoptic — GitHub Copilot CLI v1.0.118</a></li>
+<li><a href="https://www.havoptic.com/r/github-copilot-v1.0.119/index.md">Havoptic — GitHub Copilot v1.0.119</a></li>
+<li><a href="https://www.thehansindia.com/tech/upcoming-ai-updates-in-december-2026-google-openai-and-more-1147442">The Hans India — Upcoming AI updates in December 2026</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol Blog — posts sobre MCP</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">Agentic AI Foundation — MCP graduates to enterprise infrastructure</a></li>
+<li><a href="https://theregister.com/devops/2026/07/23/model-context-protocol-prepares-to-break-with-its-stateful-past/5276722">The Register — MCP prepares to break with its stateful past</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers learning right now: why hiring matters</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/pdf/2512.18470">arXiv 2512.18470 — SWE-EVO</a></li>
+<li><a href="https://arxiv.org/pdf/2602.08316">arXiv 2602.08316 — SWE Context Bench</a></li>
+<li><a href="https://arxiv.org/html/2602.11988">arXiv 2602.11988 — Estudo ETH Zurich sobre arquivos de contexto</a></li>
+<li><a href="https://arxiv.org/pdf/2604.09666">arXiv 2604.09666 — Do We Still Need GraphRAG?</a></li>
+<li><a href="https://arxiv.org/pdf/2603.07379">arXiv 2603.07379 — SoK: Agentic RAG</a></li>
+<li><a href="https://www.arxiv.org/pdf/2602.05892">arXiv 2602.05892 — ContextBench</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://www.analyticsvidhya.com/?p=259103">Analytics Vidhya — Top 10 GitHub Repositories Trending em novembro 2026</a></li>
+<li><a href="https://trendshift.io/weekly/2026/47">Trendshift — Weekly AI rankings, semana 47/2026</a></li>
+<li><a href="https://alphasignal.ai/news/open-source-artex-turns-ai-agents-into-autonomous-hacking-teams">AlphaSignal — ARTEX open-source turns AI agents into hacking teams</a></li>
+<li><a href="https://magica.com/news/artex-forks-persist-after-withdrawal-amid-attack-reports">Magica — ARTEX forks persist after withdrawal amid attack reports</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 07/12/2026</div>
+</body></html>
