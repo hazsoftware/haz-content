@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 08/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 08/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Amazon Ergo 1.0</strong> (1/12/2026): modelo de raciocínio aberto da AWS AI com janela de contexto de 1M tokens — mira casos de uso long-context que hoje dependem de truques de chunking em RAG.</li>
+<li><strong>Z.AI GLM-5.4</strong> (2/12/2026) e <strong>DeepSeek V4.1 Flash</strong> (variantes lançadas em 3/12 e 5/12/2026): ciclo de releases rápido dos modelos chineses abertos, pressionando preço/token nos provedores ocidentais.</li>
+<li><strong>Alibaba Qwen4 35B A3B</strong> (4/12/2026): novo modelo de ativação esparsa (MoE, 3B de parâmetros ativos) na família Qwen4, voltado a inferência mais barata em self-hosting.</li>
+<li><strong>Moonshot AI Kimi K3.1 Pro</strong> (5/12/2026): atualização da linha Kimi K3, com variante "abliterated" (sem guardrails) circulando em paralelo — atenção redobrada se for usar em produção.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>MCP vira stateless</strong> (spec 2026-07-28, ainda a referência vigente): a maior revisão da história do Model Context Protocol tornou o núcleo do protocolo stateless e moveu capacidades para extensões versionadas e opt-in, com janela de depreciação de 12 meses para versões legadas.</li>
+<li><strong>LangChain v1.4.0</strong> (1/9/2026, segue como base atual): suporte a MCP passou a vir embutido no próprio LangChain via namespace <code>langchain.mcp</code>, construído sobre FastMCP — o pacote separado <code>langchain-mcp-adapters</code> foi descontinuado e <code>MultiServerMCPClient</code> deu lugar a <code>MCPAdapter</code>.</li>
+<li><strong>unsloth</strong> (trending no GitHub hoje, 483⭐/dia): ferramenta local para treinar e rodar LLMs e modelos de difusão, com suporte a GGUF, MLX e FLUX — ganhando tração entre quem quer fine-tuning sem depender de nuvem.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Amazon Kiro Crew</strong>: sistema open-source para orquestrar múltiplos agentes de código Kiro rodando em paralelo, compartilhando sessões, ferramentas e tarefas — resposta direta a frameworks como CrewAI no nicho de coding agents.</li>
+<li><strong>Volume de releases de coding agents segue alto</strong>: digests semanais (Havoptic, semanas 46–47/2026) registraram 96–97 lançamentos de ferramentas de coding agent por semana em novembro, incluindo atualizações do Claude Code — sinal de que o ciclo de releases nesse espaço continua acelerado.</li>
+<li><strong>Agent Skills como padrão aberto</strong>: o formato Agent Skills, criado pela Anthropic, foi adotado também pela OpenAI, reforçando um padrão comum para empacotar habilidades reutilizáveis entre agentes de diferentes fornecedores.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>vLLM</strong> continua entre os repositórios Python mais ativos do dia no GitHub (98⭐/dia): motor de inferência/serving de alto throughput para LLMs, de referência para quem hospeda modelos próprios.</li>
+<li><strong>Observabilidade para IA</strong>: guias de stack 2026 apontam frameworks de avaliação (Promptfoo, LangSmith, Braintrust) integrados direto no CI/CD como prática cada vez mais padrão, junto com scanners de prompt injection em produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>unslothai/unsloth</strong> (Python, 483⭐ hoje) — ferramenta para treinar e rodar LLMs/modelos de difusão localmente, com suporte a GGUF, MLX e FLUX.</li>
+<li><strong>Panniantong/Agent-Reach</strong> (809⭐ hoje) — CLI que dá a agentes de IA acesso para ler e buscar conteúdo em sites como Twitter/X, Reddit e YouTube.</li>
+<li><strong>andrewyng/openworker</strong> (720⭐ hoje) — novo projeto de Andrew Ng relacionado a agentes de automação de trabalho.</li>
+<li><strong>BitterSecurity/Decepticon</strong> (684⭐ hoje) — agente autônomo de hacking para exercícios de red team.</li>
+<li><strong>langbot-app/LangBot</strong> (338⭐ hoje) — plataforma para construir chatbots agênticos em múltiplas plataformas de mensagem, com integração a vários provedores de LLM.</li>
+<li><strong>vllm-project/vllm</strong> (Python, 98⭐ hoje) — motor de inferência e serving de alto throughput e eficiência de memória para LLMs.</li>
+<li><strong>sickn33/agentic-awesome-skills</strong> (114⭐ hoje) — biblioteca com mais de 3.000 skills reutilizáveis para agentes de código como Claude Code, Codex e Cursor.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>MCP stateless + extensões versionadas</strong>: a spec 2026-07-28 do Model Context Protocol tirou estado do núcleo do protocolo e moveu funcionalidades (ex. metadados, melhorias de segurança) para extensões opt-in — impacta diretamente quem mantém servidores MCP, que têm até meados de 2027 para migrar antes do fim do suporte legado.</li>
+<li><strong>Agentic RAG com avaliação de custo-benefício</strong>: o paper "Is Agentic RAG worth it?" compara RAG padrão com RAG agêntico (onde o LLM decide dinamicamente quais ações tomar e quando iterar), concluindo que o ganho de qualidade nem sempre compensa o custo extra de tokens e latência — relevante para quem está decidindo se vale adicionar um orquestrador.</li>
+<li><strong>Reinforcement fine-tuning aplicado a RAG</strong>: frameworks como MMRAG-RFT usam RL em duas etapas (ranking grosseiro de documentos multimodais + geração de resposta) para melhorar RAG multimodal, indicando uma tendência de substituir fine-tuning supervisionado puro por RL também em pipelines de recuperação.</li>
+<li><strong>Context engineering como skill própria</strong>: pesquisas de mercado (CoderPad, daily.dev) citam engenharia de contexto, design de workflows de IA e auditoria de segurança de outputs como as habilidades mais demandadas de devs que trabalham com IA, acima de prompt engineering genérico.</li>
+<li><strong>Multi-agent orchestration em produção</strong>: ferramentas como Kiro Crew (Amazon) e frameworks de agentes do GitHub Copilot (integração estável com o Agent Framework da Microsoft em Python/.NET) mostram que orquestrar múltiplos agentes especializados — em vez de um agente monolítico — está se tornando o padrão de arquitetura para tarefas complexas de engenharia.</li>
+<li><strong>Fine-tuning local com quantização</strong>: a popularidade de unsloth (suporte a GGUF/MLX) reflete a tendência de rodar fine-tuning e inferência em hardware local/consumidor em vez de depender só de GPUs de nuvem, reduzindo custo por iteração de experimento.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Risk-Aware Decision-Making in LLM Agents</strong> (arXiv:2612.05236, 3/12/2026) — avalia cinco estratégias de abstenção, verificação e frescor de evidência para agentes que usam ferramentas, comparando quando um agente deve agir, verificar, perguntar ou se abster.</li>
+<li><strong>LLM-Guided Multi-Agent Evacuation Coordination</strong> (arXiv:2612.06777, 4/12/2026) — usa memória episódica e análise de tarefas cognitivas para coordenar agentes; eleva a taxa de evacuação zero-shot de 74,2% para 82,5% em simulações de incêndio florestal com memória episódica.</li>
+<li><strong>Emotion-Disentangled Memory Management Framework for LLM Agents</strong> (arXiv:2612.01725, 1/12/2026) — propõe separar conteúdo emocional do contexto geral em memória de longo prazo para agentes conversacionais.</li>
+<li><strong>AutoRAGBench</strong> (arXiv:2611.25582) — benchmark para medir a capacidade de agentes LLM de automatizar, do zero, o desenvolvimento de sistemas RAG completos.</li>
+<li><strong>Grounded Policy Learning for Computer Use Agents</strong> (arXiv:2612.04357) — destacado no ArXiv AI Research Digest de 4/12/2026 como uma das referências da semana em agentes que operam interfaces gráficas de computador.</li>
+<li><strong>Is Agentic RAG worth it?</strong> — compara desenho agêntico vs. RAG padrão, oferecendo diretrizes de trade-off entre desempenho e custo de orquestração.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://llmgateway.io/timeline/2026">LLM Gateway — AI Model Release Timeline 2026</a></li>
+<li><a href="https://www.llmreference.com/changelog/2026-12">LLM Reference — Changelog December 2026</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/">Model Context Protocol — blog</a></li>
+<li><a href="https://langchain.com/blog/mcp-in-langchain-stateless-protocol-elicitation-and-more">LangChain — MCP in LangChain</a></li>
+<li><a href="https://docs.langchain.com/oss/python/releases/changelog.md">LangChain — Changelog</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">SiliconANGLE — maior atualização do MCP</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (diário)</a></li>
+<li><a href="https://arxiv.org/abs/2612.05236">arXiv 2612.05236 — Risk-Aware Decision-Making in LLM Agents</a></li>
+<li><a href="https://arxiv.org/abs/2612.06777">arXiv 2612.06777 — LLM-Guided Multi-Agent Evacuation Coordination</a></li>
+<li><a href="https://arxiv.org/abs/2612.01725">arXiv 2612.01725 — Emotion-Disentangled Memory Management Framework</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://github.com/HuggerHustle/ai-radar/issues/390">ArXiv AI Research Digest — 2026-12-04</a></li>
+<li><a href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/">CoderPad — State of Tech Hiring 2026</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers Learning Right Now</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-47-2026">Havoptic — AI Coding Tools Digest, Week 47 2026</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 08/12/2026</div>
+</body></html>
