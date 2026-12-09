@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 09/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 09/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>OpenAI GPT-6.2 Astra e GPT-6.2 Sol</strong> (nota de release 17/11/2026, ainda a referência vigente na API): dupla de modelos mais recente listada no changelog oficial da OpenAI, sem detalhamento de preço/limites nas fontes disponíveis — vale checar o changelog direto antes de migrar workloads de produção.</li>
+<li><strong>SGLang v1.0.0</strong> (4/12/2026): primeira versão "1.0" do motor de serving/inferência do projeto, somando 1.835 pull requests de 418 contribuidores desde o início do projeto — sinaliza que o SGLang deixou de ser experimental e passa a competir diretamente com o vLLM em produção.</li>
+<li><strong>vLLM</strong>: série de releases 0.24–0.30 ao longo do segundo semestre de 2026 trouxe hardening de segurança (o motor parou de setar <code>CUDA_VISIBLE_DEVICES</code> internamente) e, na 0.26, "KV tiering" tratado como contrato de infraestrutura — relevante para quem dimensiona cache de KV em serving multi-GPU.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain 1.5.0</strong> (11/11/2026): remove suporte a Python 3.10; segue sobre a base do 1.4.0 (1/9/2026), que trouxe suporte a MCP embutido via namespace <code>langchain.mcp</code>, com <code>MCPAdapter</code> substituindo o antigo <code>MultiServerMCPClient</code>.</li>
+<li><strong>CrewAI v1.15.25</strong> (out/2026): consolidação dos backends plugáveis de memória e conhecimento introduzidos em maio/2026, reforçando o framework como opção madura para orquestração multi-agente em produção.</li>
+<li><strong>Vercel Labs lançou "fx"</strong>: agente de coding open-source experimental escrito em Zig — aposta em runtime mais leve e previsível do que implementações em Node/Python para agentes de terminal.</li>
+<li><strong>unsloth</strong> (trending no GitHub hoje, 344⭐/dia): ferramenta local para treinar e rodar LLMs e modelos de difusão, caminho popular para quem quer fine-tuning sem depender de GPU em nuvem.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de desenvolvedor de um runtime de execução open-source para construir agentes autônomos, concorrendo no mesmo espaço de Claude Agent SDK, OpenAI Agents SDK e Google ADK.</li>
+<li><strong>Volume de releases de coding agents segue acelerado</strong>: digest semanal da Havoptic (semana 46, 9–15/11/2026) contou 97 lançamentos de ferramentas de coding agent na semana — alta de 8% sobre a semana anterior (90) —, incluindo atualizações de Claude Code, OpenAI Codex CLI, Antigravity CLI e GitHub Copilot CLI.</li>
+<li><strong>hindsight</strong> (trending no GitHub hoje, 1.563⭐/dia, maior alta do dia): sistema de memória para agentes que aprende e se ajusta ao longo do tempo, em vez de depender só de contexto fixo por sessão.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>SGLang v1.0 e a série vLLM 0.24–0.30</strong> (ver acima) mostram os dois motores de serving de LLM mais usados endurecendo segurança e gestão de memória/cache ao mesmo tempo — sinal de que esse espaço está migrando de "experimental" para requisito de produção.</li>
+<li><strong>Avaliação contínua em CI/CD</strong>: guias de stack de IA para 2026 continuam recomendando frameworks de avaliação (Promptfoo, LangSmith, Braintrust) integrados direto no pipeline, tratando prompts como código versionado antes de cada deploy.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>hindsightai/hindsight</strong> (Python, 1.563⭐ hoje) — sistema de memória de agente que aprende e evolui com o tempo.</li>
+<li><strong>RinDig/icm-architect</strong> (Python, 842⭐ hoje) — skill de agente que transforma um processo ou problema em workspace de agente baseado em pastas.</li>
+<li><strong>unslothai/unsloth</strong> (Python, 344⭐ hoje) — ferramenta local para treinar e rodar LLMs e modelos de difusão, com suporte a GGUF/MLX.</li>
+<li><strong>langbot-app/LangBot</strong> (Python, 282⭐ hoje) — plataforma para construir chatbots agênticos em várias plataformas de mensagem, com integração a múltiplos LLMs.</li>
+<li><strong>datawhalechina/hello-agents</strong> (Python, 166⭐ hoje) — tutorial open-source de construção de agentes de IA do zero.</li>
+<li><strong>vllm-project/vllm</strong> (Python, 100⭐ hoje) — motor de inferência e serving de alto throughput e eficiência de memória para LLMs.</li>
+<li><strong>n8n-io/n8n</strong> (TypeScript, 145⭐ hoje) — plataforma de automação de workflows com recursos de IA e mais de 400 integrações.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: pesquisas de mercado (CoderPad, daily.dev) apontam engenharia de contexto — curar o que entra na janela do agente (ferramentas, memória, histórico) — como skill mais crítica do que prompt engineering genérico para quem trabalha com agentes em produção.</li>
+<li><strong>Avaliação e revisão de código gerado por IA</strong>: levantamento da daily.dev mostra devs gastando mais tempo revisando código de IA (11,4h/semana) do que escrevendo código (9,8h/semana) — avaliação de LLM, orquestração multi-agente e revisão de segurança aparecem como as skills mais demandadas.</li>
+<li><strong>MCP como protocolo default de conectividade</strong>: LangChain, CrewAI e outros frameworks já tratam MCP como padrão para conectar agentes a ferramentas e dados, deslocando esforço de engenharia de integração pontual para governança de servidores MCP.</li>
+<li><strong>Memória de agente de longo prazo</strong>: a popularidade imediata do hindsight (1.563⭐ em um dia) reforça que sistemas de memória que aprendem entre sessões — e não só RAG estático — estão virando peça padrão de arquitetura de agentes.</li>
+<li><strong>Fine-tuning local com quantização</strong>: unsloth (344⭐/dia) segue entre os projetos mais ativos, refletindo a tendência de rodar fine-tuning e inferência em hardware local/consumidor para cortar custo por iteração de experimento.</li>
+<li><strong>RAG agêntico avaliado por custo-benefício</strong>: benchmarks recentes (AutoRAGBench, RAGSearch) comparam RAG padrão com RAG agêntico — onde o LLM decide dinamicamente quais ações tomar — mostrando que o ganho de qualidade nem sempre compensa o custo extra de tokens e latência.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv:2611.25582) — benchmark com nove tarefas de desenvolvimento de sistemas RAG do zero por agentes LLM; baseline humano médio de 44,4 pontos, com setups de agente testados alcançando ganho médio de 16,6 pontos em sete das nove tarefas.</li>
+<li><strong>RAGShaper</strong> (arXiv:2601.08699) — gera dados de treino sintéticos para RAG agêntico via módulo InfoCurator, que constrói ambientes de recuperação com documentos distratores; os dados resultantes são usados para fine-tuning em trajetórias de agente.</li>
+<li><strong>AgenticRAGTracer</strong> (arXiv:2602.19127) — benchmark multi-hop com 1.305 exemplos, construído com assistência de LLM, criado para apontar em qual etapa exata um agente de RAG falha durante raciocínio em múltiplos saltos.</li>
+<li><strong>Do We Still Need GraphRAG?</strong> (arXiv:2604.09666) — compara RAG denso e GraphRAG como backend de recuperação para busca agêntica, cobrindo tanto agentes sem treino quanto agentes treinados via reinforcement learning.</li>
+<li><strong>RAGCap-Bench</strong> (arXiv:2510.13910) — avalia capacidades intermediárias de workflows de RAG agêntico (não só a resposta final), útil para depurar onde um pipeline de RAG perde qualidade.</li>
+<li><strong>PostTrainBench</strong> (proceedings ICML 2026) — benchmark que testa se agentes de IA conseguem automatizar etapas do pós-treinamento (fine-tuning, RLHF) de outros LLMs.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI — Model Release Notes</a></li>
+<li><a href="https://newreleases.io/project/pypi/vllm/release/0.26.0">vLLM 0.26.0 — Release Notes</a></li>
+<li><a href="https://rohitai.com/blog/vllm-0-26-open-source-serving-stack-ai-inference">vLLM 0.26 — KV Tiering as Infra Contract</a></li>
+<li><a href="https://github.com/sgl-project/sglang/releases">SGLang — Releases</a></li>
+<li><a href="https://docs.langchain.com/oss/python/releases/changelog.md">LangChain — Changelog</a></li>
+<li><a href="https://langchain.com/blog/mcp-in-langchain-stateless-protocol-elicitation-and-more">LangChain — MCP in LangChain</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">InfoQ — AI Coding News</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">Havoptic — AI Coding Tools Digest, Week 46 2026</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (diário)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/pdf/2601.08699">arXiv 2601.08699 — RAGShaper</a></li>
+<li><a href="https://arxiv.org/html/2602.19127">arXiv 2602.19127 — AgenticRAGTracer</a></li>
+<li><a href="https://arxiv.org/pdf/2604.09666">arXiv 2604.09666 — Do We Still Need GraphRAG?</a></li>
+<li><a href="https://arxiv.org/pdf/2510.13910">arXiv 2510.13910 — RAGCap-Bench</a></li>
+<li><a href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/">CoderPad — State of Tech Hiring 2026</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers Learning Right Now</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 09/12/2026</div>
+</body></html>
