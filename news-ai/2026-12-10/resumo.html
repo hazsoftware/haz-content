@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 10/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 10/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>LangChain 1.3.15 / langchain-core 1.6.4</strong> (set/2026): últimas versões estáveis da stack; as linhas antigas <strong>LangChain 0.3</strong> e <strong>LangGraph 0.4</strong> entram em fim de manutenção em dezembro/2026, ou seja, deixam de receber patches de segurança — quem ainda está nelas precisa migrar.</li>
+<li><strong>Trajetória dos modelos de código em 2026</strong>: GPT-5.2-Codex (dez/2025) → Claude Opus 4.6 e GPT-5.3-Codex, ambos otimizados para coding agêntico (fev/2026) → GPT-5.5 como flagship (jun/2026). Um tracker atualizado em 01/12/2026 indica que o próximo modelo de fronteira da Anthropic teve o pré-treinamento adiado em pelo menos 6 semanas, com início só em jan/2027 — sem lançamento de flagship da Anthropic previsto para dezembro.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Pi 1.0</strong> (Earendil, lançado 01/10/2026): agente de coding open-source para terminal, licença MIT, com sistema de tool-calling próprio chamado <strong>Codemode</strong> e suporte nativo a MCP — primeira versão estável major do projeto.</li>
+<li><strong>Qodo Gen CLI</strong>: framework de agentes configurados via arquivo, já vem com agentes prontos para code review, cobertura de testes e geração de release notes.</li>
+<li><strong>CrewAI v1.15.25</strong> (out/2026) e <strong>LlamaIndex Workflows 1.0</strong> (jun/2026): ambos consolidaram suas camadas de orquestração multi-agente para uso enterprise.</li>
+<li><strong>Codebuff</strong> abriu o código do seu framework multi-agente, permitindo construir agentes customizados sobre a mesma base usada pelo produto.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP 2026-07-28</strong>: quinta versão da especificação do Model Context Protocol, movendo o core para <strong>stateless</strong>, com Multi Round-Trip Requests, roteamento por headers, resultados de list cacheáveis e um framework formal de extensões. A extensão <strong>Enterprise-Managed Authorization</strong> já é estável. O protocolo está sob a Agentic AI Foundation (Linux Foundation) desde dez/2025.</li>
+<li><strong>Cursor 2.0</strong>: permite até 8 agentes trabalhando em paralelo usando git worktrees, sem conflito entre eles.</li>
+<li><strong>langchain-ai/deepagents</strong>: harness de agente "batteries-included" da LangChain, hoje entre os repositórios Python em alta no GitHub (39 estrelas no dia).</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Observabilidade de vector DB</strong> virou camada própria: o Grafana já tem dashboard dedicado de VectorDB Observability (latência de query, throughput, taxa de sucesso de operação), porque uma falha de retrieval muitas vezes aparece disfarçada de "erro do LLM".</li>
+<li><strong>Escala em produção</strong>: o guia 2026 do Redis cita o HubSpot rodando busca semântica sobre <strong>20 bilhões de vetores</strong>, reforçando que vector search já é infraestrutura crítica, não experimento.</li>
+<li>Stacks de observabilidade para RAG combinando <strong>Langfuse + vLLM + FAISS</strong> vêm sendo documentadas como padrão de referência para tracing ponta a ponta (do prompt ao retrieval).</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>hindsightai/hindsight</strong> (Python, ⭐ 1.573 hoje) — sistema de memória para agentes que aprende e evolui com o uso ao longo do tempo.</li>
+<li><strong>BitterSecurity/Decepticon</strong> (⭐ 601 hoje) — agente autônomo de hacking voltado para exercícios de red team.</li>
+<li><strong>Graphify-Labs/graphify</strong> (⭐ 464 hoje) — transforma bases de código e documentos em um knowledge graph consultável por ferramentas de AI coding.</li>
+<li><strong>NousResearch/hermes-agent</strong> (⭐ 376 hoje) — agente que se descreve como capaz de crescer e se adaptar ao usuário ao longo do tempo.</li>
+<li><strong>langbot-app/LangBot</strong> (⭐ 265 hoje) — plataforma para construir bots agênticos integrados a múltiplos provedores de LLM, publicáveis em vários apps de chat.</li>
+<li><strong>Shubhamsaboo/awesome-llm-apps</strong> (Python, ⭐ 131 hoje) — coleção com mais de 100 apps de agentes de IA, agent skills e RAG prontos para referência.</li>
+<li><strong>anthropics/claude-quickstarts</strong> (⭐ 80 hoje) — projetos starter oficiais da Anthropic para construir aplicações com a Claude API.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: disciplina de decidir o que chega à janela de contexto do agente em cada passo, com quatro operações centrais — carregar de forma eager, buscar just-in-time, compactar e delegar a um subagente. O benchmark <strong>ConstraintRot</strong> (jun/2026) mede especificamente se o agente ainda respeita regras rígidas depois que o histórico foi compactado, expondo quanto contexto "se perde" na compressão.</li>
+<li><strong>Orquestração multi-agente paralela</strong>: Cursor 2.0 roda até 8 agentes simultâneos via git worktrees sem conflito; CrewAI (v1.15.25) e LlamaIndex Workflows (1.0) amadureceram essa camada para produção enterprise em 2026.</li>
+<li><strong>Memória de agente como componente separado</strong>: projetos como hindsight (1.573 ⭐ hoje) tratam memória como sistema próprio, não como contexto jogado no prompt. A literatura de 2026 já separa memória de longo prazo em cinco tipos — política, fato, preferência, episódica e trace — cada um com regras de governança diferentes.</li>
+<li><strong>Avaliação contínua (evals em CI/CD)</strong>: ferramentas como Promptfoo, LangSmith e Braintrust sendo plugadas direto no pipeline de deploy, tratando prompt engineering como disciplina versionada e testável, não tentativa e erro manual.</li>
+<li><strong>MCP stateless e autorização enterprise</strong>: a migração do MCP para um core stateless (spec 2026-07-28) e a extensão Enterprise-Managed Authorization (já estável) são o que está permitindo adoção do protocolo em ambientes corporativos com controle de acesso real.</li>
+<li><strong>Inferência local-first</strong>: rodar modelos quantizados localmente com um único comando via Ollama ou MLX ganhou tração como alternativa viável a chamadas de API para cargas de desenvolvimento e teste, reduzindo custo e latência de iteração.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Fine-tuning with RAG for Improving LLM Learning of New Skills</strong> (arXiv 2510.01375) — mostra que os ganhos de retrieval podem ser internalizados via fine-tuning direcionado, generalizando entre escalas de modelo (7B/14B) e arquiteturas de agente (ReAct/StateAct).</li>
+<li><strong>CLAP — Closed-Loop Agent Post-training</strong> (alphaXiv 2607.01846, jul/2026) — método de ciclo fechado que combina fine-tuning supervisionado com grounding via RAG para agentes de domínio, com foco em gating de avaliação antes do release.</li>
+<li><strong>FedRAG: A Framework for Fine-Tuning Retrieval-Augmented Generation Systems</strong> (arXiv 2506.09200) — framework para ajustar sistemas RAG tanto em arquiteturas centralizadas quanto federadas.</li>
+<li><strong>Agentic AutoSurvey: Let LLMs Survey LLMs</strong> (arXiv 2509.18661) — usa agentes de LLM para gerar e manter revisões de literatura automaticamente, relevante para quem precisa acompanhar o volume de papers sobre LLMs.</li>
+<li><strong>Measuring and Augmenting Large Language Models for Solving Capture-the-Flag Challenges</strong> (arXiv 2506.17644) — avalia e melhora a capacidade de LLMs em resolver desafios de CTF, dado relevante para quem trabalha com segurança ofensiva assistida por IA.</li>
+<li><strong>ConstraintRot</strong> (benchmark, jun/2026) — mede a taxa de violação de regras/políticas por agentes depois que o histórico de contexto passa por compactação, quantificando a "degradação" de instruções em pipelines com memória comprimida.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (daily)</a></li>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">KDnuggets — The Minimal AI Engineer Toolkit for 2026</a></li>
+<li><a href="https://datatalks.club/wiki/ai-tooling">DataTalks.Club Wiki — AI Tooling</a></li>
+<li><a href="https://sdtimes.com/ai/qodo-launches-cli-agent-framework/">SD Times — Qodo launches CLI agent framework</a></li>
+<li><a href="https://tech-insider.org/pi-1-0-coding-agent-tokens-cut-2026/">Tech Insider — Pi 1.0 coding agent</a></li>
+<li><a href="https://news.codebuff.com/p/codebuff-goes-open-source-beats-claude">Codebuff News — Codebuff goes open source</a></li>
+<li><a href="https://sdtimes.com/ai/cursor-2-0-enables-eight-agents-to-work-in-parallel-without-interfering-with-each-other">SD Times — Cursor 2.0</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Stack Overflow Blog — Is AI really reshaping the developer market?</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers learning right now</a></li>
+<li><a href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/">CoderPad — State of Tech Hiring 2026</a></li>
+<li><a href="https://arxiv.org/pdf/2510.01375">arXiv 2510.01375 — Fine-tuning with RAG for Improving LLM Learning of New Skills</a></li>
+<li><a href="https://www.alphaxiv.org/abs/2607.01846.md">alphaXiv 2607.01846 — CLAP: Closed-Loop Agent Post-training</a></li>
+<li><a href="https://arxiv.org/pdf/2506.09200">arXiv 2506.09200 — FedRAG</a></li>
+<li><a href="https://arxiv.org/pdf/2509.18661">arXiv 2509.18661 — Agentic AutoSurvey</a></li>
+<li><a href="https://arxiv.org/pdf/2506.17644">arXiv 2506.17644 — Measuring and Augmenting LLMs for CTF Challenges</a></li>
+<li><a href="https://blogs.oracle.com/developers/what-is-context-engineering-the-four-operations-that-decide-whether-your-agent-survives-production">Oracle Developers — What is context engineering</a></li>
+<li><a href="https://datacamp.com/blog/context-engineering-new-systems-design-for-ai">DataCamp — Context engineering: new systems design for AI</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/">Model Context Protocol Blog — The New MCP Roadmap / MCP 2026-07-28</a></li>
+<li><a href="https://claude.com/resources/articles/bringing-mcp-2026-07-28-to-claude">Claude — Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://tech-insider.org/langchain-vs-llamaindex-vs-crewai-2026/">Tech Insider — LangChain vs LlamaIndex vs CrewAI 2026</a></li>
+<li><a href="https://nhimg.org/ai-agent-frameworks-timeline">AI Agent Frameworks Timeline</a></li>
+<li><a href="https://redis.io/blog/vector-search-database-news-2026-guide.md">Redis — Vector search database: news & 2026 guide</a></li>
+<li><a href="https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/vectordb-observability/">Grafana Cloud — VectorDB Observability</a></li>
+<li><a href="https://www.dio.me/en/articles/rag-observability-em-2026-do-tracing-ao-vector-db-82cdc4a4e752">DIO — RAG observability em 2026</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 10/12/2026</div>
+</body></html>
