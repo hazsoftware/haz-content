@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 12/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 12/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, 11/12/2026): lançado com janela de contexto de 1,1M tokens, entrada multimodal (texto, imagem e áudio) e saída em texto. Preço de API: US$ 8,00/milhão de tokens de entrada, US$ 40,00/milhão de saída e US$ 0,40/milhão para entrada em cache (ID de modelo: <code>gpt-6.3-astra</code>). Benchmarks de lançamento são reportados pela própria OpenAI.</li>
+<li><strong>Qwen4 35B A3B</strong> (Alibaba, 04/12/2026): novo modelo de peso aberto, parte de uma onda de 14 lançamentos de modelos contabilizados em dezembro por 7 provedores diferentes, segundo o LLM Gateway.</li>
+<li><strong>DeepSeek V4.1 Flash 1017 "Ultra-fast"</strong> (DeepSeek, 03/12/2026): variante otimizada para latência, lançada na mesma leva de dezembro.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Claude Code v2.1.334→v2.1.340</strong> (Anthropic, 01–09/12/2026): a versão de 04/12 adicionou opção de rodar skills em background nas sessões Desktop, Cloud e Remote Control, além de um campo de frontmatter para manter uma skill ativa na conversa; a v2.1.340 corrige crashes, hangs, falhas de disponibilidade de ferramentas MCP e problemas em hooks.</li>
+<li><strong>Codex CLI 0.174.0</strong> (OpenAI): trouxe os "Cloud chats" para o terminal; a release rust-v0.173.0 (02/12/2026) depreca as flags <code>-c</code>/<code>--config</code> para chaves não legadas e remove os comandos <code>codex cloud</code> e <code>codex apply</code>.</li>
+<li><strong>Gemini CLI 0.72.0 → 0.73.0</strong> (Google, a partir de 02/12/2026): corrige paths no Windows e recuperação de sessão; a v0.73.0 remove suporte a Python 3.10 em vários pacotes.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Agent Skills como padrão aberto</strong>: a especificação de skills da Anthropic já tem adoção relatada em 26+ plataformas (Claude, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor, VS Code), consolidando um formato comum para empacotar capacidades de agente.</li>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para rodar múltiplos agentes de codificação Kiro em paralelo, parte de uma onda de ferramentas de orquestração multiagente.</li>
+<li><strong>Antigravity CLI 1.5.9</strong>: adicionou workflows de subagentes paralelos.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de runtime open-source para agentes autônomos.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>vllm-project/vllm-omni</strong>: novo framework de inferência eficiente para modelos omni-modais, hoje em alta no GitHub.</li>
+<li><strong>usemoss/moss</strong>: motor de inferência LLM de baixa latência com retrieval embutido e API compatível com OpenAI, voltado a voz, web e agentes de execução longa.</li>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582): benchmark para medir agentes LLM que automatizam a construção de pipelines de RAG — relevante para quem está decidindo entre montar RAG manualmente ou delegar a um agente.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>langbot-app/LangBot</strong> (Python, ⭐ 1.556 hoje) — plataforma para agentes de IA operarem dentro de apps de chat (Discord, Slack, Telegram, WeChat), com workflows, bases de conhecimento e plugins.</li>
+<li><strong>hindsightai/hindsight</strong> (Python, ⭐ 1.279 hoje) — sistema de memória de agentes que aprende ao longo do tempo, tratando memória como camada separada do RAG tradicional.</li>
+<li><strong>usemoss/moss</strong> (Python, ⭐ 547 hoje) — inferência LLM de baixa latência com retrieval nativo e API compatível com OpenAI.</li>
+<li><strong>forcedotcom/sf-skills</strong> (Python, ⭐ 213 hoje) — skills de agente curadas pela Salesforce para construir aplicações, compatíveis com múltiplas ferramentas de IA.</li>
+<li><strong>n8n-io/n8n</strong> (TypeScript, ⭐ 192 hoje) — plataforma de automação de workflows com recursos de IA e mais de 400 integrações.</li>
+<li><strong>KKKKhazix/khazix-skills</strong> (Python, ⭐ 178 hoje) — coleção de skills de IA compatíveis com Claude Code, Codex e mais de 40 outros agentes.</li>
+<li><strong>vllm-project/vllm-omni</strong> (Python, ⭐ 32 hoje) — framework para inferência eficiente de modelos omni-modais.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Agent Skills como formato de distribuição</strong>: a padronização aberta das skills da Anthropic já gerou um mercado de repositórios de skills prontas — khazix-skills (178★/dia) e sf-skills (213★/dia) mostram esse padrão se replicando como "pacotes" instaláveis em Claude Code, Codex e outros agentes.</li>
+<li><strong>Agentic RAG</strong>: em vez de um pipeline fixo de busca-e-geração, o próprio LLM decide quando, como e se deve buscar e iterar. O paper "Is Agentic RAG worth it?" (ACL 2026 industry track) compara essa abordagem com RAG tradicional em custo e desempenho, mostrando que o ganho de qualidade nem sempre compensa o custo extra de orquestração.</li>
+<li><strong>Memória de agente como camada própria</strong>: hindsight (1.279★ hoje) separa explicitamente "memória que aprende com o tempo" de busca semântica via RAG, reforçando uma tendência de arquiteturas de agente com estado persistente e evolutivo, não só contexto recuperado por embedding.</li>
+<li><strong>Orquestração multiagente paralela</strong>: Kiro Crew (Amazon) e o Antigravity CLI 1.5.9 adicionaram execução paralela de múltiplos agentes/subagentes na mesma tarefa, reduzindo tempo de execução em fluxos de codificação complexos.</li>
+<li><strong>MCP stateless</strong>: a especificação do Model Context Protocol (versão 2026-07-28, ainda a base vigente) migrou de um modelo bidirecional com estado para request/response, permitindo que servidores MCP rodem atrás de load balancers comuns; a validação do parâmetro <code>iss</code> passou a ser obrigatória contra ataques de mix-up.</li>
+<li><strong>Dev local-first com avaliação em CI/CD</strong>: uso de modelos locais (Ollama, MLX) durante o desenvolvimento, com prompts versionados como código e frameworks de avaliação (Promptfoo, LangSmith, Braintrust) integrados ao pipeline de CI/CD antes de subir para modelos de produção.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv <a href="https://arxiv.org/pdf/2611.25582">2611.25582</a>) — benchmark para avaliar agentes LLM que automatizam a construção de sistemas de RAG de ponta a ponta.</li>
+<li><strong>Is Agentic RAG worth it?</strong> (ACL 2026, industry track) — compara RAG agentic (orquestrado por LLM) com RAG padrão em desempenho e custo, questionando quando a complexidade extra se justifica.</li>
+<li><strong>Smarter, not Bigger: Fine-Tuned RAG-Enhanced LLMs for Automotive Hardware-in-the-Loop Testing</strong> (ACL 2026, industry track) — usa LLMs menores com fine-tuning e RAG para automatizar testes de hardware-in-the-loop no setor automotivo.</li>
+<li><strong>Lunar-R1</strong> (EMNLP 2026, industry track) — modelo de raciocínio de 8B parâmetros para ciência lunar, treinado com pré-treinamento contínuo, fine-tuning supervisionado e RL.</li>
+<li><strong>MiroThinker</strong> — agente de pesquisa open-source; a variante de 72B é reportada com desempenho forte em benchmarks de agentes como GAIA e BrowseComp.</li>
+<li><strong>Awesome AI Agent Papers</strong> (dataset no Hugging Face) — coleção curada de papers de 2026 sobre coordenação multiagente, memória/RAG, ferramentas, avaliação/observabilidade e segurança de agentes.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://datatalks.club/wiki/ai-tooling">AI Tooling — DataTalks.Club</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">AI Coding Tools Digest — Week 46, 2026 — Havoptic</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding News — InfoQ</a></li>
+<li><a href="https://tech-insider.org/codex-cli-0-162-vs-claude-code-2-1-296-2026/">Codex CLI vs Claude Code 2026 — Tech Insider</a></li>
+<li><a href="https://llmgateway.io/timeline">New AI Models Timeline — LLM Gateway</a></li>
+<li><a href="https://llm-stats.com/models/gpt-6.3-astra">GPT-6.3 Astra — LLM Stats</a></li>
+<li><a href="https://theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027">MCP gets an enterprise makeover — The Register</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/draft/changelog">MCP Specification Changelog</a></li>
+<li><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude">Bringing MCP 2026-07-28 to Claude — Anthropic</a></li>
+<li><a href="https://www.anthropic.com/research/skills">Introducing Agent Skills — Anthropic</a></li>
+<li><a href="https://venturebeat.com/technology/anthropic-launches-enterprise-agent-skills-and-opens-the-standard">Anthropic launches enterprise Agent Skills and opens the standard — VentureBeat</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track Proceedings</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">Awesome AI Agent Papers — Hugging Face</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily, EN)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (daily)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 12/12/2026</div>
+</body></html>
