@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 13/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 13/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>MiniMax M4</strong> (03/12/2026): lançado com post de pesquisa no dia seguinte (04/12). Mais um modelo chinês de peso aberto entrando na disputa de custo-benefício contra os modelos proprietários ocidentais.</li>
+<li><strong>Qwen4-35B-A3B</strong> (04/12/2026): Alibaba liberou os pesos abertos desse modelo MoE (35B total, ~3B ativos por token), seguindo a tendência de modelos esparsos eficientes para rodar localmente/on-premise.</li>
+<li><strong>Nano Banana 3</strong> (08/12/2026): nova versão do modelo de geração/edição de imagem do Google, com adoção rápida em pipelines de produto que usam IA generativa visual.</li>
+<li><strong>Gemini 4 Argon/Carbon</strong>: Google dobrou o preço de API em 01/12/2026, de US$2/US$10 para US$4/US$20 por milhão de tokens (input/output) — atenção para quem estimou custo de produção com o preço de lançamento.</li>
+<li><strong>GPT-6.3</strong>: ainda não confirmado pela OpenAI até 09/12/2026; mercados de previsão apontavam mediana de lançamento em torno de 12/12/2026 — vale monitorar nos próximos dias.</li>
+<li><strong>Próximo modelo de fronteira da Anthropic</strong>: pré-treino atrasado em pelo menos 6 semanas, de novembro/2026 para janeiro/2027, segundo rastreadores do setor.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain 1.5.0</strong> (11/11/2026): removeu suporte a Python 3.10. LangChain 0.3 e LangGraph 0.4 saem de manutenção em dezembro/2026 — param de receber patches de segurança, então quem ainda está nessas versões precisa migrar.</li>
+<li><strong>CrewAI v1.15.25</strong> (out/2026): versão "Enterprise Update" consolidando recursos de orquestração multi-agente para times.</li>
+<li><strong>Cursor 2.0</strong>: interface permite até 8 agentes trabalhando em paralelo no mesmo projeto sem conflito, junto com o primeiro modelo de código próprio da Cursor.</li>
+<li><strong>Qodo Gen CLI</strong>: framework de agentes de código configurável via arquivos, permitindo criar agentes customizados para fluxos específicos de engenharia.</li>
+<li>Frameworks de avaliação (<strong>Promptfoo</strong>, <strong>LangSmith</strong>, <strong>Braintrust</strong>) cada vez mais integrados direto no CI/CD — prompts tratados como código versionado, com testes automatizados a cada PR.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol) — spec 2026-07-28</strong>: o núcleo do protocolo virou stateless (metadados de versão, identidade e capacidades viajam via <code>_meta</code> em cada request, sem sessão persistente), permitindo servidores MCP rodarem em serverless/edge. "Roots" foi descontinuado; "Tasks" (operações longas) virou extensão separada; chegou "MCP Apps", que permite servidor MCP apresentar UI interativa ao usuário. O diretório de conectores do Claude já lista mais de 950 servidores MCP. A Anthropic doou o MCP para a Agentic AI Foundation, sob a Linux Foundation.</li>
+<li><strong>openai/skills</strong>: catálogo de skills para o Codex, em alta no GitHub hoje (76⭐ no dia) — sinal de que o padrão de "skills" empacotadas para agentes está se espalhando além do ecossistema Claude.</li>
+<li><strong>hindsightai/hindsight</strong>: sistema de memória para agentes que aprende ao longo do tempo, maior ganho de estrelas do dia entre projetos de IA no GitHub (1.198⭐ hoje) — memória de longo prazo continua sendo um dos gargalos mais perseguidos em arquitetura de agentes.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li>Observabilidade de RAG amadurecendo: <strong>Langfuse</strong> com integrações de tracing para vLLM e FAISS, e dashboard de <strong>VectorDB Observability</strong> no Grafana cobrindo latência de query e taxa de sucesso de operações — alerta recorrente é que bancos vetoriais em produção raramente dão erro 500, a degradação de qualidade de retrieval é silenciosa e passa batido em dashboards de infra tradicionais.</li>
+<li><strong>Redis</strong> publicou guia (ago/2026) tratando busca vetorial como infraestrutura de produção, citando caso da HubSpot com busca semântica sobre 20 bilhões de vetores.</li>
+<li><strong>IGPO</strong> (paper EMNLP 2026 industry): RL aplicado a um agente de busca comercial em produção desde maio/2026; teste A/B de 14 dias mediu +3,17% de CTR e -38,9% de redução em casos ruins auditados — exemplo concreto de RL pós-deploy funcionando em escala real.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>hindsightai/hindsight</strong> (Python, 1.198⭐ hoje) — sistema de memória para agentes que aprende e se refina ao longo do tempo.</li>
+<li><strong>langbot-app/LangBot</strong> (Python, 813⭐ hoje) — plataforma para criar agentes de IA que rodam dentro de Discord, Slack e Telegram, com workflows, bases de conhecimento e plugins.</li>
+<li><strong>NousResearch/hermes-agent</strong> (Python, 342⭐ hoje) — framework de agentes desenhado para crescer junto com o usuário/caso de uso.</li>
+<li><strong>VectifyAI/PageIndex</strong> (Python, 204⭐ hoje) — indexação de documentos para RAG baseada em raciocínio/estrutura, sem usar embeddings vetoriais.</li>
+<li><strong>openai/skills</strong> (Python, 76⭐ hoje) — catálogo oficial de skills para o Codex.</li>
+<li><strong>NVIDIA/Megatron-LM</strong> (Python, 18.732⭐ total, +14 hoje) — framework para pré-treino e pós-treino distribuído de modelos generativos em larga escala.</li>
+<li><strong>tracel-ai/burn</strong> (Rust, 16.440⭐ total, +10 hoje) — framework de deep learning focado em flexibilidade, eficiência e portabilidade.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Agentic RAG com análise custo-benefício</strong>: o paper "Is Agentic RAG worth it?" (EMNLP/ACL 2026 industry) compara arquiteturas de RAG tradicional vs. agentic, pesando ganho de performance contra o custo extra de inferência de múltiplas chamadas — virando critério padrão de decisão de arquitetura antes de adicionar um agente num pipeline de retrieval.</li>
+<li><strong>RAG sem embeddings vetoriais (reasoning-based indexing)</strong>: técnica popularizada pelo repositório VectifyAI/PageIndex, que indexa documentos via estrutura e raciocínio em vez de embeddings — elimina a necessidade de um vector DB dedicado para certos casos de uso de RAG sobre documentos longos/estruturados.</li>
+<li><strong>Avaliação contínua de LLMs em CI/CD</strong>: Promptfoo, LangSmith e Braintrust sendo embutidos direto no pipeline de CI/CD, tratando prompts como código versionado com testes automáticos a cada pull request — resposta direta ao problema de regressão silenciosa de qualidade em apps de IA.</li>
+<li><strong>Fine-tuning combinado com RAG ("Smarter, not Bigger")</strong>: paper ACL 2026 industry (Chao Feng et al.) mostra que combinar fine-tuning direcionado com RAG supera modelos maiores em testes de hardware-in-the-loop automotivo, com custo de inferência menor — reforça a tese de "modelo pequeno + retrieval bem feito" sobre "modelo gigante genérico".</li>
+<li><strong>RL pós-deploy em agentes de produção (IGPO)</strong>: reinforcement learning aplicado a um agente de busca comercial, rodando em produção desde maio/2026; A/B test de 14 dias mediu +3,17% de CTR e -38,9% de redução em casos ruins auditados — sinal de que RL contínuo pós-lançamento está saindo do papel e virando prática de produção.</li>
+<li><strong>MCP stateless + orquestração multi-agente</strong>: a atualização da spec MCP (2026-07-28) tornou o protocolo stateless, com metadados via <code>_meta</code> a cada request, permitindo servidores MCP em serverless/edge. Combinado com interfaces de orquestração multi-agente (ex. Cursor 2.0 com 8 agentes em paralelo), está se consolidando como padrão de arquitetura para ferramentas de agentes distribuídos.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes LLM que automatizam, do zero, a construção de sistemas RAG completos.</li>
+<li><strong>"Is Agentic RAG worth it?"</strong> (ACL/EMNLP 2026 industry) — compara designs de RAG tradicional vs. agentic, oferecendo orientação sobre quando o ganho de performance justifica o custo computacional extra em produção.</li>
+<li><strong>"Smarter, not Bigger"</strong> (ACL 2026 industry) — combina fine-tuning com RAG para testes de hardware-in-the-loop automotivo, superando modelos maiores com custo menor.</li>
+<li><strong>IGPO</strong> (EMNLP 2026 industry) — RL aplicado a agente de busca comercial em produção desde mai/2026; A/B test de 14 dias: +3,17% CTR, -38,9% de redução em casos ruins auditados.</li>
+<li><strong>Lunar-R1</strong> — modelo de raciocínio de 8B parâmetros especializado em ciência lunar, construído via pré-treino contínuo + fine-tuning supervisionado + RL, exemplo do padrão crescente de modelos de raciocínio pequenos e especializados por domínio.</li>
+<li><strong>LiveAgentBench</strong> (arXiv 2603.02586) — benchmark dinâmico com 104 cenários baseados em pedidos reais de usuários, atualizado regularmente para evitar contaminação de dados na avaliação de agentes.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/06/ai-engineering-tools-everyone-is-using-in-2026/">Top 10 AI Engineering Tools Everyone is Using in 2026 — Analytics Vidhya</a></li>
+<li><a href="https://addyosmani.com/blog/ai-coding-workflow/">My LLM coding workflow going into 2026 — Addy Osmani</a></li>
+<li><a href="https://sdtimes.com/ai/qodo-launches-cli-agent-framework/">Qodo launches CLI agent framework — SD Times</a></li>
+<li><a href="https://sdtimes.com/ai/cursor-2-0-enables-eight-agents-to-work-in-parallel-without-interfering-with-each-other">Cursor 2.0 enables eight agents to work in parallel — SD Times</a></li>
+<li><a href="https://app.dealroom.co/news/feed/coder-launches-self-hosted-ai-coding-agents-with-model-agnostic-infrastructure-for-enterprises">Coder launches self-hosted AI coding agents — Dealroom</a></li>
+<li><a href="https://doit.software/blog/ai-developer-skills">AI developer skills — DoIT Software</a></li>
+<li><a href="https://www.thegardenisland.com/syndicated/ai-skills-in-demand-what-earned-developers-a-raise-and-what-ctos-invest-in-rank-differently">AI skills in demand — The Garden Island</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Is AI really reshaping the developer market? — Stack Overflow Blog</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">Proceedings of ACL 2026 — Industry Track</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">Proceedings of EMNLP 2026 — Industry Track</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://arxiv.org/html/2603.02586v1">LiveAgentBench — arXiv 2603.02586</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily, EN)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (daily)</a></li>
+<li><a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI Release Tracker — dezembro/2026 — nocode.mba</a></li>
+<li><a href="https://blog.mean.ceo/new-ai-model-releases-news-december-2026/">New AI Model Releases News — dezembro/2026 — mean.ceo</a></li>
+<li><a href="https://claude.com/changelog/mcp-2026-07-28">MCP changelog 2026-07-28 — Claude</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">Biggest-ever MCP update — SiliconANGLE</a></li>
+<li><a href="https://theregister.com/devops/2026/07/23/model-context-protocol-prepares-to-break-with-its-stateful-past/5276722">MCP prepares to break with its stateful past — The Register</a></li>
+<li><a href="https://nhimg.org/ai-agent-frameworks-timeline">AI agent frameworks timeline</a></li>
+<li><a href="https://www.splunk.com/en_us/blog/artificial-intelligence/vector-database-operations.html">Operationalizing Your Vector Database for Production RAG — Splunk</a></li>
+<li><a href="https://grafana.com/docs/grafana-cloud/monitor-applications/ai-observability/vectordb-observability/">VectorDB Observability — Grafana Docs</a></li>
+<li><a href="https://redis.io/blog/vector-search-database-news-2026-guide.md">Vector search database: news & 2026 guide — Redis</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 13/12/2026</div>
+</body></html>
