@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 15/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 15/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>MiniMax M4</strong> (dez/2026): anunciado em 3/12 e detalhado em research post no dia seguinte, com preço de API de $0,80/1M tokens de entrada e $3,10/1M de saída — posicionado como opção de baixo custo para cargas de produção.</li>
+<li><strong>OpenAI desliga a linha GPT-5/o3</strong> (11/12/2026): a API para <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, <code>gpt-5-pro</code>, <code>o3</code> e <code>o3-pro</code> é desativada — quem ainda usa esses IDs precisa migrar para a linha GPT-6.x (<code>gpt-6.1-sol</code> desde 29/9, <code>gpt-6-rosalind</code> desde 30/10, <code>gpt-6.2-astra</code>/<code>gpt-6.2-sol</code> desde 23/11).</li>
+<li><strong>Google Gemini 4 Carbon</strong>: a partir de 15/12/2026 chamadas para <code>gemini-4-argon</code> passam a ser roteadas automaticamente para <code>gemini-4-carbon</code>, cobradas a $4/$20 por milhão de tokens — atenção para quem fixou o ID antigo em produção.</li>
+<li><strong>Gemini 4 Live</strong>: Google listou <code>gemini-4-live</code> e <code>gemini-4-live-translate</code> com release em 2/12/2026, além de um novo modelo de imagem lançado em 8/12/2026.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol)</strong>, agora sob a Agentic AI Foundation (Linux Foundation), segue operando sobre a spec 2026-07-28: núcleo stateless (migrou de design bidirecional stateful para request/response), permitindo rodar servidores MCP em serverless/edge. Mudanças quebram compatibilidade, mas funcionalidades depreciadas continuam ativas por pelo menos 12 meses; o SDK oficial Ruby virou Tier 1.</li>
+<li><strong>LlamaFactory</strong> segue em alta no ranking de trending do Hugging Face como framework de fine-tuning de LLMs via UI web.</li>
+<li><strong>Stack de avaliação (eval) em CI/CD</strong>: guias de toolkit 2026 recomendam Promptfoo, LangSmith ou Braintrust versionados junto ao prompt engineering; DeepEval aparece como opção para benchmarking de confiabilidade.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Superpowers</strong>: framework open-source de metodologia/skills para coding agents, compatível com Claude Code, Codex CLI, Gemini CLI e Cursor.</li>
+<li><strong>Beacon</strong>: sistema de memória open-source autoaprimorável para Claude Code, Codex e mais de 20 coding agents — destaque do Trendshift na semana de 9 a 15/11/2026.</li>
+<li><strong>mattpocock/skills</strong>: repositório para estruturar "skills" reutilizáveis em workflows de coding agents; um dos repositórios de agent tooling que mais ganhou estrelas em novembro/2026, segundo a Analytics Vidhya.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Memória de agentes sob escrutínio</strong>: o paper "Exploring Cross-Scenario Generality of Agentic Memory Systems" (arXiv 2606.04315, jun/2026) avalia 8 sistemas de memória + um harness próprio em 5 famílias de tarefas, medindo custo de tokens e latência além de acurácia — conclusão: complexidade extra nem sempre compensa.</li>
+<li><strong>MemoryAgentBench</strong> (ICLR 2026): novo benchmark que testa agentes de memória em 4 competências (contexto simples, RAG, memória externa e combinações) — nenhum método atual domina as quatro.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>openai/openai-cookbook</strong> (Jupyter Notebook, +410 ⭐ hoje) — exemplos e guias oficiais para a API da OpenAI; referência recorrente para quem integra LLMs em produção.</li>
+<li><strong>Beacon</strong> — memória open-source autoaprimorável compatível com Claude Code, Codex e 20+ coding agents; topo do Trendshift na semana de 9 a 15/11/2026.</li>
+<li><strong>mattpocock/skills</strong> — estrutura "skills" reutilizáveis para workflows de coding agents; um dos que mais ganhou estrelas em novembro/2026.</li>
+<li><strong>ag-ui-protocol/ag-ui</strong> — protocolo para padronizar a interface entre agentes e UI; destaque do Trendshift na semana de 16 a 22/11/2026.</li>
+<li><strong>BaaRai/ARTEX</strong> — sistema autônomo de pentest com IA; topo do Trendshift na mesma semana (16–22/11/2026).</li>
+<li><strong>garlic-llm</strong> — roda um modelo de 27B parâmetros em um PS4 offline; destaque de otimização extrema de inferência no Trendshift (16–22/11/2026).</li>
+<li><strong>OpenClaw</strong> — citado pelo ByteByteGo como o "breakout star" open-source de 2026 entre os projetos de IA no GitHub.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Agent orchestration (orquestração multiagente)</strong>: coordenar múltiplos agentes especializados para metas complexas é listada como skill central de 2026 por guias de carreira dev, com demanda crescente também em avaliação e revisão de segurança de sistemas multiagente.</li>
+<li><strong>Context engineering</strong>: segue necessário, mas já não é "a história toda" — segundo survey comunitário de março/2026, virou uma camada dentro de uma stack maior que inclui harnesses, protocolos (MCP) e observabilidade.</li>
+<li><strong>Agentic memory com foco em custo</strong>: comparações entre memória baseada em fatos (ex. Mem0) e long-context puro usam benchmarks como LongMemEval, LoCoMo e PersonaMem v2 medindo acurácia x custo de API acumulado — a tendência é medir custo/latência, não só acurácia.</li>
+<li><strong>Eval-driven development</strong>: tratar prompt engineering como código versionado, com framework de avaliação (Promptfoo/LangSmith/Braintrust) integrado ao CI/CD antes do deploy.</li>
+<li><strong>Agentic RAG com verificação caso a caso</strong>: o paper de dez/2026 (arXiv 2612.14537) mostra que RAG agentic iterativo baseado em ferramentas nem sempre supera RAG padrão em verificação de claims — reforça medir, não assumir, que "agentic" é sempre melhor.</li>
+<li><strong>Revisão de código gerado por IA como competência central</strong>: segundo levantamento citado pelo daily.dev, devs já gastam mais tempo revisando código de IA (11,4h/semana) do que escrevendo código (9,8h/semana) — revisar e verificar output de agentes vira habilidade-chave do cargo.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Beyond Hallucinated References: A Benchmark of RAG and Agentic Approaches for Claim Verification</strong> (arXiv 2612.14537, dez/2026) — compara RAG padrão com RAG agentic iterativo baseado em ferramentas para verificação de claims com citação; conclui que retrieval agentic nem sempre supera RAG padrão, variando por modelo.</li>
+<li><strong>AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development</strong> (arXiv 2611.25582) — benchmark para medir a capacidade de agentes LLM de automatizar, do zero, o desenvolvimento completo de sistemas RAG.</li>
+<li><strong>Rethinking Knowledge Retrieval for Generation: A Survey on RAG Architectures and Applications</strong> (arXiv 2610.01936) — survey abrangente sobre arquiteturas RAG e aplicações, útil como mapa de referência atualizado para quem desenha pipelines de retrieval.</li>
+<li><strong>Exploring Cross-Scenario Generality of Agentic Memory Systems: Diagnostics and a Strong Baseline</strong> (arXiv 2606.04315, jun/2026) — avalia 8 sistemas de memória de agentes + harness próprio em 5 famílias de tarefas, medindo custo de token e latência além de acurácia.</li>
+<li><strong>Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations</strong> (arXiv 2602.19320, fev/2026) — taxonomia que expõe saturação de benchmarks, validade de métricas e overhead de manutenção em sistemas de memória de agentes.</li>
+<li><strong>MemoryAgentBench</strong> (ICLR 2026) — novo benchmark que testa agentes de memória em 4 competências (contexto simples, RAG, memória externa e combinações); resultado: nenhum método atual domina as quatro.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026.md">AI Model Releases in December 2026 (qcode.cc)</a></li>
+<li><a href="https://llmgateway.io/timeline/2026">LLM Release Timeline 2026 (llmgateway.io)</a></li>
+<li><a href="https://simonwillison.net/tags/llm-release/">Simon Willison's Weblog — LLM releases</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol Blog</a></li>
+<li><a href="https://theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027">The Register — MCP enterprise makeover</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">Agentic AI Foundation — MCP governance</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">KDnuggets — The Minimal AI Engineer Toolkit for 2026</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/06/ai-engineering-tools-everyone-is-using-in-2026/">Analytics Vidhya — Top AI Engineering Tools 2026</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/11/top-github-repositories-november-2026/">Analytics Vidhya — Top GitHub Repositories November 2026</a></li>
+<li><a href="https://trendshift.io/weekly/2026/46?language=TypeScript">Trendshift — Weekly 46/2026</a></li>
+<li><a href="https://trendshift.io/weekly/2026/47">Trendshift — Weekly 47/2026</a></li>
+<li><a href="https://blog.bytebytego.com/p/top-ai-github-repositories-in-2026">ByteByteGo — Top AI GitHub Repositories in 2026</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily)</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers learning right now</a></li>
+<li><a href="https://arxiv.org/abs/2612.14537">arXiv 2612.14537 — Beyond Hallucinated References</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/pdf/2610.01936">arXiv 2610.01936 — Rethinking Knowledge Retrieval for Generation</a></li>
+<li><a href="https://arxiv.org/html/2606.04315v1">arXiv 2606.04315 — Cross-Scenario Generality of Agentic Memory Systems</a></li>
+<li><a href="https://arxiv.org/html/2602.19320">arXiv 2602.19320 — Anatomy of Agentic Memory</a></li>
+<li><a href="https://arxiv.org/html/2507.05257v3">arXiv 2507.05257 — MemoryAgentBench</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 15/12/2026</div>
+</body></html>
