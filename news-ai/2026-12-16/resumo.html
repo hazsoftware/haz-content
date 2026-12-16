@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 16/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 16/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Qwen4-35B-A3B</strong> (Alibaba Qwen, 04/12/2026): novo modelo mixture-of-experts de 35B parâmetros totais com apenas ~3B ativos por token — foco em custo de inferência baixo mantendo desempenho competitivo em benchmarks de código e raciocínio.</li>
+<li><strong>Kimi K3</strong> (Moonshot AI): MoE de 2,8T parâmetros com contexto de 1M tokens e visão nativa, posicionado como alternativa aberta a modelos frontier para tarefas multimodais de longo contexto.</li>
+<li><strong>Gemini 4 Argon</strong> (Google): atualização do modelo frontier do Gemini 4, citada como referência atual de topo em benchmarks gerais — detalhes técnicos ainda esparsos nas fontes públicas.</li>
+<li><strong>Claude Code v2.1.335</strong> (02/12/2026): 273ª release de Claude Code em 2026 segundo tracker da comunidade, reforçando o ritmo de atualização quase diário das ferramentas de coding agent.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain 0.3 / LangGraph 0.4 — fim de manutenção em dezembro/2026</strong>: essas linhas mais antigas saem de manutenção neste mês, encerrando patches de segurança; quem ainda está nelas deve migrar para langchain 1.3.x / langchain-core 1.6.x (última release pública em 20-21/09/2026).</li>
+<li><strong>Microsoft Agent Framework 1.0</strong> (03/04/2026): sucessor oficial de Semantic Kernel e AutoGen — o repositório do AutoGen já está arquivado, então projetos legados em AutoGen precisam de plano de migração.</li>
+<li><strong>vLLM v0.24.0</strong>: 571 commits de 256 contribuidores (77 novos); traz mudança que quebra compatibilidade — o vLLM não define mais <code>CUDA_VISIBLE_DEVICES</code> internamente. A v0.26.0 seguinte adiciona suporte robusto a Dynamic Resource Allocation (DRA) do Kubernetes para GPUs.</li>
+<li><strong>SGLang v0.5.18→v0.5.22</strong> (último registrado em 19/10/2026): 710 PRs de 212 contribuidores no ciclo mais recente, consolidando-se como alternativa de serving de alta performance ao vLLM.</li>
+<li><strong>TensorRT-LLM</strong>: v1.2.1 é a tag estável mais recente, com pré-release v1.4.0rc2 (28/10/2026); PyTorch passou a ser o backend padrão do <code>trtllm-serve</code>.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Amazon Kiro Crew</strong>: sistema open-source para orquestrar múltiplos agentes de coding Kiro em paralelo, compartilhando sessões, ferramentas e tarefas entre si.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview open-source de runtime de execução para construir agentes autônomos, lançado pela DeepSeek como alternativa aberta a frameworks fechados de orquestração.</li>
+<li><strong>JetBrains Air</strong>: novo ambiente de desenvolvimento agôntico da JetBrains para rodar múltiplos agentes de IA numa mesma workspace, competindo diretamente com Cursor/Windsurf no segmento de IDEs nativas de IA.</li>
+<li><strong>Semana de 09–15/11/2026 (tracker Havoptic)</strong>: 97 releases de ferramentas de coding agent nessa semana — alta de 8% sobre a semana anterior (90) — cobrindo Claude Code, OpenAI Codex CLI, Antigravity CLI e GitHub Copilot CLI, sinal do ritmo acelerado de iteração nessa categoria.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol) — spec 2026-07-28</strong>: a atualização mais recente do protocolo moveu o MCP de um modelo bidirecional stateful para request/response, permitindo deploy em infraestrutura serverless e edge; a extensão "MCP Apps" oficializa apps interativos dentro de clientes MCP, e "Roots" foi depreciado (suporte mantido por pelo menos 12 meses). A Claude já lista mais de 950 servidores MCP no diretório de conectores, e o SDK oficial em Ruby chegou à v1.0.0.</li>
+<li><strong>Governança do MCP</strong>: o protocolo agora é mantido pela Agentic AI Foundation, fundo dirigido dentro da Linux Foundation, após doação da Anthropic — movimento relevante para quem depende da estabilidade do protocolo em produção.</li>
+<li><strong>Fine-tuning eficiente — KTransformers-FineTune</strong>: sistema relatado com speedups de até 16x sobre baselines de offloading convencional, com ganhos adicionais menores ao combinar múltiplos adaptadores LoRA simultâneos.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>blockgoose</strong> (categoria Coding Agents, OSS Insight, +3,3 mil ⭐ recentes) — agente de coding que lidera a categoria de agentes no ranking diário da OSS Insight.</li>
+<li><strong>llama.cpp</strong> (C/C++, ~89-136 mil ⭐ totais, +942 em 28 dias) — segue como projeto de referência para inferência local de LLMs em CPU/GPU com quantização, mantendo tração constante mesmo já maduro.</li>
+<li><strong>OpenClaw</strong> (TypeScript, centenas de milhares de ⭐ segundo diferentes trackers) — gateway local que conecta modelos de IA a mais de 50 integrações, puxando o ecossistema de "agent gateways".</li>
+<li><strong>usestrix/strix</strong> (~42 mil ⭐) — exemplo citado por roundups recentes de que projetos em alta no GitHub hoje tendem a ser agentes aplicados, não papers/código de pesquisa pura.</li>
+<li><strong>openai/openai-cookbook</strong> (Jupyter Notebook, 369 ⭐ hoje, ~78,3 mil ⭐ totais) — guias e exemplos oficiais da OpenAI para construir com a API, aparecendo no trending diário do GitHub.</li>
+<li><strong>Amazon Kiro Crew</strong> — ver seção de Agentes acima; ganhando tração como camada de orquestração multi-agente open-source.</li>
+<li><strong>DeepSeek Harness (dsh)</strong> — ver seção de Agentes acima; runtime de execução de agentes em preview, atraindo early adopters.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Avaliação custo-benefício de Agentic RAG</strong>: o paper "Is Agentic RAG worth it?" (ACL 2026, industry track) compara pipelines agênticos — onde um LLM decide quais ações tomar, quando e se deve iterar — contra RAG convencional, pesando ganho de qualidade contra custo computacional extra. Skill em alta: saber decidir quando vale a pena dar autonomia ao LLM na recuperação, em vez de usar por padrão.</li>
+<li><strong>Revisão e orquestração de código gerado por IA</strong>: pesquisa da daily.dev aponta que devs já gastam mais tempo revisando código de IA (11,4h/semana) do que escrevendo (9,8h/semana). Avaliação de agentes, orquestração multi-agente e revisão de segurança despontam como as habilidades mais demandadas do momento.</li>
+<li><strong>Fine-tuning eficiente com múltiplos adaptadores LoRA</strong>: a técnica de treinar vários adaptadores LoRA em paralelo sem exigir sincronização total entre dispositivos (tema do paper "Synchronization Is All Devices Don't Need") permite escalar fine-tuning customizado sem multiplicar custo de infraestrutura.</li>
+<li><strong>Integração via MCP stateless</strong>: com a spec 2026-07-28 movendo o MCP para request/response, dominar esse modelo (em vez do antigo stateful) é necessário para rodar servidores MCP em serverless/edge — já afeta os +950 conectores listados na Claude.</li>
+<li><strong>Arquiteturas de auto-evolução de agentes a partir de falhas em produção</strong>: o paper de posição "Reflect-Abstract-Integrate Architecture for Agent Self-Evolution from Production Failures" (workshop NeurIPS 2026) propõe um ciclo estruturado de reflexão sobre falhas reais para melhorar agentes continuamente, sem retrain completo.</li>
+<li><strong>Engenharia assistida por IA disciplinada (TDD + passos pequenos)</strong>: Addy Osmani defende explicitamente usar IA agressivamente mas mantendo responsabilidade total pelo código — dividindo o trabalho em passos pequenos pareados com test-driven development como forma de conter os riscos de agentes autônomos em produção.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes LLM que automatizam todo o ciclo de desenvolvimento de sistemas RAG, do design à otimização.</li>
+<li><strong>Is Agentic RAG worth it?</strong> (ACL 2026, industry track) — compara agentic RAG com pipelines RAG convencionais em termos de desempenho vs. custo computacional.</li>
+<li><strong>IGPO</strong> (EMNLP 2026, industry track) — relatado em produção num sistema comercial de busca por assistente inteligente: lift de 3,17% em CTR e redução de 38,9% em "bad cases" auditados, medidos em A/B test online de 14 dias.</li>
+<li><strong>Position: A Blueprint for the Reflect-Abstract-Integrate Architecture for Agent Self-Evolution from Production Failures</strong> — aceito em workshop do NeurIPS 2026; propõe arquitetura para agentes aprenderem continuamente a partir de falhas reais em produção.</li>
+<li><strong>Diagnosing Multi-Hop RAG Failures with Grounded-Bridge Reranking</strong> — diagnostica falhas em RAG multi-hop (quando a resposta exige encadear várias recuperações) e propõe reranking com "bridge" fundamentado para reduzir erros de encadeamento.</li>
+<li><strong>Agentic Continual Pre-training</strong> — propõe pré-treinar modelos especificamente em tarefas de análise de dados antes do pós-treinamento, visando agentes mais fortes nesse domínio desde a base.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://addyosmani.com/blog/ai-coding-workflow/">My LLM coding workflow going into 2026 — Addy Osmani</a></li>
+<li><a href="https://www.havoptic.com/blog/weekly-digest-week-46-2026">AI Coding Tools Digest — Week 46, 2026 — Havoptic</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding News — InfoQ</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">Developers learning right now: hiring matters — daily.dev</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">Proceedings of ACL 2026 — Industry Track</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">Proceedings of EMNLP 2026 — Industry Track</a></li>
+<li><a href="https://dev.to/olaughter/aiml-research-digest-dec-12-2026-4d93">AI/ML Research Digest — Dec 12, 2026</a></li>
+<li><a href="https://arxiv.org/list/cs.CL/new">arXiv cs.CL — New submissions</a></li>
+<li><a href="https://arxiv.org/list/cs.AI/current">arXiv cs.AI — December 2026</a></li>
+<li><a href="https://agenticfeeder.com/archive/2026-12-07/papers/">AgenticFeeder — Papers of 2026-12-07</a></li>
+<li><a href="https://ossinsight.io/trending/ai">OSS Insight — AI Trending</a></li>
+<li><a href="https://blog.bytebytego.com/p/top-ai-github-repositories-in-2026">Top AI GitHub Repositories in 2026 — ByteByteGo</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/07/trending-ai-github-repositories/">Top 10 GitHub Repositories Trending — Analytics Vidhya</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily)</a></li>
+<li><a href="https://theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027">MCP gets an enterprise makeover — The Register</a></li>
+<li><a href="https://claude.com/changelog/mcp-2026-07-28">Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://www.havoptic.com/r/claude-code-2.1.335/index.md">Claude Code v2.1.335 — Havoptic</a></li>
+<li><a href="https://dasroot.net/posts/2026/04/llm-agent-frameworks-langchain-crewai-autogen-comparison/">LLM Agent Frameworks: LangChain vs CrewAI vs AutoGen — 2026 Comparison</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 16/12/2026</div>
+</body></html>
