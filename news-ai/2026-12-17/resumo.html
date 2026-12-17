@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 17/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 17/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Gemini 3.8 Flash</strong> (13/12/2026): Google lançou sua versão Flash de raciocínio e coding mais capaz até agora, junto com uma variante "Cyber" de acesso restrito voltada a segurança ofensiva/defensiva. Relevante pra quem roda inferência em volume: Flash é a linha otimizada pra custo/latência da família Gemini 3.</li>
+<li><strong>google-gemini/gemini-skills</strong>: novo repositório oficial do Google reunindo "skills" (padrões reutilizáveis de prompt/ferramenta) para a API e SDK do Gemini — 242 estrelas só hoje, sinal de que o conceito de "skills" portáveis entre modelos (na linha do que Anthropic popularizou com Claude Skills) está sendo adotado por outros provedores.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>vLLM</strong>: sequência de releases recentes (v0.24 → v0.26 → v0.33) trouxe Model Runner V2, suporte ampliado de quantização, migração para PyTorch 2.14.0 e uma mudança que quebra compatibilidade — o motor não seta mais <code>CUDA_VISIBLE_DEVICES</code> internamente, exigindo o novo argumento <code>device_ids</code>. Quem atualiza em produção precisa revisar scripts de deploy multi-GPU.</li>
+<li><strong>vllm-project/vllm-ascend</strong>: plugin de hardware mantido pela comunidade para rodar vLLM em aceleradores Huawei Ascend, sinal de que o ecossistema de serving está se diversificando além de NVIDIA/CUDA.</li>
+<li><strong>anthropics/knowledge-work-plugins</strong>: plugins open-source da Anthropic para o Claude Cowork, voltados a fluxos de trabalhadores de conhecimento (196 estrelas hoje) — útil pra quem já integra Claude em pipelines internos de automação de escritório.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>AS1Bench</strong> (arXiv 2612.22634, submetido 14/12/2026): benchmark com 15.696 itens em 8 domínios e 80 tarefas pra medir decisões "System-One" (rápidas/intuitivas) ao longo do ciclo de vida de um agente. Achado chave: 17 dos 18 modelos testados têm desempenho pior em itens nativamente agênticos do que em itens adaptados de benchmarks estáticos — evidência de que avaliar agente com benchmark de LLM "comum" superestima capacidade real.</li>
+<li><strong>windmill-labs/windmill</strong> (Rust, 12 estrelas hoje): plataforma code-first para workflows, apps e agentes de IA, com foco em ser o orquestrador self-hostable mais rápido da categoria — alternativa a soluções fechadas de orquestração de agentes.</li>
+<li><strong>jamwithai/production-agentic-rag-course</strong>: curso open-source sobre RAG agêntico em produção (173 estrelas hoje), reflexo do interesse crescente em sair do "RAG de demo" pra arquiteturas agênticas robustas.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>FedRAG</strong> (arXiv 2506.09200): framework que permite fine-tuning conjunto de gerador, retriever e base de conhecimento como uma unidade só, em setups centralizados e federados — interessante pra quem quer evoluir RAG estático pra um sistema que aprende com o próprio retrieval.</li>
+<li><strong>Testing Context Compression for Long AI Agent Runs</strong> (arXiv 2612.22551, 14/12/2026): benchmark de "retenção de evidência" pra avaliar se técnicas de compressão de contexto em runs longos de agente preservam informação crítica — tema direto pra quem lida com agentes que estouram janela de contexto em tarefas longas.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>BitterSecurity/Decepticon</strong> (2.614 ⭐ hoje) — agente autônomo de hacking voltado a operações de red team; mostra o apetite (e o risco) de agentes ofensivos de segurança ganhando tração rápida no GitHub.</li>
+<li><strong>commaai/openpilot</strong> (359 ⭐ hoje) — sistema operacional de robótica que adiciona assistência avançada ao motorista em mais de 300 modelos de carro suportados.</li>
+<li><strong>google-gemini/gemini-skills</strong> (242 ⭐ hoje) — coleção oficial de "skills" para API/SDK do Gemini.</li>
+<li><strong>jamwithai/production-agentic-rag-course</strong> (173 ⭐ hoje) — curso prático de RAG agêntico pronto pra produção.</li>
+<li><strong>anthropics/knowledge-work-plugins</strong> (196 ⭐ hoje) — plugins oficiais da Anthropic para Claude Cowork.</li>
+<li><strong>Wan-Video/Wan2.1</strong> (50 ⭐ hoje) — modelos open de geração de vídeo em larga escala.</li>
+<li><strong>vllm-project/vllm-ascend</strong> (6 ⭐ hoje) — plugin de hardware pra rodar vLLM em Huawei Ascend.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering / compressão de contexto</strong>: substitui o foco antigo em "prompt engineering" pela gestão ativa do que entra na janela de contexto de agentes em runs longos. O novo benchmark de retenção de evidência (arXiv 2612.22551) mostra que compressão agressiva pode descartar informação que o agente precisa recuperar depois — virou critério de avaliação, não só otimização de custo.</li>
+<li><strong>RAG agêntico (agentic RAG)</strong>: em vez de um pipeline fixo retrieve-then-generate, o agente decide quando, o quê e quantas vezes buscar. O curso em alta no GitHub (jamwithai/production-agentic-rag-course) e o framework FedRAG (fine-tuning conjunto do retriever+gerador) mostram a migração de RAG estático pra RAG que aprende/decide.</li>
+<li><strong>Destilar retrieval pra dentro do modelo via fine-tuning</strong>: paper de 2025 em revisão na ICLR 2026 (arXiv 2510.01375) propõe treinar o modelo com RAG offline e depois remover a recuperação em tempo de execução, ganhando desempenho em benchmarks como ALFWorld e WebShop sem o custo de latência do retrieval online.</li>
+<li><strong>Avaliação de agentes com benchmarks agent-native</strong>: o AS1Bench expõe que benchmarks adaptados de tarefas estáticas inflam a nota de modelos; a tendência é construir avaliações desenhadas desde o início pro ciclo de vida do agente (planejamento, execução, correção de erro), não só pro output final.</li>
+<li><strong>Revisão de código gerado por IA como skill central</strong>: levantamentos do mercado de trabalho de 2026 (não totalmente verificados, tratar com cautela) apontam devs gastando mais tempo revisando saída de IA (~11,4h/semana) do que escrevendo código do zero (~9,8h/semana) — revisão, auditoria de segurança e avaliação de modelo estão virando competência tão central quanto codificar.</li>
+<li><strong>Orquestração multiagente com workflows code-first</strong>: plataformas como windmill (self-hostable) e o conceito de "agentic economies" (benchmark AτA, arXiv 2612.19026, pra interação entre múltiplos agentes) indicam que orquestrar vários agentes especializados está substituindo o modelo de "um agente faz tudo".</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AS1Bench</strong> (arXiv 2612.22634) — benchmark com 15.696 itens / 8 domínios / 80 tarefas pra avaliar decisões "System-One" no ciclo de vida de agentes; 17 de 18 modelos testados caem de desempenho em itens agent-native vs. adaptados.</li>
+<li><strong>Testing Context Compression for Long AI Agent Runs</strong> (arXiv 2612.22551) — benchmark de retenção de evidência pra compressão de contexto em runs longos de agente.</li>
+<li><strong>AτA</strong> (arXiv 2612.19026) — benchmark de interação multiagente em "economias agênticas", simulando negociação e coordenação entre agentes autônomos.</li>
+<li><strong>CloudGym</strong> — benchmark pra avaliar agentes de gerenciamento de nuvem em infraestrutura real e compartilhada: 102 casos cobrindo 19 serviços AWS e 65 tipos de recurso.</li>
+<li><strong>PaperArena</strong> — benchmark que testa agentes baseados em LLM em perguntas que exigem integrar informação de múltiplos papers com apoio de ferramentas externas (ex. busca, execução de código).</li>
+<li><strong>Fine-tuning with RAG for Improving LLM Learning of New Skills</strong> (arXiv 2510.01375, em revisão ICLR 2026) — destila benefícios de retrieval pro próprio modelo via fine-tuning, eliminando a necessidade de retrieval em tempo real; ganhos reportados em ALFWorld e WebShop.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://newsletter.pragmaticengineer.com/p/the-ai-engineering-stack">The AI Engineering Stack — Pragmatic Engineer</a></li>
+<li><a href="https://datatalks.club/wiki/ai-tooling">AI Tooling — DataTalks.Club</a></li>
+<li><a href="https://telanganatoday.com/new-ai-models-critical-threshold-and-a-design-debate-a-busy-day-for-ai-industry">New AI models, critical threshold, and a design debate — Telangana Today</a></li>
+<li><a href="https://dev.to/jpeggdev/the-ai-revolution-in-2026-top-trends-every-developer-should-know-18eb">The AI Revolution in 2026 — DEV Community</a></li>
+<li><a href="https://dev.to/zyvop/the-developer-job-description-quietly-rewrote-itself-in-2026-did-you-notice-o9">The developer job description quietly rewrote itself in 2026 — DEV Community</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — hoje</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending (Python) — hoje</a></li>
+<li><a href="https://arxiv.org/abs/2612.22634v1">AS1Bench — arXiv 2612.22634</a></li>
+<li><a href="https://arxiv.org/abs/2612.22551">Testing Context Compression for Long AI Agent Runs — arXiv 2612.22551</a></li>
+<li><a href="https://arxiv.org/pdf/2506.09200">FedRAG — arXiv 2506.09200</a></li>
+<li><a href="https://arxiv.org/pdf/2510.01375">Fine-tuning with RAG for Improving LLM Learning of New Skills — arXiv 2510.01375</a></li>
+<li><a href="https://arxiv.org/list/cs.AI/new">arXiv cs.AI — novas submissões</a></li>
+<li><a href="https://arxiv.org/list/cs.CL/new">arXiv cs.CL — novas submissões</a></li>
+<li><a href="https://dealroom.co/news/125050-openclaw-hits-100k-github-stars-after-third-rebrand-2m-weekly-visits/">OpenClaw hits 100k GitHub stars — Dealroom</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 17/12/2026</div>
+</body></html>
