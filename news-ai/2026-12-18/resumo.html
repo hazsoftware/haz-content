@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 18/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 18/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> (11/12/2026): OpenAI começou o rollout no ChatGPT Work e no Codex, com ganhos relatados em coding, design visual e análise — ainda sem confirmação oficial detalhada da OpenAI, apenas de trackers terceiros.</li>
+<li><strong>Nano Banana 3</strong> (08/12/2026): novo modelo de imagem do Google no Gemini, com edição no nível de objeto e estilos customizados — relevante para devs que integram geração de imagem via API Gemini.</li>
+<li><strong>Gemini 4 Live</strong> (02/12/2026): Google levou tradução ao vivo do Gemini 4 para Google Translate e Google Meet, via Search Live.</li>
+<li><strong>Aposentadoria de API</strong> (11/12/2026): OpenAI desativou gpt-5, o3 e o3-pro na API, sugerindo gpt-6.2-sol como substituto — devs com integrações nesses modelos precisam migrar.</li>
+<li><strong>Roteamento Gemini</strong> (a partir de 15/12/2026): chamadas para gemini-4-argon passaram a ser roteadas para gemini-4-carbon pelo Google.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>MCP spec 2026-07-28</strong>: a maior revisão da história do Model Context Protocol — migrou de protocolo stateful bidirecional para stateless request/response, com política formal de deprecação de 12 meses. Suporte sendo expandido nos produtos Claude.</li>
+<li><strong>LangChain + MCP</strong> (set/2026): suporte a MCP migrou para o pacote principal do LangChain, agora importável direto de <code>langchain.mcp</code>, sem precisar de adapter separado.</li>
+<li><strong>Weaviate</strong>: passou a embutir servidor MCP nativo, conectando o vector DB diretamente a agentes e IDEs.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para orquestrar múltiplos agentes de coding Kiro rodando em paralelo entre sessões, ferramentas e tarefas.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview de desenvolvedor de um runtime open-source da DeepSeek para construir agentes autônomos de IA.</li>
+<li><strong>Bug0 QA Agent</strong>: biblioteca source-available baseada em Playwright para testes de regressão de browser de forma agêntica, mirando QA automatizado end-to-end.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Observabilidade de RAG</strong>: stack com Langfuse + vLLM + FAISS ganhou tração como referência para tracing e avaliação de pipelines RAG em produção.</li>
+<li><strong>Grafana VectorDB Observability</strong>: dashboard dedicado da Grafana Cloud para monitorar latência e throughput de queries em vector DBs.</li>
+<li><strong>RAG domina produção</strong>: levantamento (fonte secundária, não verificada) estima que apenas ~9% dos deployments de IA em produção dependem principalmente de fine-tuning — a maioria usa RAG.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>n8n-io/n8n</strong> (TypeScript, 214.533⭐ total, +137 hoje) — plataforma de automação de workflows com recursos de IA embutidos e mais de 400 integrações prontas.</li>
+<li><strong>LibreTranslate/LibreTranslate</strong> (Python, 18.079⭐ total, +53 hoje) — API de tradução automática self-hosted e open-source que roda totalmente offline.</li>
+<li><strong>khoj-ai/khoj</strong> (Python, 38.481⭐ total, +20 hoje) — assistente pessoal de IA self-hostable que responde com base na web ou em documentos próprios e roda agentes customizados com vários LLMs.</li>
+<li><strong>Project-HAMi/HAMi</strong> (Go, 5.523⭐ total, +18 hoje) — compartilhamento de GPU entre hardware heterogêneo no Kubernetes, útil para otimizar custo de cargas de treino/inferência de IA.</li>
+<li><strong>lencx/ChatGPT</strong> (Rust, 54.765⭐ total, +17 hoje) — app desktop multiplataforma (Mac/Windows/Linux) para acessar o ChatGPT.</li>
+<li><strong>meilisearch/meilisearch</strong> (Rust, 60.244⭐ total, +15 hoje) — motor de busca com API de busca híbrida potencializada por IA.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ul>
+<li><strong>1. Context Engineering</strong> — guias de dezembro/2026 já chamam a prática de "o novo prompt engineering": em vez de só formular o prompt, o foco vira gerenciar o que entra e sai do contexto do agente (memória, ferramentas, histórico) para evitar degradação de resposta em sessões longas.</li>
+<li><strong>2. Orquestração multi-agente</strong> — coordenar vários agentes especializados para metas complexas é citada como a skill central de 2026, puxada por lançamentos como Kiro Crew e DeepSeek Harness, que institucionalizam execução paralela de agentes.</li>
+<li><strong>3. Avaliação de agentes em CI/CD</strong> — equipes estão colocando Promptfoo, LangSmith e Braintrust direto no pipeline, versionando prompts como código e rodando regressão automática a cada deploy.</li>
+<li><strong>4. RAG agêntico vs. RAG padrão</strong> — paper industrial da ACL 2026 compara as duas abordagens em custo e performance, reforçando que RAG agêntico (com decisões de busca feitas pelo próprio agente) ganha terreno onde latência não é crítica.</li>
+<li><strong>5. Revisão de código gerado por IA</strong> — pesquisa (fonte secundária, dado não totalmente verificado) aponta que devs já gastam mais tempo revisando código de IA (11,4h/semana) do que escrevendo código (9,8h/semana), reforçando revisão crítica como skill central, não só geração.</li>
+<li><strong>6. Modelos locais quantizados</strong> — uso de Ollama e MLX para rodar modelos quantizados localmente segue crescendo como forma de cortar custo de token em tarefas rotineiras e dar privacidade a dados sensíveis.</li>
+</ul>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes LLM que automatizam, de ponta a ponta, o desenvolvimento de sistemas RAG.</li>
+<li><strong>MMRAG-RFT</strong> — propõe fine-tuning por reforço em duas etapas para RAG multimodal: primeiro filtra documentos irrelevantes, depois otimiza ranking e geração de resposta de forma conjunta.</li>
+<li><strong>SAGA</strong> — arquitetura de dois níveis para descoberta científica automatizada: um loop externo de agentes LLM propõe novos objetivos enquanto um loop interno otimiza soluções contra eles.</li>
+<li><strong>PostTrainBench</strong> (ACL 2026) — benchmark que testa se agentes LLM conseguem automatizar o próprio processo de pós-treinamento de modelos.</li>
+<li><strong>Fine-tuning with RAG for Improving LLM Learning of New Skills</strong> (arXiv 2510.01375) — mostra como combinar RAG com fine-tuning ajuda o modelo a reter novas habilidades sem esquecer as antigas (catastrophic forgetting).</li>
+<li><strong>RAG-enhanced LLMs para testes automotivos</strong> (ACL 2026, industry track) — aplica LLMs com RAG fine-tuned para geração de testes hardware-in-the-loop na indústria automotiva.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">Pluralsight — The top AI developer tools to use in 2026</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">KDnuggets — The Minimal AI Engineer Toolkit for 2026</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">InfoQ — AI Coding News</a></li>
+<li><a href="https://www.infoworld.com/article/4024327/12-ai-coding-agents-at-the-cutting-edge.html">InfoWorld — 12 AI coding agents at the cutting edge</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Stack Overflow Blog — Is AI really reshaping the developer market?</a></li>
+<li><a href="https://thenewstack.io/?p=22811582">The New Stack — Dice tech hiring data</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://arxiv.org/pdf/2510.01375">arXiv 2510.01375 — Fine-tuning with RAG for Improving LLM Learning of New Skills</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://qcode.cc/ja/ai-model-releases-december-2026.md">qcode.cc — AI model releases, December 2026 tracker</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">Model Context Protocol blog — 2026-07-28 spec release</a></li>
+<li><a href="https://claude.com/fr/blog/bringing-mcp-2026-07-28-to-claude">Claude blog — Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://www.langchain.com/blog/mcp-in-langchain-stateless-protocol-elicitation-and-more">LangChain blog — MCP in LangChain</a></li>
+<li><a href="https://pyimagesearch.com/category/retrieval-augmented-generation-3/">PyImageSearch — RAG Observability</a></li>
+<li><a href="https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/ai-observability/vectordb-observability/">Grafana Cloud — VectorDB Observability docs</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — daily (EN)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 18/12/2026</div>
+</body></html>
