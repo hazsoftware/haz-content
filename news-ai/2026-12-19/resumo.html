@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 19/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 19/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, 11/12/2026): lançamento confirmado por trackers de modelos; chega na mesma semana em que Google lançou <strong>Gemini 4 Live</strong> e <strong>Nano Banana 3</strong>, intensificando a disputa por modelos multimodais em tempo real.</li>
+<li><strong>Amazon Ergo</strong> (01/12/2026): primeiro modelo open-weight desenvolvido internamente pela Amazon, movimento que amplia as opções de modelos abertos para deploy próprio além de Llama e Qwen.</li>
+<li><strong>FLUX 3.1 Video</strong> (Black Forest Labs, 09/12/2026): sucessor do FLUX 3 Video (lançado em agosto/2026), focado em geração de vídeo.</li>
+<li><strong>Claude Opus 5.5</strong> (Anthropic) segue como referência em custo-benefício para engenharia: 40% mais barato por token que o Opus 5, com modo Fast até 2,5x mais rápido ($8/milhão tokens de input, $40/milhão de output). Em code review, pega 72% dos bugs conhecidos no esforço mínimo, contra 56% do Opus 5 no esforço alto — segundo dados divulgados pela Anthropic.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>mattpocock/skills</strong>: repositório que ganhou dezenas de milhares de estrelas em novembro/2026 por padronizar "skills" reutilizáveis entre agentes de código (Claude Code, Codex, Kiro), virando referência de workflow entre times.</li>
+<li><strong>LangChain/LangGraph 1.0</strong>: versão estável anunciada pela LangChain, consolidando a API de agentes em Python e TypeScript; segundo trackers de release, LangChain 0.3 e LangGraph 0.4 entram em modo de manutenção em dezembro/2026, empurrando times para migrar para a linha 1.x.</li>
+<li><strong>CrewAI</strong> está na v1.15.25 (lançada em outubro/2026) e <strong>LlamaIndex</strong> teve seu último release em setembro/2026 — ambos mantendo cadência trimestral de updates.</li>
+<li><strong>block/goose</strong> e <strong>openai/codex</strong> aparecem entre os projetos de agentes de código mais ativos no ranking ao vivo da OSS Insight para repositórios de IA.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Amazon Kiro Crew</strong>: sistema open-source anunciado pela Amazon para orquestrar múltiplos agentes Kiro rodando em paralelo, compartilhando sessões, ferramentas e tarefas.</li>
+<li><strong>MCP (Model Context Protocol) 2026-07-28</strong> segue sendo adotado: a revisão trocou o modelo bidirecional stateful por um esquema request/response stateless, permitindo deploy de servidores MCP em serverless/edge. O recurso "Tasks" saiu do core experimental e virou extensão (<code>io.modelcontextprotocol/tasks</code>, SEP-2663), e a validação do parâmetro <code>iss</code> fechou uma classe inteira de ataques de "mix-up" entre servidores.</li>
+<li><strong>Claude Code</strong> segue rodando com Opus 5.5 como modelo padrão, fallback automático para <code>AGENTS.md</code> quando não há <code>CLAUDE.md</code>, e sistema de hooks agora cobrindo 33 eventos distintos de tool call.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Context engineering</strong> virou o gargalo nomeado nº1: pesquisa "State of Context Engineering 2026" da Redis com líderes de TI/infra de IA mostra que 73% concordam que agentes falham mais por contexto quebrado do que por modelo ruim — mas apenas 4% dizem ter de fato construído um sistema de context engineering, contra 97% que dizem "acreditar" na prática.</li>
+<li><strong>Custo de orquestração de agentes</strong>: análise da EY (via Atlan) estima que um workflow de agente orquestrado em 2026 custa cerca de 30x mais por interação do que um chat LLM simples de 2023 ($0,04 → $1,20 por interação).</li>
+<li><strong>LangChain State of Agent Engineering 2026</strong>: um terço dos devs entrevistados aponta qualidade do sistema — não escolha de modelo nem técnica de orquestração — como o principal bloqueio para colocar agentes em produção.</li>
+<li><strong>Observability de vector DB</strong>: Grafana Cloud lançou dashboard de VectorDB Observability (throughput, taxa de sucesso, uso de memória/CPU) instrumentando clients como Pinecone e Chroma via OpenLIT; Google adicionou filtering inline e monitoramento nativo ao vector search do AlloyDB.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>aquasecurity/trivy</strong> (Go, ⭐ +242 hoje) — scanner de vulnerabilidades, misconfigurations e secrets, cada vez mais integrado a pipelines de CI/CD com IA no loop.</li>
+<li><strong>OpenBB (openbb-org/OpenBB)</strong> (Python, ⭐ +86 hoje) — plataforma de dados financeiros aberta pensada para analistas, quants e também para consumo por agentes de IA.</li>
+<li><strong>GyulyVGC/sniffnet</strong> (Rust, ⭐ +52 hoje) — monitor de tráfego de rede com interface moderna, útil para depurar comunicação de agentes e serviços.</li>
+<li><strong>astral-sh/ruff</strong> (Rust, ⭐ +46 hoje) — linter/formatter Python ultra-rápido, cada vez mais padrão em projetos Python que usam agentes de código para gerar e revisar código automaticamente.</li>
+<li><strong>microsoft/qlib</strong> (Python, ⭐ +36 hoje) — plataforma de quant investing orientada a IA, cobrindo da pesquisa à produção.</li>
+<li><strong>khoj-ai/khoj</strong> (Python, ⭐ +20 hoje) — "segundo cérebro" de IA self-hosted que responde com base em busca na web ou documentos locais, alternativa open-source a assistentes fechados.</li>
+<li><strong>hoppscotch/hoppscotch</strong> (TypeScript, ⭐ +9 hoje) — alternativa open-source ao Postman para desenvolvimento e teste de APIs, relevante para quem expõe endpoints consumidos por agentes.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: disciplina de estruturar memória, ferramentas e dados que chegam ao LLM, distinta de prompt engineering. A pesquisa da Redis (State of Context Engineering 2026) mostra o hiato entre discurso e prática: 73% culpam contexto quebrado pelas falhas de agentes, mas só 4% têm sistema de fato implementado — a maior oportunidade de diferenciação técnica hoje.</li>
+<li><strong>Agentic RAG</strong>: em vez de um pipeline fixo de retrieval, um LLM orquestrador decide quando buscar, o que buscar e se deve iterar sobre os resultados. O debate atual gira em torno do custo-benefício frente ao RAG tradicional, com o benchmark <strong>AutoRAGBench</strong> medindo se agentes conseguem automatizar a própria construção de sistemas RAG.</li>
+<li><strong>Reinforcement fine-tuning multimodal</strong>: técnicas como a <strong>MMRAG-RFT</strong> aplicam RL em duas etapas sobre pipelines de RAG multimodal, fortalecendo o raciocínio de LLMs que combinam texto, imagem e outros dados.</li>
+<li><strong>Avaliação contínua em CI/CD</strong>: integrar frameworks de eval (Promptfoo, LangSmith, Braintrust, DeepEval) direto no pipeline de CI/CD virou prática considerada obrigatória para "AI engineering" madura, substituindo testes manuais ad-hoc de prompts.</li>
+<li><strong>Skills padronizadas entre agentes de código</strong>: o crescimento do repositório <strong>mattpocock/skills</strong> (dezenas de milhares de stars em novembro/2026) reflete a adoção de "skills" portáveis entre Claude Code, Codex e Kiro, reduzindo retrabalho ao trocar de ferramenta.</li>
+<li><strong>Observability AI-native</strong>: APMs tradicionais não capturam falhas específicas de IA (alucinação, drift de retrieval, prompt injection), levando à adoção de scanners de prompt injection, filtros de output e dashboards dedicados a vector DB, como o VectorDB Observability do Grafana Cloud.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar se agentes LLM conseguem automatizar o desenvolvimento completo de sistemas RAG, da escolha de retriever ao tuning de parâmetros.</li>
+<li><strong>MMRAG-RFT</strong> — aplica reinforcement fine-tuning em duas etapas sobre RAG multimodal para melhorar o raciocínio de LLMs multimodais em tarefas de retrieval complexas.</li>
+<li><strong>"Is Agentic RAG worth it?"</strong> — compara RAG tradicional com agentic RAG (onde um LLM decide as ações de busca), focando em tradeoffs de custo vs. performance.</li>
+<li><strong>"Fine-Tuning or Fine-Failing? Debunking Performance Myths in Large Language Models"</strong> (arXiv 2406.11201) — argumenta que ganhos de fine-tuning sobre LLMs são frequentemente superestimados frente a alternativas como RAG bem configurado.</li>
+<li><strong>"Fine-tuning with RAG for Improving LLM Learning of New Skills"</strong> (arXiv 2510.01375) — propõe combinar fine-tuning com RAG para ensinar novas habilidades a LLMs de forma mais eficiente que apenas um dos dois métodos.</li>
+<li><strong>ACL 2026 Industry Track</strong> — paper sobre LLMs com RAG fine-tuned aplicados a testes hardware-in-the-loop na indústria automotiva, exemplo de uso de RAG+fine-tuning fora do contexto típico de chatbots.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/06/ai-engineering-tools-everyone-is-using-in-2026/">Top 10 AI Engineering Tools Everyone is Using in 2026 — Analytics Vidhya</a></li>
+<li><a href="https://addyosmani.com/blog/ai-coding-workflow/">My LLM coding workflow going into 2026 — Addy Osmani</a></li>
+<li><a href="https://www.havoptic.com/releases/claude-code/2026/12/index.md">Claude Code release tracker — Havoptic (dez/2026)</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding News — InfoQ</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">Developers learning right now — daily.dev</a></li>
+<li><a href="https://thenewstack.io/?p=22811582">The New Stack — AI/dev skills</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://arxiv.org/pdf/2406.11201">Fine-Tuning or Fine-Failing? — arXiv 2406.11201</a></li>
+<li><a href="https://arxiv.org/pdf/2510.01375">Fine-tuning with RAG for Improving LLM Learning of New Skills — arXiv 2510.01375</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://blog.bytebytego.com/p/top-ai-github-repositories-in-2026">Top AI GitHub Repositories in 2026 — ByteByteGo</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/11/top-github-repositories-november-2026/">Top 10 GitHub Repositories Trending in November 2026 — Analytics Vidhya</a></li>
+<li><a href="https://ossinsight.io/trending/ai">OSS Insight — Trending AI repositories</a></li>
+<li><a href="https://www.perplexityaimagazine.com/tools/ai-model-release-tracker/">AI Model Release Tracker — Perplexity AI Magazine</a></li>
+<li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/01/generative-ai-digest-new-models-us-executive-order">Generative AI Digest — S&P Global</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/">Model Context Protocol Blog</a></li>
+<li><a href="https://theregister.com/devops/2026/07/23/model-context-protocol-prepares-to-break-with-its-stateful-past/5276722">MCP stateless architecture — The Register</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">Biggest ever MCP update — SiliconANGLE</a></li>
+<li><a href="https://dev.classmethod.jp/en/articles/20260923-cc-updates-v2-1-280/">Claude Code v2.1.280 Major Updates — Classmethod</a></li>
+<li><a href="https://www.anthropic.com/news/claude-opus-5-5">Claude Opus 5.5 — Anthropic</a></li>
+<li><a href="https://www.deeplearning.ai/the-batch/claude-opus-5-5-leaps-forward">Claude Opus 5.5 Leaps Forward — The Batch (DeepLearning.AI)</a></li>
+<li><a href="https://redis.io/resources/state-of-context-engineering-2026/">State of Context Engineering 2026 — Redis</a></li>
+<li><a href="https://atlan.com/know/ai-agent/cost-to-run-ai-agents-at-scale.md">Cost to run AI agents at scale — Atlan</a></li>
+<li><a href="https://atlan.com/know/ai-agent/how-to-structure-context-for-ai-agents.md">How to structure context for AI agents — Atlan</a></li>
+<li><a href="https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/ai-observability/vectordb-observability/">VectorDB Observability — Grafana Cloud docs</a></li>
+<li><a href="https://www.splunk.com/en_us/blog/artificial-intelligence/vector-database-operations.html">Operationalizing Your Vector Database for Production RAG — Splunk</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 19/12/2026</div>
+</body></html>
