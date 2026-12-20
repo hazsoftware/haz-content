@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 20/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 20/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Amazon Ergo</strong> (1/dez/2026): primeiro modelo open-weight desenvolvido internamente pela Amazon, com 1,1 trilhão de parâmetros, voltado para tarefas de agentes de longo horizonte ("long-horizon agent work"). Relevante para quem avalia alternativas open-weight de grande escala para workloads agentic.</li>
+<li><strong>MiniMax M4</strong> (3–4/dez/2026) e <strong>Qwen4-35B-A3B</strong> (4/dez/2026): lançamentos de pesos abertos; o Qwen4-35B-A3B é um MoE de 35B parâmetros da Alibaba, ampliando a lista de opções open-weight competitivas para self-hosting.</li>
+<li><strong>Google Nano Banana 3</strong> (8/dez/2026) e <strong>gemini-4-live</strong> / <strong>gemini-4-live-translate</strong> (2/dez/2026): novos modelos de geração de imagem e de voz/tradução em tempo real da linha Gemini 4.</li>
+<li><strong>OpenAI</strong> encerrou em 11/dez/2026 o suporte via API a gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro — devs que ainda dependem desses endpoints precisam migrar. Há relatos (não confirmados em fonte primária da OpenAI) de um lançamento rotulado "GPT-6.3 Astra" em torno de 11–12/dez chegando a planos pagos do ChatGPT, Codex e à API.</li>
+<li><strong>Anthropic</strong> atualizou em 10/dez/2026 sua avaliação de risco para pesquisa de IA automatizada; a linha de modelos atual permanece Claude Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5, sem confirmação de um "Opus 5.6" apesar dos rumores circulando.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>vLLM v0.24.0</strong>: 571 commits de 256 contribuidores (77 novos). Depreca Transformers v4 e os modelos Qwen/Qwen-VL de primeira geração; remove suporte a ERNIE, Xverse, Dots1, Bamba e Mono-InternVL. Mudança de breaking change: o vLLM não seta mais <code>CUDA_VISIBLE_DEVICES</code> internamente — use o novo argumento <code>device_ids</code>.</li>
+<li><strong>SGLang v0.5.18</strong>: 710 PRs de 212 contribuidores. Caches de Triton, FlashInfer, Inductor, DeepGEMM e do driver CUDA foram unificados sob a variável <code>SGLANG_CACHE_DIR</code>, simplificando limpeza e deploy em containers.</li>
+<li><strong>astral-sh/ruff</strong> segue entre os repositórios mais ativos do GitHub hoje (+40★ no dia), consolidando-se como linter/formatter padrão em pipelines de coding agents por sua velocidade (escrito em Rust).</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol) spec 2026-07-28</strong> segue como a mudança mais relevante do protocolo no ano: migrou o núcleo de um modelo bidirecional stateful para request/response stateless, adicionou Multi Round-Trip Requests, moveu "Tasks" para uma extensão (polling via <code>tasks/get</code> e novo <code>tasks/update</code>) e passou a exigir validação do parâmetro <code>iss</code>, fechando uma classe de ataques de mix-up de autorização. A governança do projeto passou para a Agentic AI Foundation (sob a Linux Foundation); a Anthropic reporta mais de 400 milhões de downloads mensais do SDK, alta de 4x no ano.</li>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para rodar múltiplos agentes Kiro em paralelo, coordenando sessões, ferramentas e tarefas — útil para quem já usa Kiro e quer escalar execução de agentes.</li>
+<li><strong>DeepSeek Harness (dsh)</strong>: preview open-source de um runtime de execução para construção de agentes autônomos, lançado como alternativa aos frameworks de orquestração existentes.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li>vLLM destacou suporte "day-0" para o modelo <strong>Inkling 2 Small</strong>, reforçando a cadência de integração rápida de novos modelos no serving engine mais usado em produção.</li>
+<li>Observability específica para IA continua ganhando peso: times relatam que APM tradicional não captura falhas específicas de LLM (alucinação, drift de prompt, degradação silenciosa), empurrando adoção de scanners de prompt injection e filtros de saída — ainda descritos como "early-stage" mas já tratados como requisito de produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>immich-app/immich</strong> (TypeScript, +684★ hoje) — plataforma self-hosted de gestão de fotos e vídeos com busca e reconhecimento assistidos por IA; segue como o repositório mais quente do dia.</li>
+<li><strong>aquasecurity/trivy</strong> (Go, +219★ hoje) — scanner de vulnerabilidades, misconfigurations, secrets e SBOMs; cada vez mais incorporado a pipelines de CI que envolvem código gerado por agentes.</li>
+<li><strong>openbq-org/OpenBB</strong> (Python, +78★ hoje) — plataforma de dados aberta voltada para analistas, quants e agentes de IA, útil como fonte de dados estruturados para pipelines de RAG financeiro.</li>
+<li><strong>microsoft/qlib</strong> (Python, +41★ hoje) — plataforma de investimento quantitativo orientada a IA da Microsoft.</li>
+<li><strong>astral-sh/ruff</strong> (Rust, +40★ hoje) — linter/formatter Python ultrarrápido, padrão de fato em toolchains que envolvem coding agents.</li>
+<li><strong>docker/compose</strong> (Go, +40★ hoje) — ferramenta para orquestrar containers multi-serviço, base comum para empacotar stacks de inferência/RAG localmente.</li>
+<li><strong>binhnguyennus/awesome-scalability</strong> (+42★ hoje) — coletânea de padrões para sistemas escaláveis e confiáveis, referência recorrente ao desenhar infraestrutura para serving de LLM em larga escala.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: gerenciar o que entra na janela de contexto do agente (specs, memória, resultados de RAG) virou disciplina própria. Um estudo empírico (arXiv 2602.14690) analisou 2.923 repositórios do GitHub usando Claude Code, GitHub Copilot, Cursor, Gemini e Codex e encontrou que arquivos Markdown simples de contexto são o mecanismo mais comum — e muitas vezes o único usado; usuários de Claude Code empregam a maior variedade de mecanismos entre as ferramentas avaliadas.</li>
+<li><strong>Spec-driven development</strong>: workflows baseados em specs detalhadas antes de acionar agentes de código (ex. GitHub Spec Kit) foram tema central do Thoughtworks Technology Radar de 15/abr/2026, que descreve duas correntes — specs detalhadas vs. estrutura mínima confiando na capacidade do agente — e alerta para "instruction bloat" e "context rot" conforme os arquivos de instrução crescem demais.</li>
+<li><strong>Orquestração multi-agente</strong>: coordenar múltiplos agentes de IA para metas complexas é citado como uma das skills centrais de 2026 em múltiplos guias de carreira, com projetos como o Kiro Crew da Amazon operacionalizando esse padrão em produção.</li>
+<li><strong>Avaliação contínua de LLMs em CI/CD</strong>: ferramentas como Promptfoo, LangSmith e Braintrust sendo integradas direto no pipeline de CI/CD, tratando prompt engineering como disciplina versionada e mensurável em vez de ajuste manual ad-hoc.</li>
+<li><strong>Fine-tuning agentic automatizado</strong>: o Google Research lançou o <strong>Model Specializer</strong> (arXiv 2612.25603, 15–17/dez/2026), um sistema agentic que automatiza análise de dados, particionamento, seleção de métricas e roteamento entre SFT (Supervised Fine-Tuning) e APO (Automated Prompt Optimization). Em testes com 14 datasets (biociências, medicina clínica, segurança online, entre outros), 76% das execuções tiveram ganho, com média de +11,7 pontos em modelos open-weight e +7,5 pontos via API.</li>
+<li><strong>Observability específica para IA</strong>: monitoramento de vector DBs e de pipelines de RAG (latência de query, throughput, uso de memória/CPU) ganha dashboards dedicados (ex. Grafana Cloud VectorDB Observability), reconhecendo que APM tradicional não cobre as falhas típicas de sistemas baseados em LLM.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Model Specializer: An Agentic System to Democratize LLM Fine-Tuning</strong> (<a href="https://arxiv.org/abs/2612.25603">arXiv 2612.25603</a>, dez/2026) — sistema agentic do Google Research que automatiza todo o pipeline de fine-tuning e decide entre SFT e APO; 76% dos runs com ganho em 14 datasets, média +11,7 pts (open-weight) / +7,5 pts (API).</li>
+<li><strong>SoK: Agentic Retrieval-Augmented Generation (RAG): Taxonomy, Architectures, Evaluation, and Research Directions</strong> (<a href="https://arxiv.org/pdf/2603.07379">arXiv 2603.07379</a>) — survey sistemático de arquiteturas de RAG agentic, propondo taxonomia e direções de pesquisa para o campo.</li>
+<li><strong>Fine-Tuning with RAG for Improving LLM Learning of New Skills</strong> (ICLR 2026, <a href="https://arxiv.org/pdf/2510.01375">arXiv 2510.01375</a>) — estuda destilar trajetórias bem-sucedidas de agentes RAG em modelos fine-tuned, reduzindo dependência de recuperação em tempo de inferência.</li>
+<li><strong>Knowledge Augmented Finetuning Matters in both RAG and Agent Based Dialog Systems</strong> (<a href="https://arxiv.org/pdf/2506.22852">arXiv 2506.22852</a>) — mostra ganhos ao combinar fine-tuning com conhecimento externo tanto em sistemas RAG quanto em diálogos baseados em agentes.</li>
+<li><strong>Tuning LLMs by RAG Principles: Towards LLM-native Memory</strong> (<a href="https://arxiv.org/pdf/2503.16071">arXiv 2503.16071</a>) — propõe aplicar princípios de RAG diretamente no ajuste do modelo para criar memória nativa, reduzindo a necessidade de um índice de recuperação externo.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — Daily (EN)</a></li>
+<li><a href="https://marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning">MarkTechPost — Google Research Unveils Model Specializer</a></li>
+<li><a href="https://arxiv.org/abs/2612.25603">arXiv 2612.25603 — Model Specializer</a></li>
+<li><a href="https://arxiv.org/pdf/2603.07379">arXiv 2603.07379 — SoK: Agentic RAG</a></li>
+<li><a href="https://arxiv.org/pdf/2510.01375">arXiv 2510.01375 — Fine-Tuning with RAG (ICLR 2026)</a></li>
+<li><a href="https://arxiv.org/pdf/2506.22852">arXiv 2506.22852 — Knowledge Augmented Finetuning</a></li>
+<li><a href="https://arxiv.org/pdf/2503.16071">arXiv 2503.16071 — Tuning LLMs by RAG Principles</a></li>
+<li><a href="https://arxiv.org/html/2602.14690v3">arXiv 2602.14690 — Estudo empírico sobre context engineering em repositórios GitHub</a></li>
+<li><a href="https://www.thoughtworks.com/en/radar/languages-and-frameworks/github-spec-kit">Thoughtworks Technology Radar — GitHub Spec Kit</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol Blog</a></li>
+<li><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude">Anthropic — Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">Agentic AI Foundation — MCP graduates to enterprise infrastructure</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">InfoQ — AI Coding News (Kiro Crew, DeepSeek Harness)</a></li>
+<li><a href="https://www.nocode.mba/ai-release-tracker/2026/12">AI Release Tracker — Dezembro 2026</a></li>
+<li><a href="https://www.softwarereviews.com/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-7-2026">Big 5 AI Vendor Roundup — Semana de 7 de dezembro de 2026</a></li>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">Pluralsight — The top AI developer tools to use in 2026</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 20/12/2026</div>
+</body></html>
