@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 21/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 21/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Nano Banana 3</strong> (08/12/2026): Google lançou esse modelo de imagem dentro do Gemini, mais um passo na geração multimodal nativa integrada ao app.</li>
+<li><strong>Gemini 4 Live</strong> (02/12/2026): Google habilitou interação em tempo real no app Gemini e no Search Live.</li>
+<li><strong>Gemini 4 Carbon/Argon — reajuste de preço</strong> (01/12/2026): a API dobrou o preço de lançamento, saindo de US$2/US$10 para US$4/US$20 por milhão de tokens de entrada/saída — vale revisar orçamento de quem usa esses modelos em produção.</li>
+<li><strong>GPT-6.3 Astra</strong> (rollout reportado em 11/12/2026): OpenAI começou a liberar o modelo no ChatGPT Work e no Codex; no mesmo dia a API da OpenAI desativou gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro — quem ainda chama esses IDs precisa migrar.</li>
+<li><strong>Claude Code 2.1.340</strong> (08/12/2026): nova versão do Claude Code sem novo model ID associado.</li>
+<li><strong>Claude Conjectures</strong> (17/12/2026): Anthropic abriu um catálogo público de ideias de pesquisa promissoras e destinou até US$100 milhões em grants para que cientistas as persigam.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>vLLM 0.35.0</strong> (08/12/2026): release reporta 1.709 commits de 571 contribuidores desde a versão anterior — ritmo de desenvolvimento segue acelerado no serving de LLMs open source.</li>
+<li><strong>SGLang v0.5.18</strong>: 710 PRs de 212 contribuidores; segue como alternativa direta ao vLLM em throughput de inferência.</li>
+<li><strong>LangChain</strong>: <code>langchain-core</code> está na 1.6.4 (21/09/2026) e o pacote <code>langchain</code> top-level na 1.3.15; LangChain 0.3 e LangGraph 0.4 entram em modo de manutenção em dezembro/2026, então quem está nessas versões deve planejar migração para a linha 1.x.</li>
+<li><strong>CrewAI v1.15.25</strong> (outubro/2026): atualização mais recente confirmada do framework de orquestração multiagente.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP sob a Agentic AI Foundation</strong>: desde a doação do protocolo pela Anthropic à fundação (Linux Foundation) em dezembro/2025, a revisão de spec 2026-07-28 eliminou o handshake de sessão, adicionou "Multi Round-Trip Requests" (servidor pode pausar pedindo mais input via <code>InputRequiredResult</code>) e tornou estável a extensão Enterprise-Managed Authorization para provisionamento via identity provider.</li>
+<li><strong>Adoção de frameworks multiagente</strong>: telemetria da Datadog (State of AI Engineering) mostra adoção quase dobrando ano a ano, de ~9% das organizações no início de 2025 para ~18% no início de 2026; OpenAI mantém 63% de share no uso de modelos em agentes, enquanto Gemini e Claude ganharam 20 e 23 pontos percentuais respectivamente no período.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Evals em CI/CD</strong>: relatório da LangChain (State of Agent Engineering) aponta 87% das equipes rodando evals hoje, ante 71% no ano anterior, com LLM-as-judge como abordagem dominante; observabilidade de agentes já cobre cerca de 89% dos respondentes.</li>
+<li><strong>Serving contínuo</strong>: os releases de vLLM e SGLang acima seguem pressionando throughput e suporte a KV-cache tiering para inferência em produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>NVIDIA/NOCA</strong> (código nativo, ⭐ 3.053 hoje) — agente de computer-use e CLI para automatizar desktop, browser e terminal em máquinas isoladas.</li>
+<li><strong>google/GNM</strong> (⭐ 1.826 hoje) — ecossistema aberto de modelos humanos paramétricos e stacks de percepção, começando pelo GNM Head.</li>
+<li><strong>p-e-w/heretic</strong> (⭐ 912 hoje) — edição de LLMs sem fine-tuning para remover censura e reduzir sicofantia (a tendência de o modelo concordar demais com o usuário).</li>
+<li><strong>sickn33/agentic-awesome-skills</strong> (⭐ 752 hoje) — coleção com mais de 3.800 skills reutilizáveis para agentes de código como Claude Code, Codex, Cursor e Gemini CLI.</li>
+<li><strong>debpalash/VoiceStudio</strong> (⭐ 659 hoje) — ferramenta de voz 100% local: clonagem de voz, dublagem, ditado, transcrição e criação de audiobooks.</li>
+<li><strong>NVIDIA/garak</strong> (⭐ 647 hoje) — scanner de vulnerabilidades para LLMs.</li>
+<li><strong>kalil0321/reverse-api-engineer</strong> (⭐ 277 hoje) — engenharia reversa de sites para gerar clientes de API tipados, integrado a Claude Code, Codex, Cursor e OpenCode.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: classificada como item "Adopt" no Technology Radar da Thoughtworks (abril/2026). A ideia é curar deliberadamente o que entra na janela de contexto em vez de despejar dados brutos, combatendo o chamado "context rot" (degradação de raciocínio por excesso de contexto irrelevante).</li>
+<li><strong>Agentic RAG</strong>: em vez de um pipeline fixo de retrieval, o próprio LLM decide quais ações de busca executar, quando executá-las e se deve iterar. O benchmark <strong>AutoRAGBench</strong> (arXiv 2611.25582) mede especificamente agentes que automatizam a construção desses pipelines de RAG.</li>
+<li><strong>LLM-as-judge em evals contínuas</strong>: segundo a LangChain, 87% das equipes já rodam evals (ante 71% no ano anterior), majoritariamente usando outro LLM como juiz integrado ao CI/CD — não mais um passo manual isolado.</li>
+<li><strong>Orquestração multiagente em produção</strong>: adoção saltou de ~9% para ~18% das organizações (Datadog) em um ano, com times dividindo tarefas entre agentes especializados em vez de um único agente monolítico.</li>
+<li><strong>Enforcement arquitetural de acesso a tools via MCP</strong>: o paper "Prompts Don't Protect" (EMNLP 2026, industry track) argumenta que restringir ferramentas de um agente só por prompt não é suficiente e propõe um proxy MCP que aplica as regras de acesso na camada de infraestrutura.</li>
+<li><strong>Model editing sem fine-tuning</strong>: exemplificado pelo repositório "heretic", que ganhou tração hoje ao remover censura e reduzir sicofantia de LLMs abertos sem re-treinamento, usando apenas intervenções nos pesos/ativações.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes de LLM que automatizam o desenvolvimento de sistemas de RAG do zero.</li>
+<li><strong>Prompts Don't Protect</strong> (EMNLP 2026, industry track) — propõe enforcement arquitetural via proxy MCP para controle de acesso a tools por agentes de LLM.</li>
+<li><strong>AgencyBench</strong> (arXiv 2601.11044) — benchmark de agentes de longo horizonte com 138 tarefas em 32 cenários, usando sandbox Docker e um agente simulador de usuário para correção baseada em rubricas; contextos de até 1M de tokens.</li>
+<li><strong>General AgentBench</strong> (arXiv 2602.18998) — avalia agentes de LLM em busca, código, raciocínio e uso de ferramentas; mostra que os dez agentes líderes testados degradam significativamente ao sair de benchmarks de domínio específico para esse cenário geral.</li>
+<li><strong>KTransformers-FineTune / Multi-LoRA Training</strong> — sistema de fine-tuning que reporta speedups de até 16x sobre baselines convencionais de offloading, com ganhos adicionais modestos ao combinar múltiplos adaptadores LoRA.</li>
+<li><strong>Smarter, not Bigger</strong> (ACL 2026, industry track) — LLMs com RAG e fine-tuning aplicados a testes hardware-in-the-loop na indústria automotiva.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news">anthropic.com/news</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026">AI Model Releases — December 2026 (qcode.cc)</a></li>
+<li><a href="https://www.theregister.com/a/5280027">MCP gets an enterprise makeover — The Register</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">MCP graduates to enterprise infrastructure — Agentic AI Foundation</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/">MCP first anniversary — blog.modelcontextprotocol.io</a></li>
+<li><a href="https://www.langchain.com/2026-state-of-agent-engineering">State of Agent Engineering 2026 — LangChain</a></li>
+<li><a href="https://www.datadoghq.com/state-of-ai-engineering/">State of AI Engineering — Datadog</a></li>
+<li><a href="https://www.thoughtworks.com/en-us/radar/techniques/context-engineering">Context Engineering — Thoughtworks Technology Radar</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench (arXiv 2611.25582)</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://arxiv.org/pdf/2601.11044">AgencyBench (arXiv 2601.11044)</a></li>
+<li><a href="https://arxiv.org/abs/2602.18998">General AgentBench (arXiv 2602.18998)</a></li>
+<li><a href="https://dev.to/olaughter/aiml-research-digest-dec-12-2026-4d93">AI/ML Research Digest — Dec 12, 2026 (dev.to)</a></li>
+<li><a href="https://github.com/sgl-project/sglang/releases">SGLang releases — GitHub</a></li>
+<li><a href="https://astanahub.com/en/blog/vllm-0-35-0-python-3-14-v-obrazakh-udalennye-modeli-i-ispravlenie-proverki-dostupa">vLLM 0.35.0 release notes (astanahub.com)</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — Daily</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python, Daily</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 21/12/2026</div>
+</body></html>
