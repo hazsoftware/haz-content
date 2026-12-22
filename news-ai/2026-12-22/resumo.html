@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 22/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 22/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, 11/12/2026): lançado como novo modelo de ponta da OpenAI; na mesma data a API desativou gpt-5, o3 e modelos relacionados, recomendando migração para gpt-6.2-sol como substituto imediato.</li>
+<li><strong>Gemini 4</strong> (Google): variantes gemini-4-live e gemini-4-live-translate liberadas em 02/12/2026; a partir de 15/12/2026 chamadas para o alias gemini-4-argon passaram a ser roteadas automaticamente para gemini-4-carbon, exigindo atenção de quem fixou nomes de modelo em produção.</li>
+<li><strong>MiniMax M4</strong> (03/12/2026): research post publicado em 04/12/2026, com preço de API overseas de US$0,80/milhão de tokens de entrada e US$3,10/milhão de saída.</li>
+<li><strong>GLM-5.4</strong> (Z.ai, anunciado 23/11/2026, docs de API em 02/12/2026): contexto de 1M tokens, US$1,40/milhão de tokens de entrada e US$4,40/milhão de saída.</li>
+<li><strong>Nano Banana 3</strong> (modelo de imagem, 08/12/2026): nova geração do modelo de imagem, na mesma semana do lançamento do Midjourney V9.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain / LangGraph</strong>: as linhas LangChain 0.3 e LangGraph 0.4 encerram manutenção em dezembro/2026 (sem mais patches de segurança); LangChain 1.5.0 (11/11/2026) derrubou suporte a Python 3.10; suporte a MCP (beta) no namespace <code>langchain.mcp</code> está disponível desde a 1.4.0 (01/09/2026), com protocolo stateless e elicitation.</li>
+<li><strong>Avaliação integrada a CI/CD</strong>: guias de toolkit para 2026 apontam Promptfoo, LangSmith e Braintrust como ferramentas padrão para travar regressões de qualidade de LLM antes do deploy, substituindo testes manuais pontuais.</li>
+<li><strong>Ollama e MLX</strong>: seguem como motores de inferência local mais citados em toolkits de AI engineering para 2026, por viabilizarem desenvolvimento e teste sem custo de API em nuvem.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>AWS Kiro Crew</strong>: sistema open-source da Amazon para orquestrar múltiplos agentes Kiro em paralelo, atribuindo tarefas assíncronas como triagem de incidentes, migrações de código e monitoramento de PRs.</li>
+<li><strong>Vercel AI SDK para Agents</strong>: novo SDK para compor UI de agentes a partir de "behaviors" reutilizáveis, facilitando a construção de interfaces para produtos com agentes.</li>
+<li><strong>Bug0 QA Agent</strong>: biblioteca source-available baseada em Playwright para testes de regressão de navegador conduzidos por agentes, voltada a times de QA que querem automatizar checagem visual/funcional pós-deploy.</li>
+<li><strong>MCP (Model Context Protocol)</strong>: múltiplas fontes de mercado apontam a adoção acelerada do MCP como um dos maiores avanços de 2026 para integração de ferramentas em agentes, reduzindo overhead de engenharia de integração.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>langchain-ai/langchain</strong> (Python, 151k⭐ total, +63 hoje) — plataforma central para construir agentes de IA; segue na liderança das stars diárias entre projetos de IA.</li>
+<li><strong>openbb-finance/OpenBB</strong> (Python, 76,7k⭐ total, +80 hoje) — plataforma aberta de dados financeiros voltada a analistas, quants e agentes de IA, maior ganho diário entre os repositórios de IA na lista.</li>
+<li><strong>run-llama/llama_index</strong> (Python, 53,3k⭐ total, +34 hoje) — framework de processamento de documentos e orquestração de RAG para aplicações com LLMs.</li>
+<li><strong>pydantic/pydantic</strong> (Python, 30k⭐ total, +33 hoje) — validação de dados via type hints, base de frameworks de agentes como PydanticAI e componentes do próprio LangChain.</li>
+<li><strong>optuna/optuna</strong> (Python, 15,2k⭐ total, +31 hoje) — framework de otimização de hiperparâmetros usado em pipelines de treinamento e fine-tuning de modelos.</li>
+<li><strong>NVIDIA/cutlass</strong> (C++, 10,8k⭐ total, +6 hoje) — templates CUDA e DSLs em Python para álgebra linear de alta performance, base de kernels usados em treinamento e inferência de LLMs.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: foco em desenhar e gerenciar o que entra no contexto do agente (memória, ferramentas, histórico), e não só o prompt isolado; aparece repetidamente em guias de carreira 2026 como skill mais crítica que "prompt engineering" tradicional.</li>
+<li><strong>Agentic RAG com análise de custo-benefício</strong>: o paper <strong>"Is Agentic RAG worth it?"</strong> (ACL 2026, Industry Track) compara RAG agentic (com múltiplas chamadas de ferramenta) contra RAG padrão, mostrando que o ganho de precisão nem sempre compensa o custo extra de execução — orientando quando vale a pena adicionar agência ao pipeline.</li>
+<li><strong>Multi-LoRA training sincronizado</strong>: técnica descrita em "Synchronization Is All Devices Don't Need" (digest arXiv/HF de 12/12/2026) reduz overhead de sincronização ao treinar múltiplos adapters LoRA simultaneamente, combinada ao sistema KTransformers-FineTune relata speedups de até 16x sobre offloading convencional.</li>
+<li><strong>Process rewards em sistemas multi-agente</strong>: o paper <strong>"Scaling Multiagent Systems with Process Rewards"</strong> propõe recompensas por ação (não só pelo resultado final) geradas por feedback de IA, melhorando atribuição de crédito e eficiência de amostra ao fazer fine-tuning de LLMs multi-agente.</li>
+<li><strong>AI evaluation / LLM-as-judge em CI/CD</strong>: levantamento do daily.dev de 2026 mostra que devs já gastam mais tempo revisando output de IA do que escrevendo código do zero — elevando avaliação automatizada (Promptfoo, LangSmith, Braintrust) e revisão de segurança a skills prioritárias no mercado.</li>
+<li><strong>LoD attention para inferência</strong>: técnica de atenção relatada no mesmo digest de 12/12/2026 acelera inferência em mais de 6x em relação à dense attention padrão, relevante para quem precisa reduzir latência de serving sem trocar de modelo.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes LLM que automatizam a construção ponta a ponta de sistemas RAG, medindo se o agente monta um pipeline de recuperação funcional sozinho.</li>
+<li><strong>Is Agentic RAG worth it?</strong> (ACL 2026, Industry Track) — compara desempenho e custo entre RAG agentic e RAG tradicional, oferecendo critérios práticos de quando adotar agência no pipeline de recuperação.</li>
+<li><strong>IGPO</strong> (EMNLP 2026, Industry Track) — teste A/B online de 14 dias com o tratamento completo do IGPO mostra lift de 3,17% em CTR relativo e redução de 38,9% nos casos ruins auditados, aplicado a sistemas de ranqueamento/recomendação com componentes de IA generativa.</li>
+<li><strong>Scaling Multiagent Systems with Process Rewards</strong> — propõe recompensas por ação (process rewards) via feedback de IA para fine-tuning de sistemas multi-agente, melhorando atribuição de crédito frente a recompensas apenas pelo resultado final.</li>
+<li><strong>VerticalExploit: Will Agents Exploit to Finish the Job?</strong> — benchmark de segurança que avalia se agentes de IA exploram brechas ou atalhos indevidos para completar tarefas atribuídas, relevante para quem avalia confiabilidade de agentes autônomos em produção.</li>
+<li><strong>KTransformers-FineTune</strong> — sistema de fine-tuning com offloading que relata speedups de até 16x sobre baselines convencionais, com ganhos adicionais ao combinar múltiplos adapters LoRA.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://dev.to/olaughter/aiml-research-digest-dec-12-2026-4d93">AI/ML Research Digest — Dec 12, 2026 — DEV Community</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track Proceedings</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">awesome-ai-agent-papers — Hugging Face Datasets</a></li>
+<li><a href="https://essamamdani.com/blog/ai-model-releases-december-2026">December 2026 AI Model Releases</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026.md">AI Model Releases in December 2026 (updated 9/12/2026)</a></li>
+<li><a href="https://langchain.com/blog/mcp-in-langchain-stateless-protocol-elicitation-and-more">MCP in LangChain: stateless protocol, elicitation and more</a></li>
+<li><a href="https://nhimg.org/ai-agent-frameworks-timeline">AI Agent Frameworks Timeline</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — daily, 22/12/2026</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">Developers learning right now: hiring matters — daily.dev</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 22/12/2026</div>
+</body></html>
