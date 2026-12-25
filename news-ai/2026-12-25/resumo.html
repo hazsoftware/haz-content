@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 25/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 25/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Opus 5.6 e Sonnet 5.6</strong> (Anthropic, 21/12/2026): rastreadores de lançamentos de IA registram o lançamento da nova geração Claude 5, duas semanas após o Opus 4.8 — reforça o ritmo mensal de atualizações da Anthropic no fim de 2026.</li>
+<li><strong>Gemini Helium</strong> (Google, 18/12/2026): segundo rastreadores de release, a Google lançou novos modelos voltados a trabalho de alto volume e conversação em tempo real, estendendo Gemini e Antigravity a mais clientes do Workspace.</li>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, citado como lançado em 11/12/2026 por rastreadores terceiros como FourWeekMBA): ainda sem confirmação direta no changelog oficial da OpenAI consultado — trate a data como não verificada até checar developers.openai.com/api/docs/changelog.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Pydantic</strong> (+367 stars hoje no GitHub trending): segue como base de validação de dados por tipos em Python, amplamente usada em stacks de agentes e APIs de LLM (ex. Pydantic AI).</li>
+<li><strong>Hugging Face Transformers</strong> (+80 stars hoje): framework de definição de modelos segue como peça central para quem treina ou roda modelos de texto, visão, áudio e multimodais.</li>
+<li><strong>Promptfoo, LangSmith e Braintrust</strong>: segundo o "Minimal AI Engineer Toolkit 2026" (KDnuggets), viraram padrão para rodar avaliação de prompts e agentes dentro de pipelines de CI/CD, tratando prompt engineering como disciplina versionada em Git.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Kiro Crew</strong> (AWS, open-source): sistema para rodar múltiplos agentes de código Kiro em paralelo, compartilhando sessões, ferramentas e tarefas — passo relevante para orquestração multi-agente em produção.</li>
+<li><strong>n8n</strong> (+341 stars hoje no GitHub trending): plataforma de automação de workflows com recursos de IA nativos e mais de 400 integrações, segue puxando adoção para orquestrar agentes com sistemas externos.</li>
+<li><strong>mattpocock/skills</strong>: repositório voltado a padronizar workflows de agentes de código entre times, citado entre os repositórios em alta de novembro/dezembro de 2026.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Project-HAMi</strong> (+63 stars hoje): compartilhamento de GPUs heterogêneas em Kubernetes, relevante para quem precisa otimizar custo de serving de LLM em cluster.</li>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582): novo benchmark específico para avaliar agentes LLM que automatizam a própria construção de sistemas RAG, do retrieval ao pipeline de indexação.</li>
+<li><strong>Model Context Protocol (MCP)</strong>: segundo o mesmo toolkit da KDnuggets, a adoção do MCP já é apontada como fator de redução de overhead de integração entre agentes e ferramentas externas em produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>n8n-io/n8n</strong> (TypeScript, ⭐ +341 hoje) — plataforma de automação de workflows com IA embutida e 400+ integrações prontas.</li>
+<li><strong>pydantic/pydantic</strong> (Python, ⭐ +367 hoje) — validação de dados via type hints, base de boa parte das stacks de agentes em Python.</li>
+<li><strong>huggingface/transformers</strong> (Python, ⭐ +80 hoje) — framework de referência para modelos de texto, visão, áudio e multimodais.</li>
+<li><strong>f/prompts.chat</strong> (MDX, ⭐ +127 hoje) — hub comunitário para compartilhar e buscar prompts de IA, com opção de self-host.</li>
+<li><strong>Project-HAMi/HAMi</strong> (Go, ⭐ +63 hoje) — compartilhamento de GPUs heterogêneas em Kubernetes para cargas de ML/IA.</li>
+<li><strong>cvat-ai/cvat</strong> (Python, ⭐ +8 hoje) — plataforma de anotação de dados (imagem, vídeo, áudio, 3D) com rotulagem assistida por IA.</li>
+<li><strong>LibreTranslate/LibreTranslate</strong> (Python, ⭐ +24 hoje) — API de tradução automática open-source, self-hosted e capaz de rodar offline.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ul>
+<li><strong>1. Context engineering:</strong> disciplina separada do prompt engineering, focada em como montar o que entra no contexto do modelo — chunking, metadados e seleção de histórico — e já citada como uma das skills mais valorizadas em 2026 ao lado de orquestração de agentes.</li>
+<li><strong>2. Eval-driven development para IA:</strong> times estão rodando Promptfoo, LangSmith e Braintrust direto no CI/CD, tratando prompts e comportamento de agentes como testes automatizados versionados em Git, não mais como ajuste manual.</li>
+<li><strong>3. Orquestração multi-agente:</strong> frameworks como o Kiro Crew da AWS (open-source) permitem rodar vários agentes de código em paralelo compartilhando sessões e tarefas, reforçando orquestração como skill central para 2026.</li>
+<li><strong>4. Fine-tuning eficiente com múltiplo LoRA:</strong> sistemas como KTransformers-FineTune e Multi-LoRA Training relatam até 16x de speedup sobre baselines de offloading convencionais, viabilizando fine-tuning em hardware menor.</li>
+<li><strong>5. Atenção escalada por importância do token (LoD attention):</strong> técnica que escala a resolução da atenção conforme a relevância de cada token, com relato de mais de 6x de aceleração de inferência frente à atenção densa padrão.</li>
+<li><strong>6. Revisão de código gerado por IA como skill central:</strong> segundo o CoderPad State of Tech Hiring 2026, devs já gastam mais tempo revisando código de IA (11,4h/semana) do que escrevendo código do zero (9,8h/semana) — revisar e verificar virou tão importante quanto gerar.</li>
+</ul>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para medir agentes LLM que automatizam, ponta a ponta, a construção de sistemas RAG.</li>
+<li><strong>LoD Attention</strong> — mecanismo de atenção que escala resolução pela importância do token, relatando mais de 6x de aceleração de inferência vs. atenção densa padrão.</li>
+<li><strong>KTransformers-FineTune / Multi-LoRA Training</strong> — sistemas de fine-tuning que relatam até 16x de speedup sobre baselines convencionais de offloading de GPU.</li>
+<li><strong>IGPO</strong> (EMNLP 2026, Industry Track) — em produção desde maio/2026 em sistema de busca de assistente comercial; teste A/B online de 14 dias mostrou alta relativa de 3,17% no CTR.</li>
+<li><strong>HIL-GPT</strong> (ACL 2026, Industry Track) — sistema RAG que integra retrieval semântico com LLMs adaptados a domínio, em uso em testes hardware-in-the-loop na indústria automotiva.</li>
+<li><strong>Agentic vs. Standard RAG</strong> (ACL 2026, Industry Track) — compara os dois paradigmas de RAG, com o LLM orquestrando todo o pipeline de decisão e iteração, discutindo o trade-off entre performance e custo.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://datatalks.club/wiki/ai-tooling">AI Tooling — DataTalks.Club Wiki</a></li>
+<li><a href="https://anaconda.com/guides/ai-development-tools">AI Development Tools — Anaconda</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding Content — InfoQ</a></li>
+<li><a href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/">State of Tech Hiring 2026 — CoderPad</a></li>
+<li><a href="https://stackoverflow.blog/2026/10/22/is-ai-really-reshaping-the-developer-market/">Is AI Really Reshaping the Developer Market? — Stack Overflow Blog</a></li>
+<li><a href="https://dev.to/olaughter/aiml-research-digest-dec-12-2026-4d93">AI/ML Research Digest — Dec 12, 2026 — DEV Community</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://aclanthology.org/2026.emnlp-industry/">EMNLP 2026 Industry Track Proceedings</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">Awesome AI Agent Papers — Hugging Face Dataset</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/11/top-github-repositories-november-2026/">Top 10 GitHub Repositories Trending in November 2026 — Analytics Vidhya</a></li>
+<li><a href="https://blog.bytebytego.com/p/top-ai-github-repositories-in-2026">Top AI GitHub Repositories in 2026 — ByteByteGo</a></li>
+<li><a href="https://ossinsight.io/trending/ai">AI Trending — OSS Insight</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily, English)</a></li>
+<li><a href="https://www.infotech.com/software-reviews/vendor-technology-notes/big-5-ai-vendor-roundup-week-of-december-14-2026">Big 5 AI Vendor Roundup: Week of December 14, 2026 — Info-Tech</a></li>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">Five AI Labs Shipped 7 Models in 11 Days After a 22-Day Gap — FourWeekMBA</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026">AI Model Releases December 2026 — qcode.cc</a></li>
+<li><a href="https://developers.openai.com/api/docs/changelog.md">OpenAI API Changelog</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 25/12/2026</div>
+</body></html>
