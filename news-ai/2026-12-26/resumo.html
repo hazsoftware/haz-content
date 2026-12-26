@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 26/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 26/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> (lançado em 11/12/2026): a OpenAI lançou esse novo modelo e, no mesmo dia, desligou da API o gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro — quem ainda não migrou precisa atualizar os endpoints antes de quebrar em produção.</li>
+<li><strong>MiniMax M4</strong> (03/12/2026): preço de API internacional de $0,80/milhão de tokens de entrada e $3,10/milhão de saída, posicionando-se como alternativa de custo mais baixo a modelos frontier para cargas de agentes.</li>
+<li><strong>Qwen4-35B-A3B</strong> e <strong>GLM-5.4</strong> (Z.ai, anunciado 23/11, docs de API publicadas em 02/12/2026): reforçam a onda de modelos MoE abertos de porte médio otimizados para custo por token em inferência de agentes.</li>
+<li><strong>Gemini 4 Live / Gemini 4 Live Translate</strong> (Google, 02/12/2026) e <strong>Nano Banana 3</strong> (modelo de imagem do Google, 08/12/2026): expandem a linha multimodal em tempo real da Gemini API.</li>
+<li><strong>Claude Code 2.1.340</strong> (08/12/2026): atualização de ferramentas sem novo modelo associado — foco em fluxo de trabalho e agentes mais estáveis.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Cline 4.1.29</strong> (16/12/2026): adicionou suporte nativo a modelos locais via Ollama e LM Studio, permitindo rodar o agente de codificação sem depender de API externa.</li>
+<li><strong>Antigravity CLI 1.6.1</strong> (18/12/2026): passou a suportar hooks de Agent Plugins e prompts somente de imagem.</li>
+<li><strong>GitHub Copilot CLI v1.0.128</strong> (16/12/2026): trouxe o Agent Plugins 1.1, ampliando a extensibilidade do CLI por plugins de terceiros.</li>
+<li><strong>Lovable 2026.12.19</strong>: passou a permitir tornar o SSO a única via de cadastro para domínios corporativos enterprise, mantendo contas existentes funcionando.</li>
+<li>Relatório mensal do rastreador <strong>Havoptic</strong> (novembro/2026): 374 releases em 42 ferramentas de codificação com IA, queda de 12% em relação a outubro (424); Grok Build liderou com 25 releases no mês.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP (spec 2026-07-28)</strong> segue sendo adotado nos produtos Claude: a revisão finaliza a transição do protocolo para arquitetura totalmente stateless, torna obrigatória a validação do parâmetro <code>iss</code>, e permite que MCP Apps sirvam interfaces interativas renderizadas no servidor. O SDK oficial em Ruby virou Tier 1 e a extensão de Enterprise-Managed Authorization está estável.</li>
+<li>A governança do MCP está sob a <strong>Agentic AI Foundation</strong> (Linux Foundation), que recebeu o protocolo da Anthropic em dezembro/2025.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li>Guias de engenharia de IA de 2026 reforçam a prática de integrar frameworks de avaliação (Promptfoo, LangSmith, Braintrust) diretamente no pipeline de CI/CD, em vez de testar agentes só manualmente.</li>
+<li>Observabilidade específica para IA (detecção de prompt injection, monitoramento de degradação de contexto) é apontada como lacuna das ferramentas de APM tradicionais, que não capturam falhas específicas de LLM.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>OpenClaw</strong> — framework de agentes que lidera os rankings de estrelas entre projetos de IA open source, com cerca de 395 mil stars no fim de novembro/2026.</li>
+<li><strong>superpowers</strong> — em segundo lugar nos trending de IA, com aproximadamente 329 mil stars; conjunto de capacidades/skills plugáveis para agentes.</li>
+<li><strong>Hermes Agent</strong> — cerca de 266 mil stars; agente de propósito geral que segue ganhando tração entre devs que buscam alternativas a frameworks fechados.</li>
+<li><strong>mattpocock/skills</strong> — citado entre os repositórios mais comentados de novembro/2026 por padronizar "skills" reutilizáveis para agentes de codificação.</li>
+<li><strong>deepseek-ai/deepseek-harness</strong> — framework de agentes de IA baseado em plugins, em alta nos trending semanais do Trendshift (9–15/nov).</li>
+<li><strong>garlic-llm</strong> — projeto que roda um modelo de 27 bilhões de parâmetros em um PS4, destaque nos trending semanais (16–22/nov) por levar inferência local a hardware não convencional.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Orquestração multi-agente como competência central.</strong> Pesquisas de mercado (Daily.dev) apontam habilidades de avaliação de IA, orquestração de múltiplos agentes e revisão de segurança como as mais demandadas agora, deslocando o foco de "escrever prompt" para "coordenar e auditar agentes".</li>
+<li><strong>Agentic RAG sob escrutínio de custo.</strong> O paper "Is Agentic RAG worth it?" (ACL 2026 Industry) compara RAG agentic vs. RAG padrão em custo e desempenho, questionando se a camada extra de agente sempre compensa o overhead de chamadas e latência.</li>
+<li><strong>Fine-tuning eficiente em memória.</strong> Técnicas como KTransformers-FineTune e treinamento Multi-LoRA relatadas em dezembro/2026 alcançam até 16x de speedup sobre baselines convencionais de offloading, viabilizando fine-tuning de modelos grandes em hardware mais modesto.</li>
+<li><strong>Execução local de modelos (edge/on-device).</strong> Ollama e MLX (Apple Silicon) consolidam-se como padrão para rodar modelos quantizados localmente com um único comando; ferramentas de agente como o Cline já embutem esse suporte nativamente (v4.1.29).</li>
+<li><strong>MCP stateless e governança formal.</strong> A migração do Model Context Protocol para arquitetura stateless (spec 2026-07-28) e sua governança pela Agentic AI Foundation mudam o trabalho de integração de ferramentas: menos acoplamento de sessão, mais exigência de validação de autorização (iss obrigatório).</li>
+<li><strong>Gerenciamento de contexto/custo de token como disciplina própria.</strong> Guias de 2026 recomendam monitorar sinais de degradação de resposta como indicativo de "context overload", tratando orçamento de tokens como recurso de engenharia, não só de billing.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>BG-100 / BG-DIVER</strong> (arXiv:2612.34655, 21/12/2026) — benchmark que pede a agentes de codificação transformar as regras escritas de 100 jogos de tabuleiro em engines Python funcionais, com um gerador de testes guiado por LLM (BG-DIVER) para forçar estados de jogo específicos.</li>
+<li><strong>QFEA-Bench</strong> (arXiv:2612.33073, 20/12/2026) — avalia agentes em implementação de features quânticas a nível de repositório; com 3 agentes e 5 LLMs testados, a melhor configuração resolve apenas 59,0% das instâncias, evidenciando o quanto domínios especializados ainda derrubam agentes de código.</li>
+<li><strong>BenchSage</strong> (arXiv:2612.40707, 24/12/2026) — pipeline autônomo que constrói benchmarks de agentes a partir de pedidos em linguagem natural; avalia 14 modelos solucionadores em 30 benchmarks gerados para codificação e descoberta científica.</li>
+<li><strong>3DGameAgentBench</strong> (arXiv:2612.41291, 24/12/2026) — acompanha 65 jogos 3D em navegador ao longo de 529 pedidos de usuário; entre 25 configurações de agentes testadas, o ranking dos dois primeiros se inverte quando testes de requisitos anteriores ainda vigentes são incluídos — alerta sobre regressão silenciosa em código gerado por agente.</li>
+<li><strong>AscendInfraBench</strong> (arXiv:2612.03065, 02/12/2026) — benchmark de engenharia de infraestrutura de LLM em NPUs Ascend; avalia 9 agentes em 216 execuções com orçamento de 2 horas de desenvolvimento por tarefa.</li>
+<li><strong>Trustworthiness of Coding Agents</strong> (arXiv:2612.11858) — survey orientado ao ciclo de vida de desenvolvimento de software que mapeia riscos de confiabilidade de agentes de codificação em cada etapa do SDLC.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">Pluralsight — The top AI developer tools to use in 2026</a></li>
+<li><a href="https://addyosmani.com/blog/ai-coding-workflow/">Addy Osmani — My LLM coding workflow going into 2026</a></li>
+<li><a href="https://www.havoptic.com/reports/2026-11">Havoptic — State of AI Coding Tools, novembro 2026</a></li>
+<li><a href="https://www.havoptic.com/releases/claude-code/2026/12/index.md">Havoptic — Claude Code releases, dezembro 2026</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">Daily.dev — Developers learning right now: hiring matters</a></li>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">FourWeekMBA — Five AI Labs Shipped 7 Models in 11 Days</a></li>
+<li><a href="https://essamamdani.com/blog/ai-model-releases-december-2026">essamamdani.com — December 2026 AI Model Releases</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026">qcode.cc — AI Model Releases in December 2026</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol Blog — posts marcados MCP</a></li>
+<li><a href="https://www.theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027">The Register — MCP gets an enterprise makeover</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">Agentic AI Foundation — MCP graduates to enterprise infrastructure</a></li>
+<li><a href="https://www.bitdoze.com/top-ai-github-repos/">Bitdoze — 70 best AI GitHub repos (atualizado)</a></li>
+<li><a href="https://www.analyticsvidhya.com/blog/2026/11/top-github-repositories-november-2026/">Analytics Vidhya — Top 10 GitHub Repositories Trending in November 2026</a></li>
+<li><a href="https://trendshift.io/weekly/2026/46?language=TypeScript">Trendshift — Weekly trending, semana 46/2026</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL Anthology — Proceedings ACL 2026 Industry Track</a></li>
+<li><a href="https://arxiv.org/abs/2612.34655">arXiv:2612.34655 — BG-100 / BG-DIVER</a></li>
+<li><a href="https://arxiv.org/abs/2612.33073">arXiv:2612.33073 — QFEA-Bench</a></li>
+<li><a href="https://arxiv.org/abs/2612.40707">arXiv:2612.40707 — BenchSage</a></li>
+<li><a href="https://arxiv.org/abs/2612.41291">arXiv:2612.41291 — 3DGameAgentBench</a></li>
+<li><a href="https://readsearch.ai/paper/arxiv/2612.03065v1">arXiv:2612.03065 — AscendInfraBench</a></li>
+<li><a href="https://arxiv.org/pdf/2612.11858">arXiv:2612.11858 — Trustworthiness of Coding Agents</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — daily, English</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 26/12/2026</div>
+</body></html>
