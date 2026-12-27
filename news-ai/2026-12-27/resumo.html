@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 27/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 27/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Opus 5.6 e Sonnet 5.6</strong> (Anthropic, 21/12/2026): lançados com novo bloqueio de uso para pesquisa de pretraining de modelos de IA de terceiros. Preços reportados: Opus a US$ 4/milhão de tokens de entrada e US$ 20/milhão de saída; Sonnet a US$ 2 e US$ 10 respectivamente.</li>
+<li><strong>Google Gemini Helium</strong> (18/12/2026): modelo mais barato, pensado para rodar como uma frota de "helpers" paralelos coordenados por um modelo de planejamento maior — arquitetura voltada a agentes multi-step.</li>
+<li><strong>Mistral 5 Flash e Mistral 5 Nano</strong> (17/12/2026): novas variantes leves da linha Mistral 5, focadas em latência/custo.</li>
+<li><strong>Tencent Hy4.1 Flash</strong> (24/12/2026): nova entrada na família Hunyuan voltada a inferência rápida.</li>
+<li><strong>OpenAI GPT-Ada</strong>: ainda não é GA; a OpenAI liberou acesso antecipado a um grupo restrito de parceiros.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>CrewAI v1.15.55</strong> (26/12/2026): substitui o SDK MCP padrão por um client próprio do framework, mantendo credenciais fora de traces e checkpoints — resposta a preocupações de segurança no uso de MCP em produção.</li>
+<li><strong>LangChain 1.7.0</strong> (15/12/2026): depreca hooks de streaming de eventos da v3 e muda o formato de saída do middleware de PII (atenção a quem usa mascaramento de dados sensíveis em pipelines).</li>
+<li><strong>LangChain 1.6.0</strong> (10/12/2026): introduziu tool search para agents, permitindo que o agente busque dinamicamente entre um catálogo grande de ferramentas em vez de carregar todas no contexto.</li>
+<li><strong>CrewAI v1.15.51</strong> (08/12/2026): adicionou exemplo de autenticação MCP via HTTP e documentou opções de aprovação de ferramentas (tool-approval), parte da tendência de "governança" em cima do MCP.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Vercel AI Gateway</strong>: abriu beta público de auto routing, roteando chamadas de LLM entre provedores automaticamente por custo/latência/disponibilidade.</li>
+<li><strong>Microsoft</strong>: reportou que agentes de IA já enviam código para centenas de milhões de PCs com Windows 11, sinal de adoção em massa de agentic coding em pipelines de produto.</li>
+<li><strong>MCP</strong> (Model Context Protocol): segue como padrão de integração dominante entre agentes e ferramentas; o esforço de engenharia está migrando de "plumbing" (conectar) para governança (auditoria, assinatura de requisições, controle de credenciais) — visível nas mudanças do CrewAI acima.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>SK Hynix</strong>: anunciou início da produção em massa de memória HBM4E, relevante para custo e disponibilidade de hardware de inferência/treino em 2027.</li>
+<li><strong>Observabilidade de RAG</strong> (Dataiku, 16/12/2026): caso relatado onde uma falha num batch job de embeddings deixou o índice vetorial servindo embeddings desatualizados para 40% do corpus, enquanto os dashboards de infraestrutura continuavam "verdes" — reforça a necessidade de métricas semânticas (recall, drift) além de latência/throughput.</li>
+<li><strong>Grafana</strong>: lançou dashboard "GenAI Monitoring" para vector store e RAG baseado em métricas OpenTelemetry, com setup via OpenLIT.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>NVIDIA/warp</strong> (Python, ⭐208 hoje) — framework acelerado por GPU para simulação, robótica e machine learning; ganhando tração como base para treino de agentes físicos/robóticos.</li>
+<li><strong>openai/whisper</strong> (Python, ⭐148 hoje) — modelo de reconhecimento de fala treinado com supervisão fraca em larga escala; continua sendo referência para pipelines de transcrição open-source.</li>
+<li><strong>modelscope/FunASR</strong> (Python, ⭐73 hoje) — toolkit de voz cobrindo treino, ASR em streaming, VAD, pontuação e diarização de locutores.</li>
+<li><strong>neuml/txtai</strong> (Python, ⭐15 hoje) — framework "tudo-em-um" para busca semântica e orquestração de LLM, alternativa leve a stacks de RAG mais pesadas.</li>
+<li><strong>lance-format/lance</strong> (Rust, ⭐8 hoje) — formato de tabela lakehouse para IA multimodal com acesso aleatório rápido e indexação vetorial nativa.</li>
+<li><strong>deepspeedai/DeepSpeed</strong> (Python, ⭐6 hoje) — biblioteca de otimização para tornar treino e inferência distribuídos mais rápidos e baratos.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering</strong>: o foco está migrando de prompt engineering para gerenciar ativamente o que entra na janela de contexto do agente (seleção, compactação, priorização). Guias de carreira para devs de 2026 colocam isso como a skill que mais cresce em relevância, ao lado de orquestração de agentes.</li>
+<li><strong>Agent orchestration</strong>: coordenar múltiplos agentes/sistemas de IA especializados para completar objetivos complexos é citado como núcleo do trabalho do dev de IA em 2026 — menos "escrever código", mais "supervisionar e verificar saída de agentes".</li>
+<li><strong>Agentic RAG vs. RAG tradicional</strong>: paper do ACL 2026 (industry track) "Is Agentic RAG worth it?" compara as duas abordagens em performance e custo, questionando se a camada extra de agência compensa o overhead para todos os casos de uso.</li>
+<li><strong>Governança sobre MCP</strong>: com MCP consolidado como padrão, a prática em alta é assinatura de requisições, aprovação de ferramentas e isolamento de credenciais em traces — não mais só "conectar" um servidor MCP, mas auditar o que ele faz.</li>
+<li><strong>Observabilidade semântica de RAG</strong>: medir recall, precisão e drift de embeddings, não só latência/throughput — motivado por casos reais de índices servindo dados obsoletos sem qualquer alerta de infraestrutura.</li>
+<li><strong>Tool search / seleção dinâmica de ferramentas</strong>: em vez de carregar o catálogo inteiro de tools no prompt do agente, frameworks como LangChain 1.6 agora buscam ferramentas sob demanda — técnica para reduzir custo de contexto em agentes com dezenas de integrações.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>SWE-ContextBench</strong> (arXiv:2602.08316) — benchmark que testa se agentes de coding conseguem reaproveitar experiência de tarefas relacionadas anteriores. Usa 1.100 tarefas-base mais 376 tarefas relacionadas extraídas de issues/PRs reais do GitHub, cobrindo 51 repositórios e 9 linguagens. Conclusão principal: contexto reaproveitado só ajuda quando é compacto e bem selecionado — reforça a tese de context engineering acima.</li>
+<li><strong>RigorBench</strong> (arXiv:2606.22678) — em vez de só checar se a solução final está correta, mede a disciplina do processo de engenharia do agente. O pilot (v2) tem 100 tarefas em 5 categorias e compara diferentes harnesses de agentic coding entre si.</li>
+<li><strong>AutoRAGBench</strong> (arXiv:2611.25582) — benchmark para avaliar agentes LLM que automatizam a própria construção de sistemas RAG (não só o uso de RAG, mas o desenvolvimento do pipeline).</li>
+<li><strong>ABC-Bench</strong> (arXiv:2601.11077) — "Benchmarking Agentic Backend Coding in Real-World Development": avalia agentes em tarefas de backend realistas, além do escopo típico de benchmarks de frontend/scripts isolados.</li>
+<li><strong>"Is Agentic RAG worth it? An experimental comparison of RAG approaches"</strong> (ACL 2026, industry track) — comparação experimental direta entre RAG tradicional e agentic RAG em performance e custo operacional.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://aiweekly.co/ai-news-today">AI News Today, December 27 — AI Weekly</a></li>
+<li><a href="https://aiweekly.co/ai-news-today/edition/2026-12-26">AI News December 26, 2026 — AI Weekly</a></li>
+<li><a href="https://llmgateway.io/timeline">New AI Models — December 2026 LLM Releases — LLM Gateway</a></li>
+<li><a href="https://longsha.substack.com/p/genai-weekly-week-of-dec-21st-2026">GenAI Weekly — Week of Dec 21st, 2026</a></li>
+<li><a href="https://thealpha.ai/llm-release-tracker/">New LLM releases, December 2026 — The Alpha LLM Release Tracker</a></li>
+<li><a href="https://github.com/CodeHalwell/AgentGuides/pull/455">CrewAI: weekly update (2026-12-09) — GitHub</a></li>
+<li><a href="https://releasebot.io/updates/crewai">CrewAI Release Notes — December 2026 — Releasebot</a></li>
+<li><a href="https://dev.to/sthenostechnologies/ai-agent-framework-releases-nov-1-to-dec-15-2026-what-changed-and-what-can-break-an-upgrade-2gc0">AI agent framework releases, Nov 1 to Dec 15, 2026 — DEV Community</a></li>
+<li><a href="https://emergent.fm/directory/crewai">CrewAI: Changelog, Releases & Guides — Emergent</a></li>
+<li><a href="https://arxiv.org/abs/2602.08316">SWE Context Bench — arXiv:2602.08316</a></li>
+<li><a href="https://arxiv.org/pdf/2606.22678v2">RigorBench — arXiv:2606.22678</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv:2611.25582</a></li>
+<li><a href="https://arxiv.org/abs/2601.11077">ABC-Bench — arXiv:2601.11077</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://www.dataiku.com/blog/vector-database-observability">Vector database observability — Dataiku</a></li>
+<li><a href="https://grafana.com/grafana/dashboards/26246">GenAI Monitoring - Vector Store and RAG — Grafana</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 27/12/2026</div>
+</body></html>
