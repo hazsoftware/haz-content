@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 28/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 28/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Gemini Helium</strong> (Google, GA em 18/12/2026): modelo passou a disponibilidade geral na Gemini API depois de rodar em preview; parte de uma leva de lançamentos relatada pela imprensa como "5 labs lançaram 7 modelos em 11 dias" após um hiato de 22 dias sem anúncios grandes.</li>
+<li><strong>GPT-6.3 "Astra"</strong> (OpenAI, 11/12/2026): entrada mais recente no rastreador de lançamentos de modelos de 2026; ainda sem confirmação cruzada em fonte primária da OpenAI, então vale checar o changelog oficial antes de migrar produção.</li>
+<li><strong>Depreciação na API da OpenAI</strong> (11/12/2026): gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro saem de linha nessa data segundo uma fonte — quem ainda tem esses IDs hardcoded em chamadas de API deve migrar para os sucessores (gpt-6.x/o4.x) o quanto antes.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>GitHub Copilot CLI v1.0.128</strong> (16/12/2026): nova versão do CLI do Copilot com ajustes de estabilidade, parte do ritmo acelerado de releases das ferramentas de coding agent em dezembro.</li>
+<li><strong>Cline 4.1.29</strong> (16–19/12/2026): adiciona aba de "Local Models", com suporte nativo a Ollama e LM Studio direto na extensão — facilita rodar modelo local sem sair do editor.</li>
+<li><strong>CrewAI v1.15.25</strong> (out/2026, ainda a versão estável mais recente rastreada): segue como opção madura para orquestração multi-agente baseada em papéis, ao lado de LangChain (core 1.6.4 / pacote 1.3.15) e LlamaIndex.</li>
+<li><strong>IBM Db2 Vector Store para LlamaIndex</strong> e <strong>parceria LangChain + MongoDB</strong>: dois anúncios recentes de integração de banco vetorial enterprise direto nos frameworks de RAG/agentes mais usados.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Amazon Kiro Crew</strong>: sistema open-source para rodar múltiplos agentes de coding do Kiro em paralelo, compartilhando sessões, ferramentas e tarefas — mira o mesmo nicho de "frota de agentes" que Claude Code subagents e Cline.</li>
+<li><strong>MCP segue em rollout nos produtos Claude</strong>: a revisão de espec de 28/07/2026 (agora sob a Agentic AI Foundation, Linux Foundation) trouxe arquitetura stateless (request/response em vez de conexão bidirecional com estado), validação obrigatória do parâmetro <code>iss</code> contra ataques de mix-up, e a extensão de Tasks (SEP-2663) para trabalho longo via polling — continua sendo a base técnica por trás da onda de agentes MCP-compatíveis.</li>
+<li><strong>Volume de releases de coding agents</strong>: o relatório mensal da Havoptic contou 374 releases em 42 ferramentas de coding AI só em novembro/2026, com o Grok Build liderando com 25 releases no mês — sinal de quão rápido o ecossistema de agentes está mudando de versão.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Eval como etapa de CI</strong>: guias de toolkit para 2026 recomendam integrar framework de avaliação (Promptfoo, LangSmith ou Braintrust) direto no pipeline de CI/CD, tratando qualidade de prompt/agente como gate de build, não como checagem manual pós-deploy.</li>
+<li><strong>Desenvolvimento local-first</strong>: mesma linha de recomendação aponta Ollama ou MLX (Apple Silicon) para rodar modelo localmente durante o desenvolvimento, reduzindo custo de iteração antes de subir para produção.</li>
+<li><strong>Revisão supera escrita</strong>: levantamento do daily.dev mostra devs gastando 11,4h/semana revisando código gerado por IA contra 9,8h/semana escrevendo código — muda o gargalo de produtividade de "gerar" para "validar", o que empurra demanda por ferramentas de review e observabilidade de agente.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>NVIDIA/warp</strong> (Python, +230 ⭐ hoje) — framework Python acelerado por GPU para simulação física, robótica e ML; usado para gerar dados sintéticos e treinar políticas.</li>
+<li><strong>openai/whisper</strong> (Python, +204 ⭐ hoje) — modelo de reconhecimento de fala treinado com supervisão fraca em larga escala; segue voltando ao trending por integrações em pipelines de voz-para-texto de agentes.</li>
+<li><strong>microsoft/qlib</strong> (Python, +94 ⭐ hoje) — plataforma orientada a IA para pesquisa e produção em investimento quantitativo, caso de uso recorrente de agentes aplicados a dados financeiros.</li>
+<li><strong>apache/hertzbeat</strong> (Java, +63 ⭐ hoje) — sistema de observabilidade em tempo real com funcionalidades de IA embutidas; relevante para quem monitora infraestrutura de serving de modelo.</li>
+<li><strong>perspective-dev/perspective</strong> (Rust, +42 ⭐ hoje) — componente de visualização e análise de dados para datasets grandes ou em streaming, útil em dashboards de observabilidade de LLM.</li>
+<li><strong>ggml-org/llama.cpp</strong> (C/C++) — segue entre os projetos de IA mais ativos do mês no ranking contínuo da OSS Insight, como motor de inferência leve para rodar LLM localmente.</li>
+<li><strong>openai/codex</strong> — também aparece entre os repositórios de IA mais ativos do mês na mesma fonte, acompanhando o crescimento de coding agents open-source.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Orquestração multi-agente (agent orchestration)</strong>: coordenar vários agentes/sistemas de IA especializados para resolver um objetivo complexo em conjunto, em vez de um único agente monolítico — citada como a skill central de 2026 em múltiplos guias de carreira para devs de IA.</li>
+<li><strong>Context engineering</strong>: foco deslocou de "prompt engineering" para desenhar o que entra na janela de contexto do agente (memória, ferramentas, recuperação) — tratado como disciplina própria, separada de escrever o prompt em si.</li>
+<li><strong>Revisão e verificação de código gerado por IA</strong>: com 11,4h/semana em revisão contra 9,8h/semana escrevendo (daily.dev), virou habilidade cobrada separadamente de "saber prompar", incluindo checagem de segurança do que o agente gerou.</li>
+<li><strong>Eval-driven development</strong>: usar Promptfoo/LangSmith/Braintrust como gate de CI/CD para mudanças de prompt ou de agente, tratando regressão de qualidade de resposta como bug de build.</li>
+<li><strong>Arquitetura stateless para agentes (MCP Tasks)</strong>: desenhar servidores de ferramentas/MCP sem estado compartilhado, usando a extensão de Tasks (polling via <code>tasks/get</code>/<code>tasks/update</code>) para trabalho assíncrono longo — permite rodar atrás de load balancer round-robin simples e em serverless/edge.</li>
+<li><strong>Auditoria de segurança de agentes</strong>: validação de identidade entre serviços (ex. checagem obrigatória do parâmetro <code>iss</code> no MCP para evitar ataques de mix-up) virou item de checklist, não só preocupação teórica, à medida que agentes ganham acesso a múltiplos sistemas.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para medir agentes LLM automatizando a própria construção de sistemas RAG (escolha de chunking, retriever, reranker), em vez de testar só a qualidade de resposta final.</li>
+<li><strong>"Is Agentic RAG worth it?"</strong> (ACL 2026, industry track) — compara RAG agentic (LLM decide quais ações tomar, quando e se deve iterar) contra RAG padrão em qualidade de resposta e custo, com achados que questionam se a complexidade extra sempre compensa.</li>
+<li><strong>KTransformers-FineTune</strong> — fine-tuning de MoE heterogêneo com layout e schedule otimizados "beyond offload", reportando ganhos de até 16x de velocidade sobre baselines de offloading em hardware limitado.</li>
+<li><strong>Multi-LoRA Training: "Synchronization Is All Devices Don't Need"</strong> — propõe treinar múltiplos adaptadores LoRA em paralelo sem a sincronização pesada entre dispositivos que os métodos atuais exigem.</li>
+<li><strong>Per-action process rewards via feedback de IA para sistemas multi-agente</strong> — paper do catálogo "awesome-ai-agent-papers" propõe dar recompensa por ação individual (não só pelo resultado final) ao fazer fine-tuning de LLMs que operam em equipe de agentes.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">Five AI Labs Shipped 7 Models in 11 Days After a 22-Day Gap</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026">Model News · As of 2026-12-09</a></li>
+<li><a href="https://www.havoptic.com/releases/claude-code/2026/12/index.md">Havoptic — Claude Code releases, dezembro 2026</a></li>
+<li><a href="https://www.havoptic.com/reports/2026-11">State of AI Coding Tools — Novembro 2026 (Havoptic)</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">InfoQ — AI Coding News</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol — Blog</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">Agentic AI Foundation — MCP graduates to enterprise infrastructure</a></li>
+<li><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude">Anthropic — Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">KDnuggets — The Minimal AI Engineer Toolkit for 2026</a></li>
+<li><a href="https://daily.dev/blog/developers-learning-right-now-hiring-matters/">daily.dev — Developers learning right now: hiring matters</a></li>
+<li><a href="https://www.ibm.com/new/announcements/announcing-the-ibm-db2-vector-store-integration-for-llamaindex">IBM — Db2 Vector Store integration for LlamaIndex</a></li>
+<li><a href="https://blog.langchain.com/announcing-the-langchain-mongodb-partnership-the-ai-agent-stack-that-runs-on-the-database-you-already-trust">LangChain + MongoDB partnership announcement</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending — diário</a></li>
+<li><a href="https://ossinsight.io/trending/ai">OSS Insight — AI trending</a></li>
+<li><a href="https://dev.to/olaughter/aiml-research-digest-dec-12-2026-4d93">AI/ML Research Digest — 12/12/2026 (DEV Community)</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 — Industry Track Proceedings</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench (arXiv 2611.25582)</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">Hugging Face — awesome-ai-agent-papers dataset</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 28/12/2026</div>
+</body></html>
