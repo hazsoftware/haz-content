@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 29/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 29/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Gemini Helium</strong> (Google, GA em 18/12/2026): modelo de vídeo full-duplex liberado na API do Google, concorrendo diretamente com o <strong>GPT-Live-1.2</strong> da OpenAI no mesmo nicho de interação multimodal em tempo real.</li>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, 11/12/2026): novo modelo lançado no mesmo dia em que a OpenAI aposentou da API o <strong>gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 e o3-pro</strong> — quem ainda usa esses endpoints precisa migrar.</li>
+<li>Relatos de duas novas releases da <strong>Anthropic</strong> por volta de 21/12/2026 (nomes ainda não confirmados por fontes primárias); checar o changelog oficial da API antes de assumir disponibilidade em produção.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Cline v4.1.29</strong> (16/12/2026): adicionou aba de modelos locais com suporte a <strong>Ollama</strong> e <strong>LM Studio</strong>, reforçando a tendência de rodar modelos quantizados localmente para cortar custo de token em tarefas rotineiras (ex. geração de testes unitários).</li>
+<li><strong>Claude Code</strong> e <strong>GitHub Copilot CLI</strong> tiveram atualizações registradas em 16/12/2026; <strong>Lovable</strong> lançou updates entre 17–19/12/2026.</li>
+<li>Levantamento de novembro/2026 contou <strong>374 releases em 42 ferramentas de coding agent</strong> no mês, com <strong>Grok Build</strong> na liderança (25 releases) — ritmo geral caiu 12% mês a mês.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source anunciado para orquestrar múltiplos agentes Kiro rodando em paralelo entre sessões, ferramentas e tarefas distintas.</li>
+<li><strong>deer-flow</strong> (ByteDance): harness open-source "SuperAgent" para pesquisa e coding de longa duração, com sandboxes, memória, ferramentas e subagentes — já com 448 estrelas no dia no GitHub.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li>A especificação <strong>MCP 2026-07-28</strong> segue em rollout nos produtos Claude: núcleo agora é <strong>stateless</strong> (request/response), permitindo rodar servidores MCP atrás de load balancers padrão e em infraestrutura serverless/edge.</li>
+<li>Dentro dessa spec, <strong>Tasks</strong> saiu do core experimental e virou extensão formal (SEP-2663), e a extensão <strong>Enterprise-Managed Authorization</strong> alcançou status estável — relevante para quem expõe MCP servers em ambiente corporativo.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>Panniantong/Agent-Reach</strong> (Python, ⭐ 2.232 hoje) — CLI que dá a agentes de IA acesso de leitura e busca a sites como Twitter, Reddit, YouTube e GitHub sem custo de API.</li>
+<li><strong>Thysrael/Horizon</strong> (Python, ⭐ 1.853 hoje) — radar pessoal de notícias de IA que filtra ruído para destacar o que é relevante.</li>
+<li><strong>BitterSecurity/Decepticon</strong> (Python, ⭐ 1.546 hoje) — agente de IA autônomo para operações de red-team/hacking ofensivo.</li>
+<li><strong>0x0funky/agent-sprite-forge</strong> (Python, ⭐ 1.492 hoje) — skills de agente para gerar arte 2D de jogos (personagens, animações, mapas, jogos jogáveis no navegador).</li>
+<li><strong>opendatalab/MinerU</strong> (Python, ⭐ 1.071 hoje) — converte PDFs e documentos Office em markdown/JSON prontos para consumo por LLMs, útil para pipelines de RAG.</li>
+<li><strong>yushui2022/Moltskin-Browser</strong> (Python, ⭐ 532 hoje) — browser anti-detecção baseado em Chromium com perfis isolados e proxies, voltado para agentes de IA que navegam na web.</li>
+<li><strong>bytedance/deer-flow</strong> (Python, ⭐ 448 hoje) — harness "SuperAgent" open-source para tarefas longas de pesquisa e coding com memória e subagentes.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering para agentes</strong>: benchmarks recentes como <strong>LOCA-bench</strong> (arXiv 2602.07962) e <strong>SWE-ContextBench</strong> (arXiv 2602.08316) mostram que a forma de gerenciar contexto (não só o tamanho da janela) é o que mais impacta desempenho de agentes de coding em tarefas longas — virou skill distinta de "prompt engineering".</li>
+<li><strong>Agentic RAG com avaliação de custo</strong>: o paper industrial "Is Agentic RAG worth it?" (ACL 2026, industry track) compara RAG agentic (onde o LLM decide quais ações tomar e quando iterar) contra RAG padrão, pesando ganho de qualidade contra custo de inferência — referência direta para quem está decidindo arquitetura de RAG em produção.</li>
+<li><strong>Memória de longo prazo em agentes</strong>: o benchmark <strong>AMA-Bench</strong> (arXiv 2602.22769) mostra que métodos atuais de memória de agente costumam ficar atrás de baselines de contexto longo em tarefas agentic, atribuindo a lacuna ao design da memória e não à capacidade do modelo base.</li>
+<li><strong>Orquestração multi-agente</strong>: lançamentos como Kiro Crew (Amazon) e deer-flow (ByteDance) consolidam o padrão de múltiplos agentes especializados coordenados por um harness central com sandboxes e subagentes, em vez de um único agente monolítico.</li>
+<li><strong>Avaliação (eval) integrada em CI/CD</strong>: ferramentas como Promptfoo, LangSmith e Braintrust seguem sendo recomendadas para rodar testes de prompt/modelo dentro do pipeline de CI, tratando qualidade de prompt como disciplina versionada e mensurável, não ajuste manual.</li>
+<li><strong>Segurança para agentes e pentesting automatizado</strong>: cresce a adoção de ferramentas como <strong>strix</strong> (pentest de apps com IA) e <strong>hexstrike-ai</strong> (servidor MCP que expõe 150+ ferramentas de segurança a agentes), junto com scanners de prompt injection em produção.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para avaliar agentes LLM que automatizam a própria construção de sistemas RAG, do design à otimização.</li>
+<li><strong>"Is Agentic RAG worth it?"</strong> (ACL 2026, industry track) — compara arquiteturas de RAG agentic vs. padrão, medindo ganho de performance contra custo computacional.</li>
+<li><strong>AMA-Bench</strong> (arXiv 2602.22769) — benchmark de memória de longo horizonte para aplicações agentic; mostra agentes com memória perdendo para baselines de contexto longo em vários cenários.</li>
+<li><strong>LOCA-bench</strong> (arXiv 2602.07962) — testa agentes de linguagem sob crescimento controlado de contexto, avaliando estratégias de context engineering (inclui setups com Claude SDK e Claude Agent SDK).</li>
+<li><strong>SWE-ContextBench</strong> (arXiv 2602.08316) — trata trajetórias passadas como memória recuperável para testar aprendizado de contexto entre tarefas em agentes de coding.</li>
+<li><strong>"Learning to Remember"</strong> (arXiv 2610.35089) — survey sobre mecanismos de memória em LLMs; argumenta que memória inclui toda a interface ao redor do agente (arquivos, traces, resumos, estado de execução), não só o modelo.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.pluralsight.com/resources/blog/ai-and-data/best-ai-tools-use">The top AI developer tools to use in 2026 — Pluralsight</a></li>
+<li><a href="https://www.kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+<li><a href="https://www.havoptic.com/reports/2026-11">State of AI Coding Tools — November 2026 — Havoptic</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">AI Coding News — InfoQ</a></li>
+<li><a href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/">State of Tech Hiring 2026 — CoderPad</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">AutoRAGBench — arXiv 2611.25582</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings — ACL Anthology</a></li>
+<li><a href="https://arxiv.org/html/2602.22769v2">AMA-Bench — arXiv 2602.22769</a></li>
+<li><a href="https://arxiv.org/html/2602.07962">LOCA-bench — arXiv 2602.07962</a></li>
+<li><a href="https://arxiv.org/pdf/2602.08316">SWE-ContextBench — arXiv 2602.08316</a></li>
+<li><a href="https://arxiv.org/pdf/2610.35089">Learning to Remember — arXiv 2610.35089</a></li>
+<li><a href="https://huggingface.co/datasets/molmohsen/awesome-ai-agent-papers">awesome-ai-agent-papers — Hugging Face Datasets</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol blog</a></li>
+<li><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude">Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">Five AI Labs Shipped 7 Models in 11 Days — FourWeekMBA</a></li>
+<li><a href="https://qcode.cc/en/ai-model-releases-december-2026">AI Model Releases — December 2026 — QCode</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (daily)</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (daily)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 29/12/2026</div>
+</body></html>
