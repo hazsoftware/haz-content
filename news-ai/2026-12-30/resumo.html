@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 30/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 30/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Opus 5.6 e Sonnet 5.6</strong> (21/12/2026): Anthropic lançou os dois modelos mantendo preço — Opus em $4/$20 por milhão de tokens e Sonnet em $2/$10. Opus 5.6 marcou 57,6% no FrontierCode 2.0 Main (modo Xhigh), à frente do Sonnet 5.6 (52,1%) e do Opus 5.5 (47,3%); no AutomationBench, a nota saltou de 27% para 63%. O ganho mais expressivo foi em visão/espacial: BenchCAD 2.1 com tools foi de 65,3% para 91,4%.</li>
+<li><strong>OpenAI GPT-Ada</strong> (21/12/2026): liberado em acesso antecipado por convite no mesmo dia dos modelos da Anthropic, intensificando a corrida de lançamentos de fim de ano.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>Cline v4.1.29</strong> (16/12/2026): nova aba "Local Models" com suporte a Ollama e LM Studio, além de prompt de confiança antes de carregar pastas não confias.</li>
+<li><strong>GitHub Copilot CLI v1.0.128</strong> (16/12/2026): traz Agent Plugins 1.1, ampliando a extensibilidade de agentes via CLI.</li>
+<li><strong>LangChain</strong>: LangChain 0.3 e LangGraph 0.4 entram em modo de manutenção em dezembro/2026 (fim de patches de segurança); a versão atual, LangChain 1.5.0 (11/11/2026), derruba suporte a Python 3.10.</li>
+<li><strong>LlamaIndex v0.14.26</strong> (13/11/2026): adicionou suporte a GPT-6 e Claude 5.5, com atualizações de dependências e segurança.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP spec 2026-07-28</strong>: quinta versão da especificação do Model Context Protocol, movendo o core para stateless, reforçando autorização e graduando extensões oficiais — inclui Multi Round-Trip Requests, roteamento por header e resultados de listagem cacheáveis. O SDK oficial de Ruby virou Tier 1 no sistema de tiers do MCP.</li>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para rodar múltiplos agentes de código Kiro em paralelo, coordenando sessões, ferramentas e tarefas.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>Observabilidade de vector DB</strong> (Dataiku, 16/12/2026): alerta que monitorar só uptime/latência não basta — um vector DB pode estar "saudável" operacionalmente e ainda devolver resultados irrelevantes por causa de recall baixo ou drift de embeddings; recomenda tracking de "saúde semântica" junto da operacional.</li>
+<li><strong>Qdrant</strong> segue entre os bancos vetoriais mais ativos: apareceu no trending diário do GitHub (Rust, +17 estrelas no dia), reforçando a adoção contínua em pipelines de RAG em produção.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>NVIDIA/warp</strong> (Python, 499 ⭐ hoje) — framework para simulação acelerada por GPU voltado a robótica e ML, disparado no trending diário.</li>
+<li><strong>qdrant/qdrant</strong> (Rust, 17 ⭐ hoje) — banco de dados vetorial de alta performance, peça central em stacks de RAG.</li>
+<li><strong>NVIDIA/Megatron-LM</strong> (Python, 13 ⭐ hoje) — framework de pré-treino e pós-treino distribuído para modelos generativos em larga escala.</li>
+<li><strong>supabase/supabase</strong> (TypeScript, 55 ⭐ hoje) — plataforma Postgres para apps web/mobile/IA, cada vez mais usada como backend de agentes.</li>
+<li><strong>apache/doris</strong> (Java, 8 ⭐ hoje) — banco de analytics em tempo real com busca híbrida voltado para consumo por agentes de IA.</li>
+<li><strong>flwrlabs/flower</strong> (Python) — framework de IA federada, relevante para quem precisa treinar/ajustar modelos sem centralizar dados sensíveis.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>MCP como padrão de conectividade</strong>: com a spec 2026-07-28 estabilizando autorização e tornando o protocolo stateless, adotar MCP para conectar agentes a ferramentas/dados reduz boa parte do overhead de engenharia que antes exigia integrações sob medida.</li>
+<li><strong>Avaliação de LLM em CI/CD</strong>: frameworks como Promptfoo, LangSmith e Braintrust estão sendo integrados direto no pipeline de CI/CD para travar regressões de prompt/modelo antes do merge, tratando eval como teste automatizado padrão.</li>
+<li><strong>Revisão e verificação de código gerado por IA</strong>: pesquisa recente aponta que devs já gastam mais tempo revisando código gerado por IA (11,4h/semana) do que escrevendo código do zero (9,8h/semana) — orquestração multi-agente e revisão de segurança viraram skills centrais, não a geração em si.</li>
+<li><strong>Agentic RAG vs. fine-tuning</strong>: paper do ACL 2026 industry track ("Is Agentic RAG worth it?") compara deixar o LLM orquestrar toda a decisão de quando/como buscar e iterar contra fine-tuning direto; outro paper do mesmo track ("Smarter, not Bigger") mostra RAG + fine-tuning combinados batendo modelos maiores em teste de hardware automotivo.</li>
+<li><strong>Desenvolvimento local com modelos quantizados</strong>: Ollama e MLX (Apple Silicon) seguem como padrão para rodar modelos quantizados localmente durante o desenvolvimento, evitando custo de API só para iteração rápida.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AutoRAGBench</strong> (arXiv 2611.25582) — benchmark para medir agentes LLM automatizando a construção de sistemas RAG ponta a ponta, útil para comparar pipelines de automação de RAG.</li>
+<li><strong>Is Agentic RAG worth it?</strong> (ACL 2026 Industry Track) — avalia se deixar o LLM orquestrar toda a decisão de busca/iteração compensa frente a abordagens mais simples de RAG.</li>
+<li><strong>Smarter, not Bigger: Fine-Tuned RAG-Enhanced LLMs for Automotive Hardware-in-the-Loop Testing</strong> (ACL 2026 Industry Track) — combina fine-tuning com RAG para superar modelos maiores em testes de hardware automotivo.</li>
+<li><strong>MiroThinker</strong> — agente de pesquisa open-source que usa "interactive scaling", aproveitando feedback do ambiente e aquisição externa de informação para corrigir erros e refinar trajetórias de raciocínio.</li>
+<li><strong>SimpleMem</strong> — sistema de memória para agentes LLM, voltado a dar persistência de contexto entre sessões sem complexidade excessiva de infraestrutura.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://www.anthropic.com/claude-opus-5-6">Anthropic — Claude Opus 5.6</a></li>
+<li><a href="https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch">llm-stats.com — Claude Opus 5.6 / Sonnet 5.6 launch</a></li>
+<li><a href="https://cryptobriefing.com/anthropic-launches-claude-opus-5-6-flat-pricing/">cryptobriefing.com — Opus 5.6 AutomationBench</a></li>
+<li><a href="https://www.havoptic.com/releases/claude-code/2026/12/index.md">havoptic.com — Claude Code releases (dez/2026)</a></li>
+<li><a href="https://www.havoptic.com/index.md">havoptic.com — rastreador de releases de agentes de código</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/index.xml">blog.modelcontextprotocol.io — MCP spec updates</a></li>
+<li><a href="https://releasebot.io/updates/run-llama">releasebot.io — LlamaIndex release notes</a></li>
+<li><a href="https://nhimg.org/ai-agent-frameworks-timeline">nhimg.org — timeline de frameworks de agentes</a></li>
+<li><a href="https://www.dataiku.com/blog/vector-database-observability">Dataiku — vector database observability</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário)</a></li>
+<li><a href="https://arxiv.org/pdf/2611.25582">arXiv 2611.25582 — AutoRAGBench</a></li>
+<li><a href="https://aclanthology.org/2026.acl-industry/">ACL 2026 Industry Track Proceedings</a></li>
+<li><a href="https://huggingface.co/papers/trending">Hugging Face — Papers Trending</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 30/12/2026</div>
+</body></html>
