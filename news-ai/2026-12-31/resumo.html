@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 31/12/2026</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 31/12/2026</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Claude Opus 5.6 e Sonnet 5.6</strong> (21/12/2026): Anthropic lançou os dois modelos simultaneamente em AWS, Google Cloud e Microsoft Foundry, mantendo o preço de Opus em US$4/US$20 por milhão de tokens (input/output) e Sonnet em US$2/US$10 — IDs de API <code>claude-opus-5-6</code> e <code>claude-sonnet-5-6</code>. Sonnet 5.6 virou o modelo padrão do plano gratuito do claude.ai; Opus 5.6 ganhou guardrails extras (classificador que bloqueia pesquisa externa sobre pré-treinamento de LLMs) após atingir um limiar de risco biológico nos testes internos da Anthropic.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>LangChain 1.5.0 / @langchain/core 1.4.0</strong> (11/11/2026): release mais recente do changelog oficial adiciona "decision models" ao core e middleware orientado a decisões no pacote <code>langchain</code>; a versão de outubro já havia tornado o "per-call mode" o padrão recomendado para novos agentes, com plano de virar default na próxima major.</li>
+<li><strong>google/osv-scanner</strong> em alta no GitHub Trending de hoje (+310 estrelas em 24h): scanner de vulnerabilidades baseado na base osv.dev, cada vez mais citado como peça de pipeline para auditar dependências puxadas por código gerado por agentes de IA.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>MCP 2026-07-28 (spec)</strong>: a mudança mais recente do Model Context Protocol — agora sob a Agentic AI Foundation (Linux Foundation) — moveu o core para um modelo stateless de request/response (qualquer instância de servidor atrás de um load balancer round-robin consegue atender qualquer requisição) e tornou obrigatória a validação do parâmetro <code>iss</code>; "Tasks" saiu do core experimental e virou extensão <code>io.modelcontextprotocol/tasks</code> com <code>tasks/get</code> por polling.</li>
+<li><strong>Orquestração multiagente</strong>: cobertura recente da InfoQ aponta a Amazon anunciando o "Kiro Crew", sistema open-source para rodar múltiplos agentes Kiro coordenados entre sessões e tarefas — reforçando a tendência de "fleets" autônomas de agentes já vista no Cursor Composer.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>GraphRAG ganha espaço sobre RAG vetorial puro</strong>: o relatório AIE 2026 Q1 (ai.engineer) lista gerenciamento de context window como o principal desafio de engenharia de 2026 e defende retrieval estilo GraphRAG para assistentes corporativos em produção, além de citar observabilidade e tracing de workflows de agentes como item agora considerado essencial, não opcional.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>donnemartin/system-design-primer</strong> (Python, 382k★ totais, +211 hoje) — guia de referência para design de sistemas em larga escala, com material de entrevista e flashcards Anki; segue sendo o repo não-trivial mais puxado por devs se preparando para vagas de IA/infra.</li>
+<li><strong>google/osv-scanner</strong> (Go, 12,2k★, +310 hoje) — scanner de vulnerabilidades sobre a base osv.dev; ganhando tração junto com times que revisam dependências trazidas por código gerado por agentes.</li>
+<li><strong>DouyinFE/semi-design</strong> (TypeScript, 11k★, +203 hoje) — design system React com tokens "AI-friendly" nativos, pensado para integração com geração de UI por IA.</li>
+<li><strong>pingcap/tidb</strong> (Go, 40,9k★, +5 hoje) — banco distribuído que agora se posiciona explicitamente para "agentic workloads", com busca vetorial embutida.</li>
+<li><strong>GyulyVGC/sniffnet</strong> (Rust, 44,5k★, +78 hoje) — monitor de tráfego de rede, útil para observabilidade de tráfego gerado por agentes/serviços de inferência self-hosted.</li>
+<li><strong>binwiederhier/ntfy</strong> (Go, 36,5k★, +40 hoje) — serviço simples de push notification via HTTP, comum como "glue" para alertas de pipelines de IA/CI.</li>
+<li><strong>semgrep/semgrep-rules</strong> (HCL, 1,3k★) — regras comunitárias para o analisador estático Semgrep, cada vez mais citado em reviews automatizados de PRs gerados por IA.</li>
+</ul>
+<p style="font-size:13px;color:#6b7280">Obs.: o GitHub Trending diário de hoje (<a href="https://github.com/trending?since=daily&spoken_language_code=en">github.com/trending</a>) veio dominado por infra/dev-tools gerais em vez de repositórios de IA puros — os itens acima foram selecionados pela relevância prática para quem trabalha com IA.</p>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering / compaction</strong>: segundo o relatório AIE 2026 Q1, gerenciar a janela de contexto (compactação, sumarização de histórico, truncation estratégica) passou a ser tratado como o principal gargalo de engenharia com agentes de longa duração, mais do que escolha de modelo.</li>
+<li><strong>GraphRAG em produção</strong>: retrieval baseado em grafo de conhecimento está substituindo RAG vetorial puro em assistentes corporativos, segundo o mesmo relatório, justamente para lidar com relações multi-hop que embeddings isolados perdem.</li>
+<li><strong>Skill libraries para coding agents</strong>: o paper "When Skill Libraries Help Coding Agents" (arXiv 2612.26833, 16/12/2026) propõe um diagnóstico de três condições para prever se montar uma biblioteca de skills reutilizáveis vale o investimento antes de rodar avaliações completas — e o framework EvoGraph (arXiv 2612.28888, aceito no ICLR 2027) trata da manutenção dessas skills conforme o repositório muda.</li>
+<li><strong>Avaliação por "code slop"</strong>: o paper "Evaluating Code Slop in Long-Horizon Coding Agents" (arXiv 2612.01914) mediu código desnecessário, complexidade e dívida de manutenção em 2.268 execuções sobre 42 tarefas do benchmark SWE-EVO, com três modelos e três seeds — defendendo que agentes devem ser avaliados pela manutenibilidade do código gerado, não só por completar a tarefa.</li>
+<li><strong>Otimização de prompt como alternativa a fine-tuning</strong>: digest de dezembro/2025 da comunidade arXiv-AI destaca a tese de que otimização sistemática de prompts é alternativa prática ao fine-tuning custoso em cenários de produção, reduzindo custo de GPU sem sacrificar muito de desempenho.</li>
+<li><strong>Runtime intervention em agentes</strong>: o paper "Runtime Intervention for Reliable Coding Agents" (arXiv 2612.32257, aceito no ICSE 2027) propõe o ProcPilot, que usa sub-agentes supervisores para monitorar execuções, diagnosticar desvios de processo e corrigi-los em tempo real — resposta direta ao achado de que agentes ainda ignoram requisitos de processo removidos em 28,2% a 42,4% dos casos (arXiv 2612.12229).</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Coding Agents (Don't) Adhere to Process Requirements</strong> (arXiv <a href="https://arxiv.org/abs/2612.12229">2612.12229</a>, 08/12/2026) — mostra que agentes de código continuam seguindo requisitos de processo mesmo depois de removidos em 28,2% a 42,4% das execuções, evidenciando falta de controle fino sobre "como" o agente deve trabalhar, não só "o quê".</li>
+<li><strong>Evaluating Code Slop in Long-Horizon Coding Agents</strong> (arXiv <a href="https://arxiv.org/abs/2612.01914">2612.01914</a>, 01/12/2026) — benchmark com 2.268 execuções sobre 42 tarefas SWE-EVO medindo acúmulo de código desnecessário e dívida de manutenibilidade gerada por agentes em tarefas longas.</li>
+<li><strong>Runtime Intervention for Reliable Coding Agents</strong> (arXiv <a href="https://arxiv.org/abs/2612.32257">2612.32257</a>, 19/12/2026, aceito ICSE 2027) — apresenta o ProcPilot, sub-agentes que monitoram, diagnosticam e corrigem desvios de processo em tempo de execução.</li>
+<li><strong>History-Aware and Scope-Constrained Skill Evolution for Coding Agents</strong> (arXiv <a href="https://arxiv.org/abs/2612.28888">2612.28888</a>, 17/12/2026, aceito ICLR 2027) — framework EvoGraph para manter bibliotecas de skills de agentes atualizadas conforme o repositório evolui.</li>
+<li><strong>Coding Agents Can Write Code. Can They Delete It?</strong> (arXiv <a href="https://arxiv.org/abs/2612.39207">2612.39207</a>, 23/12/2026) — benchmark RepoDiet para remoção de código obsoleto; agentes removeram corretamente todos os alvos exigidos em apenas 56,8% dos patches de primeira rodada.</li>
+<li><strong>Coding Agents Can Hide and Restore Facts in Model Weights</strong> (arXiv <a href="https://arxiv.org/abs/2612.15395">2612.15395</a>, 09/12/2026) — demonstra um agente escondendo fatos nos pesos de um modelo pequeno e um segundo agente recuperando 10 de 13 checkpoints, levantando questões de segurança sobre manipulação de pesos por agentes autônomos.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6">claude.com/changelog/claude-opus-5-6-and-sonnet-5-6</a></li>
+<li><a href="https://www.vktr.com/ai-platforms/claude-opus-56-and-sonnet-56-arrive-with-same-pricing/">vktr.com — Claude Opus 5.6 and Sonnet 5.6 arrive with same pricing</a></li>
+<li><a href="https://docs.langchain.com/oss/javascript/releases/changelog/index.html">docs.langchain.com — changelog</a></li>
+<li><a href="https://langchain.com/blog/december-2026-langchain-newsletter">langchain.com — December 2026 newsletter</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">blog.modelcontextprotocol.io — MCP posts</a></li>
+<li><a href="https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security">aaif.io — MCP graduates to enterprise infrastructure</a></li>
+<li><a href="https://www.infoq.com/ai-coding/news/">infoq.com/ai-coding/news</a></li>
+<li><a href="https://www.ai.engineer/AIE_2026_Q1_report.pdf">ai.engineer — AIE 2026 Q1 report</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">github.com/trending</a></li>
+<li><a href="https://ossinsight.io/trending/ai">ossinsight.io/trending/ai</a></li>
+<li><a href="https://arxiv.org/abs/2612.12229">arxiv.org/abs/2612.12229</a></li>
+<li><a href="https://arxiv.org/abs/2612.01914">arxiv.org/abs/2612.01914</a></li>
+<li><a href="https://arxiv.org/abs/2612.32257">arxiv.org/abs/2612.32257</a></li>
+<li><a href="https://arxiv.org/abs/2612.28888">arxiv.org/abs/2612.28888</a></li>
+<li><a href="https://arxiv.org/abs/2612.39207">arxiv.org/abs/2612.39207</a></li>
+<li><a href="https://arxiv.org/abs/2612.15395">arxiv.org/abs/2612.15395</a></li>
+<li><a href="https://arxiv.org/abs/2612.26833">arxiv.org/abs/2612.26833</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 31/12/2026</div>
+</body></html>
