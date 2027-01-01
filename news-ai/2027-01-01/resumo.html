@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 01/01/2027</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 01/01/2027</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Cinco labs, sete modelos em 11 dias:</strong> entre 11 e 21/12/2026, Google, OpenAI e Anthropic lançaram sete modelos de uso geral, encerrando um hiato de 22 dias sem lançamentos relevantes.</li>
+<li><strong>Claude Opus 5.6 e Sonnet 5.6</strong> (Anthropic, 21/12/2026): preços mantidos em relação à geração anterior — Opus 5.6 a US$ 4/US$ 20 por milhão de tokens (input/output) e Sonnet 5.6 a US$ 2/US$ 10; ambos com janela de 1M tokens e saída máxima de 128K. No benchmark FrontierCode 2.0 (modo xhigh), Opus 5.6 marcou 57,6% e Sonnet 5.6 52,1%, à frente do GPT-6.3 Astra (44,1%) e do modelo recente do Gemini (46,2% em modo "high").</li>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, dezembro/2026): passou a suportar entrada de áudio direta, sem etapa intermediária de transcrição.</li>
+<li><strong>GPT-Live-1.2</strong> (OpenAI, 18/12/2026): novo modelo full-duplex de vídeo, voltado a conversação em tempo real com entrada audiovisual contínua.</li>
+<li><strong>Novo modelo do Google</strong> (18/12/2026): lançamento voltado a tarefas de alto volume e conversas em tempo real — fontes divergem no nome exato do modelo, então vale confirmar na documentação oficial do Gemini antes de migrar produção.</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>unsloth</strong> (trending hoje no GitHub, Python): permite rodar e treinar LLMs e modelos de difusão localmente, com suporte a múltiplos formatos de modelo — ganhou 336 estrelas só hoje.</li>
+<li><strong>DSPy</strong> (Stanford NLP): framework para programar pipelines de LLM de forma declarativa em vez de escrever prompts manualmente a cada ajuste.</li>
+<li><strong>headroom</strong> (novo projeto em alta): comprime saídas de tools, logs e chunks de RAG antes de chegarem ao LLM, reduzindo consumo de tokens em contexto — resposta direta à dor de custo de contexto longo.</li>
+<li><strong>HarnessRouter</strong>: API unificada self-hosted para rodar diferentes harnesses de agentes de código (Codex, Claude Code) sob uma mesma interface.</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>NVIDIA/SkillEvaluator</strong>: framework para avaliar skills e plugins de agentes de IA, com quality gates, varredura de segurança e templates de CI — mira o problema de "skills" não testadas em produção.</li>
+<li><strong>MCP (Model Context Protocol) segue em adoção ampla:</strong> desde a spec 2026-07-28 (mudança para modelo request/response, permitindo deploy em serverless/edge), OpenAI, Google, Microsoft e AWS incorporaram o MCP aos próprios stacks de agentes.</li>
+<li><strong>Kiro Crew</strong> (Amazon): sistema open-source para orquestrar múltiplos agentes de código Kiro em paralelo, compartilhando sessões, ferramentas e tarefas.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>opendatalab/MinerU</strong> (968 estrelas hoje no GitHub): converte PDFs e documentos do Office em Markdown/JSON otimizados para ingestão em pipelines de LLM e RAG.</li>
+<li><strong>Avaliação entrando no CI/CD:</strong> guias de 2026 recomendam colocar frameworks como Promptfoo, LangSmith e Braintrust direto no pipeline de CI, tratando prompts como código versionado.</li>
+<li><strong>Inferência local em alta:</strong> a combinação de modelos quantizados com Ollama/MLX é apontada como forma de cortar custo de token durante testes e desenvolvimento, antes de ir para produção na nuvem.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>opendatalab/MinerU</strong> (Python, 968 ⭐ hoje) — converte PDF/Office em Markdown/JSON para workflows de LLM e RAG.</li>
+<li><strong>0x0funky/agent-sprite-forge</strong> (1.260 ⭐ hoje) — skills de agente que geram arte 2D e jogos de navegador jogáveis.</li>
+<li><strong>OpenBMB/VoxCPM</strong> (683 ⭐ hoje) — text-to-speech multilíngue sem tokenizer, com design e clonagem de voz.</li>
+<li><strong>yushui2022/Moltskin-Browser</strong> (503 ⭐ hoje) — navegador "anti-detect" com perfis isolados e proxies, construído para agentes de IA.</li>
+<li><strong>unslothai/unsloth</strong> (336 ⭐ hoje) — roda e treina LLMs/modelos de difusão localmente com múltiplos formatos.</li>
+<li><strong>huggingface/speech-to-speech</strong> (258 ⭐ hoje) — toolkit para montar agentes de voz com modelos open-source.</li>
+<li><strong>NVIDIA/SkillEvaluator</strong> (153 ⭐ hoje) — avaliação de skills/plugins de agentes com quality gates e scans de segurança.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Context engineering como disciplina própria:</strong> paper de março/2026 (arXiv 2603.09619) propõe cinco critérios de qualidade para contexto de agentes — relevância, suficiência, isolamento, economia e proveniência — tratando isso como diferente de prompt engineering. Citado junto a levantamentos da Deloitte e KPMG de 2026, que mostram 75% das empresas planejando deploy de IA agêntica em dois anos.</li>
+<li><strong>Compressão de contexto/RAG:</strong> ferramentas como o headroom (GitHub) atacam diretamente o critério de "economia" citado acima, comprimindo saídas de tools e chunks de RAG antes de chegarem ao modelo — reduz custo de token em pipelines longos.</li>
+<li><strong>Orquestração multi-agente com estado compartilhado:</strong> análise do O'Reilly Radar aponta que context engineering tradicional assume uma única janela de contexto, mas sistemas multi-agente precisam tratar estado compartilhado separadamente, já que a saída falha de um agente vira entrada de outro — um modo de falha que se propaga.</li>
+<li><strong>Crítica metodológica a benchmarks de coding agents:</strong> paper de 3/11/2026 (arXiv 2611.05665) revisa 9 benchmarks usados para avaliar ferramentas de coding agêntico e argumenta que eles reduzem capacidades amplas a um conjunto pequeno de métricas, com recomendações de melhoria de "construct validity".</li>
+<li><strong>Benchmarks de nível de feature/repositório ainda mostram taxas baixas de sucesso:</strong> o FeatureBench (ICLR 2026, arXiv 2602.10975) registra apenas 11,0% de sucesso do melhor modelo em tarefas de desenvolvimento de feature completa — sinal de que agentes ainda lutam em tarefas de escopo maior que um único arquivo.</li>
+<li><strong>Harness routing / interoperabilidade de agentes:</strong> projetos como o HarnessRouter (GitHub) tentam abstrair Codex, Claude Code e outros harnesses atrás de uma única API, refletindo a fragmentação de ferramentas agênticas no mercado.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>Context Engineering for Production Agents</strong> (<a href="https://arxiv.org/abs/2603.09619">arXiv:2603.09619</a>, mar/2026) — define 5 critérios de qualidade de contexto (relevância, suficiência, isolamento, economia, proveniência) para agentes em produção.</li>
+<li><strong>Construct Validity of Coding Benchmarks for LLM-based Agentic Coding Tools</strong> (<a href="https://arxiv.org/abs/2611.05665">arXiv:2611.05665</a>, 3/11/2026) — revisão crítica de 9 benchmarks de coding agêntico, com recomendações metodológicas.</li>
+<li><strong>ServerBench: How can your coding agents design specialized LLM serving systems?</strong> (<a href="https://arxiv.org/abs/2611.06841">arXiv:2611.06841</a>, nov/2026) — avalia 11 modelos de coding agent em 3 cenários de deploy de serving de LLM.</li>
+<li><strong>FeatureBench: Benchmarking Agentic Coding for Complex Feature Development</strong> (<a href="https://arxiv.org/pdf/2602.10975">arXiv:2602.10975</a>, ICLR 2026) — melhor modelo resolve só 11,0% das tarefas de desenvolvimento de feature completa.</li>
+<li><strong>ABC-Bench: Benchmarking Agentic Backend Coding in Real-World Development</strong> (<a href="https://arxiv.org/pdf/2601.11077">arXiv:2601.11077</a>, jan/2026) — compara frameworks de agente (incl. OpenHands, Claude Code, mini-SWE-agent) em tarefas de backend real.</li>
+<li><strong>FormulaCode: Evaluating Agentic Optimization on Large Codebases</strong> (<a href="https://arxiv.org/html/2603.16011">arXiv:2603.16011</a>) — benchmark de otimização de código em nível de repositório, exigindo que agentes melhorem runtime além de passar nos testes.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">Five AI Labs Shipped 7 Models in 11 Days After a 22-Day Gap — FourWeekMBA</a></li>
+<li><a href="https://computingforgeeks.com/claude-opus-5-6-sonnet-5-6-released-features-benchmarks/">Claude Opus 5.6 / Sonnet 5.6 — Features e Benchmarks — ComputingForGeeks</a></li>
+<li><a href="https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch">Claude Opus 5.6 / Sonnet 5.6 Launch — LLM Stats</a></li>
+<li><a href="https://capitalandcompute.net/blog/claude-opus-5-6-sonnet-5-6-pricing-benchmarks/">Claude Opus 5.6 e Sonnet 5.6: Pricing e Benchmarks — Capital & Compute</a></li>
+<li><a href="https://www.theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027">MCP gets an enterprise makeover — The Register</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">MCP Specification 2026-07-28 Changelog</a></li>
+<li><a href="https://arxiv.org/abs/2603.09619">Context Engineering for Production Agents — arXiv:2603.09619</a></li>
+<li><a href="https://arxiv.org/abs/2611.05665">Construct Validity of Coding Benchmarks — arXiv:2611.05665</a></li>
+<li><a href="https://arxiv.org/abs/2611.06841v1">ServerBench — arXiv:2611.06841</a></li>
+<li><a href="https://arxiv.org/pdf/2602.10975">FeatureBench — arXiv:2602.10975</a></li>
+<li><a href="https://arxiv.org/pdf/2601.11077">ABC-Bench — arXiv:2601.11077</a></li>
+<li><a href="https://arxiv.org/html/2603.16011">FormulaCode — arXiv:2603.16011</a></li>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending — Python (diário)</a></li>
+<li><a href="https://github.com/trending?since=daily&spoken_language_code=en">GitHub Trending (diário, geral)</a></li>
+<li><a href="https://www.oreilly.com/radar/?p=18124">Context Engineering for Multi-Agent Systems — O'Reilly Radar</a></li>
+<li><a href="https://kdnuggets.com/the-minimal-ai-engineer-toolkit-for-2026">The Minimal AI Engineer Toolkit for 2026 — KDnuggets</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 01/01/2027</div>
+</body></html>
