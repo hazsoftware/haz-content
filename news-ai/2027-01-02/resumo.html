@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<title>Resumo de IA para Devs — 02/01/2027</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:760px;margin:0 auto;padding:32px 20px;background:#fff}
+h1{font-size:22px;font-weight:700;border-bottom:2px solid #2563eb;padding-bottom:8px;color:#1e3a5f}
+h2{font-size:18px;color:#2563eb;margin-top:32px}
+h3{font-size:15px;color:#374151;margin-top:20px;margin-bottom:6px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+a{color:#2563eb}
+.footer{margin-top:40px;padding-top:12px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:12px}
+</style></head><body>
+<h1>Resumo de IA para Devs — 02/01/2027</h1>
+
+<h2>Novidades para Devs</h2>
+
+<h3>Modelos e APIs</h3>
+<ul>
+<li><strong>Fechamento de 2026 — corrida dos três grandes labs</strong>: segundo retrospectiva do final de dezembro/2026, OpenAI, Anthropic e Google lançaram juntos 40 modelos principais no ano (OpenAI 15, Anthropic 14, Google 11). Em dezembro, 5 labs lançaram 7 modelos em apenas 11 dias após um hiato de 22 dias — o ritmo de releases entrou em modo "nonstop".</li>
+<li><strong>Claude Opus 5.6 / Sonnet 5.6</strong> (Anthropic, 21/12/2026): família mais recente da Anthropic, já em uso neste ambiente de sessão.</li>
+<li><strong>GPT-6.3 Astra</strong> (OpenAI, 11/12/2026): atualização da linha "Astra" da OpenAI, foco em capacidade agêntica.</li>
+<li><strong>Gemini Helium</strong> (Google, 18/12/2026): release do Google após um período sem modelo flagship desde o Gemini 3.1 Pro (fevereiro/2026) — no intervalo só saíram variantes "Flash".</li>
+</ul>
+
+<h3>Ferramentas e Frameworks</h3>
+<ul>
+<li><strong>MCP (Model Context Protocol) — spec 2026-07-28</strong>: a atualização mais relevante do protocolo move o núcleo de stateful/bidirecional para <strong>stateless request/response</strong>, permitindo rodar servidores MCP atrás de load balancers padrão. "Tasks" saiu do core experimental e virou extensão (<code>io.modelcontextprotocol/tasks</code>) com polling. A validação do parâmetro <code>iss</code> agora é obrigatória, fechando uma classe de ataques de mix-up. Mudanças quebram compatibilidade com implementações caseiras; features depreciadas seguem funcionais por pelo menos 12 meses. OpenAI, Google, Microsoft e AWS já integraram a spec nos seus stacks de agentes.</li>
+<li><strong>DSPy</strong> (stanfordnlp/dspy): framework que troca prompt engineering manual por programação declarativa de módulos e otimizadores — o otimizador <strong>MIPROv2</strong> é hoje a recomendação padrão para produção; o COPRO faz bootstrap de trajetórias e depois fine-tuna o modelo nelas.</li>
+<li><strong>CrewAI v1.15.x</strong>: série iniciada em 25/06/2026 com telemetria de uso de "conversational flow turns"; build mais recente (v1.15.32) trouxe correções de bugs e de testes instáveis (flaky tests).</li>
+<li><strong>LlamaIndex core 0.14.24</strong>: correção de file handles no avaliador HotpotQA e preservação de leaf nodes grandes no CodeSplitter.</li>
+<li><strong>Unsloth</strong>: biblioteca para treinar/rodar LLMs e modelos de difusão localmente; desde fevereiro/2026 tem suporte a MoE com speedup reportado de <strong>7–12x</strong> (números divulgados pelo próprio projeto, sem benchmark independente confirmado).</li>
+</ul>
+
+<h3>Agentes e Automação</h3>
+<ul>
+<li><strong>NVIDIA/SkillEvaluator</strong>: framework para avaliar skills e plugins de agentes de IA com quality gates, security scans e testes com agentes reais em produção — sinal de que "agent eval" virou etapa obrigatória de CI/CD, não só checagem de modelo.</li>
+<li><strong>hindsight</strong> (hindsightai/hindsight): sistema de memória de agentes que aprende continuamente entre sessões — líder do GitHub trending de hoje em Python, endereçando a limitação clássica de agentes "stateless" entre execuções.</li>
+<li><strong>AgencyBench</strong> (arXiv 2601.11044, ACL 2026): benchmark com 138 tarefas de longo horizonte distribuídas em 32 cenários reais, avaliando 6 capacidades agênticas centrais, com código aberto no GitHub.</li>
+</ul>
+
+<h3>Infraestrutura e Deploy</h3>
+<ul>
+<li><strong>RAG/vector DB em produção</strong>: relatório da Dataiku (16/12/2026) aponta aceleração na adoção de vector DBs conforme pipelines RAG e agentes saem de piloto para produção — mas o risco dominante agora é <strong>degradação silenciosa</strong>: o banco mantém uptime e latência saudáveis enquanto o retrieval piora por drift de embeddings, sem erro 500 para alertar.</li>
+<li><strong>huggingface/speech-to-speech</strong>: toolkit open-source para construir voice agents ponta a ponta com modelos abertos.</li>
+<li><strong>NVIDIA/NVFlare</strong>: runtime da NVIDIA para aplicações de federated learning, em alta no trending de hoje.</li>
+</ul>
+
+<h2>Repositórios em Alta no GitHub</h2>
+<ul>
+<li><strong>hindsightai/hindsight</strong> (⭐ 780 hoje) — sistema de memória de agentes que aprende e retém contexto ao longo do tempo.</li>
+<li><strong>OpenBMB/MiniCPM-o</strong> (⭐ 362 hoje) — modelo multimodal que vê, ouve e fala enquanto raciocina e age em tempo real.</li>
+<li><strong>unslothai/unsloth</strong> (Python, ⭐ 200 hoje) — treino e inferência local de LLMs e modelos de difusão, com ampla compatibilidade de famílias de modelo.</li>
+<li><strong>huggingface/speech-to-speech</strong> (Python, ⭐ 195 hoje) — toolkit para construir voice agents com modelos open-source.</li>
+<li><strong>NVIDIA/SkillEvaluator</strong> (⭐ 177 hoje) — framework de avaliação de skills/plugins de agentes com quality gates e security scans.</li>
+<li><strong>stanfordnlp/dspy</strong> (Python, ⭐ 50 hoje) — framework para programar LLMs via módulos e otimizadores em vez de prompt engineering manual.</li>
+<li><strong>NVIDIA/NVFlare</strong> (⭐ 38 hoje) — runtime da NVIDIA para rodar aplicações de federated learning.</li>
+</ul>
+
+<h2>Técnicas e Skills em Alta</h2>
+<ol>
+<li><strong>Environment Tuning</strong>: paradigma de treino de agentes em que o modelo aprende diretamente a partir de instâncias de problema, em vez de trajetórias de especialista pré-coletadas (arXiv 2510.10197). Resolve dois problemas conhecidos — overfitting do fine-tuning supervisionado em dados sintéticos e o "cold-start" crítico do RL padrão quando não há dados de bootstrap.</li>
+<li><strong>Programação declarativa de LLMs com DSPy</strong>: em vez de ajustar prompts manualmente, define-se módulos e deixa um otimizador (MIPROv2, COPRO) encontrar a melhor formulação — MIPROv2 é hoje o default recomendado para aplicações de produção em 2026, reduzindo a fragilidade de prompts hand-tuned a cada troca de modelo.</li>
+<li><strong>Fine-tuning local eficiente</strong>: Unsloth consolidou-se como ferramenta padrão para quem não tem infraestrutura cloud dedicada, com suporte a MoE desde fev/2026 e speedup reportado de 7–12x em GPU única — parte de uma tendência mais ampla de rodar modelos quantizados localmente (Ollama, MLX) antes de mover para inferência em nuvem em produção.</li>
+<li><strong>Agent evals no pipeline de CI/CD</strong>: frameworks como NVIDIA SkillEvaluator, Promptfoo, LangSmith e Braintrust estão entrando no CI/CD como etapa obrigatória, tratando prompts e skills de agentes como artefatos de engenharia versionados, não mais configuração solta.</li>
+<li><strong>Agent memory systems</strong>: camadas de memória persistente entre sessões (ex.: hindsight) atacam a limitação clássica de agentes LLM "stateless" — tema também central no paper de Uncertainty Quantification em agentes (arXiv 2602.05073), que mapeia como medir confiança em decisões de agentes com memória e contexto acumulado.</li>
+<li><strong>Segurança contra agentes autônomos maliciosos</strong>: surgimento de "deception proxies"/honeypots (ex.: projeto chicane, que reporta 0 falsos positivos e custo zero de LLM defensor) para prender bots e agentes de IA ofensivos em labirintos infinitos — sinal de que agentes autônomos maliciosos já são superfície de ataque real o suficiente para gerar uma categoria própria de defesa.</li>
+</ol>
+
+<h2>Papers em Tendência</h2>
+<ul>
+<li><strong>AgencyBench</strong> (arXiv 2601.11044, ACL 2026) — benchmark com 138 tarefas de longo horizonte em 32 cenários reais, avaliando 6 capacidades agênticas centrais; código aberto no GitHub.</li>
+<li><strong>Uncertainty Quantification in LLM Agents: Foundations, Emerging Challenges, and Opportunities</strong> (arXiv 2602.05073) — mapeia fundamentos e lacunas na quantificação de incerteza em agentes LLM, área ainda carente de benchmarks finos (mini-survey cobre 44 benchmarks públicos de fev/2023 a fev/2026).</li>
+<li><strong>Environment Tuning</strong> (arXiv 2510.10197, atualizado jan/2026) — paradigma de treino onde agentes aprendem a partir de instâncias de problema, evitando o overfitting do SFT sintético e o cold-start do RL padrão.</li>
+<li><strong>DeployBench: Benchmarking LLM Agents for Research Artifact Deployment</strong> (arXiv 2606.05238) — benchmark focado em agentes que fazem deploy de artefatos de pesquisa ponta a ponta, da escrita de código ao ambiente real.</li>
+<li><strong>A Survey on the Optimization of Large Language Model-based Agents</strong> (arXiv 2503.12434) — survey sobre otimização de agentes baseados em LLM, cobrindo memória, planejamento e uso de ferramentas.</li>
+<li><strong>Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG</strong> (arXiv 2501.09136) — survey abrangente sobre Agentic RAG, combinação de agentes autônomos com retrieval-augmented generation para tarefas complexas de múltiplas etapas.</li>
+</ul>
+
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://github.com/trending/python?since=daily">GitHub Trending (Python, diário)</a></li>
+<li><a href="https://fourweekmba.com/ai-model-releases-december-2026-seven-in-11-days/">Five AI Labs Shipped 7 Models in 11 Days After a 22-Day Gap — FourWeekMBA</a></li>
+<li><a href="https://www.itmedia.co.jp/aiplus/article/2612/28/2000004429/">Retrospectiva de modelos 2026 — ITmedia</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/tags/mcp/">Model Context Protocol — blog oficial</a></li>
+<li><a href="https://claude.com/blog/bringing-mcp-2026-07-28-to-claude">Bringing MCP 2026-07-28 to Claude</a></li>
+<li><a href="https://siliconangle.com/2026/07/28/biggest-ever-mcp-update-brings-metadata-cybersecurity-enhancements/">Biggest-ever MCP update — SiliconANGLE</a></li>
+<li><a href="https://docs.crewai.com/en/changelog/index.html">CrewAI Changelog</a></li>
+<li><a href="https://developers.llamaindex.ai/python/framework/changelog/index.md">LlamaIndex Changelog</a></li>
+<li><a href="https://buttondown.com/ultradune/archive/eval-003-fine-tuning-in-2026-axolotl-vs-unsloth">EVAL #003: Fine-Tuning in 2026 — Axolotl vs Unsloth vs TRL vs LLaMA-Factory</a></li>
+<li><a href="https://llm-stats.com/blog/research/fine-tuning-vs-prompt-engineering-2026">Fine-tuning vs Prompt Engineering 2026 — llm-stats</a></li>
+<li><a href="https://www.dataiku.com/blog/vector-database-observability">Vector Database Observability — Dataiku</a></li>
+<li><a href="https://www.splunk.com/en_us/blog/artificial-intelligence/vector-database-operations.html">Operationalizing Your Vector Database for Production RAG — Splunk</a></li>
+<li><a href="https://arxiv.org/html/2601.11044">AgencyBench (arXiv 2601.11044)</a></li>
+<li><a href="https://arxiv.org/pdf/2602.05073">Uncertainty Quantification in LLM Agents (arXiv 2602.05073)</a></li>
+<li><a href="https://arxiv.org/pdf/2510.10197">Environment Tuning (arXiv 2510.10197)</a></li>
+<li><a href="https://arxiv.org/pdf/2606.05238">DeployBench (arXiv 2606.05238)</a></li>
+<li><a href="https://arxiv.org/html/2503.12434v2">A Survey on the Optimization of LLM-based Agents (arXiv 2503.12434)</a></li>
+<li><a href="https://arxiv.org/pdf/2501.09136">Agentic RAG Survey (arXiv 2501.09136)</a></li>
+</ul>
+
+<div class="footer">Gerado automaticamente por rotina diária de IA — 02/01/2027</div>
+</body></html>
